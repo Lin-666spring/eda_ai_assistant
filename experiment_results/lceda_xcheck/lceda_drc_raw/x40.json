@@ -1,0 +1,12 @@
+{
+ "ok": true,
+ "source": "x40",
+ "pcb_name": "PCB1",
+ "n": 2,
+ "items": [
+  "{\"name\":\"Clearance Error\",\"list\":[{\"name\":\"Board Outline to Track\",\"list\":[{\"visible\":true,\"errorType\":\"Clearance Error\",\"errorObjType\":\"Board Outline to Track\",\"ruleName\":\"copperThickness1oz\",\"ruleTypeName\":\"Safe Spacing\",\"obj1\":{\"typeName\":\"Board Outline\",\"suffix\":\": e322\"},\"obj2\":{\"typeName\":\"Track\",\"suffix\":\"(VBUS): e1271\"},\"layer\":\"PWR\",\"explanation\":{\"str\":\"{obj1} to {obj2} distance is {minD",
+  "{\"name\":\"Differential Pair Error\",\"list\":[{\"name\":\"Track to Track\",\"list\":[{\"visible\":true,\"errorType\":\"Differential Pair Error\",\"errorObjType\":\"Track to Track\",\"ruleName\":\"differentialPair\",\"ruleTypeName\":\"Differential Pair\",\"obj1\":{\"suffix\":\"($1N3395)\",\"typeName\":\"Track\"},\"obj2\":{\"suffix\":\"($1N3396)\",\"typeName\":\"Track\"},\"explanation\":{\"str\":\"{obj1} to {obj2} length tolerance is {width}, should b"
+ ],
+ "drc_err": null,
+ "drc_seconds": 17.4
+}

@@ -1,0 +1,9 @@
+{
+ "ok": true,
+ "source": "x10",
+ "pcb_name": "PCB1_1",
+ "n": 0,
+ "items": [],
+ "drc_err": null,
+ "drc_seconds": 46.3
+}

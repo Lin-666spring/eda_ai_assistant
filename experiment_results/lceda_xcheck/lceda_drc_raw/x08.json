@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "source": "x08",
+ "pcb_name": "PCB2",
+ "n": 1,
+ "items": [
+  "{\"name\":\"Clearance Error\",\"list\":[{\"name\":\"Board Outline to Slot Region\",\"list\":[{\"visible\":true,\"errorType\":\"Clearance Error\",\"errorObjType\":\"Board Outline to Slot Region\",\"ruleName\":\"copperThickness1oz\",\"ruleTypeName\":\"Safe Spacing\",\"obj1\":{\"typeName\":\"Board Outline\",\"suffix\":\": e0\"},\"obj2\":{\"typeName\":\"Slot Region\",\"suffix\":\": e0\"},\"layer\":\"Multi-Layer\",\"explanation\":{\"str\":\"{obj1} to {obj2} di"
+ ],
+ "drc_err": null,
+ "drc_seconds": 19.3
+}

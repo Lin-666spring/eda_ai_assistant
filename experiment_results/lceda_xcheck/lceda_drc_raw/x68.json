@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "source": "x68",
+ "pcb_name": "PCB",
+ "n": 1,
+ "items": [
+  "{\"name\":\"Clearance Error\",\"list\":[{\"name\":\"Plane Zone to Plane Zone\",\"list\":[{\"visible\":true,\"errorType\":\"Clearance Error\",\"errorObjType\":\"Plane Zone to Plane Zone\",\"ruleName\":\"Plane_innerPlane\",\"ruleTypeName\":\"Safe Spacing\",\"obj1\":{\"typeName\":\"Plane Zone\",\"suffix\":\"(AGND): e-1\"},\"obj2\":{\"typeName\":\"Plane Zone\",\"suffix\":\"(5V): e-1\"},\"layer\":\"3V3\",\"explanation\":{\"str\":\"{obj1} to {obj2} distance is "
+ ],
+ "drc_err": null,
+ "drc_seconds": 37.6
+}

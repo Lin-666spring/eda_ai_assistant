@@ -220,3 +220,16 @@ python -m pytest tests/test_epro2_parser.py -q
 - [ ] 用 `.epro2` 数据集跑真实实验（DRC 覆盖率、缺陷注入），替换/扩展现有 thing_designs 实验
 - [ ] 解析器加端点串联（激活 `_check_trace_acute_angles`，并让 `segments` 真正有序）
 - [x] 走线类规则用真实数据校准阈值（见上；下一步可校准闭环收敛 / ML 置信度阈值）
+
+### 5. 尾部无铜 PCB 快照（2026-10-28 R4 批发现，已修复）
+
+`.epru` 追加式日志的**最后一个** PCB DOCHEAD 未必是"最新主板快照"——尾部
+可能是新建空板/第二块未布线板（78 板实测 4 例：LW焊台/MoCM0/MeXcon泰山派
+键盘/多协议充电站，尾部快照 186~252 条记录、零走线，真板在倒数第二个快照）。
+旧"取最后一个"口径会**静默丢整板铜**（本项目与 eprj3 转换器双侧同病，
+对检时两侧一致查空板）。
+
+修复口径：**最后一个含铜快照**（含铜判据 = LINE/ARC/VIA/POUR 任一元素带
+非空 netName，与 `_assemble` 消费铜元素口径一致；全空工程回退最后一个）。
+`_last_pcb_doc_uuid` 快筛正则允许冒号后带空格（合成夹具 json.dumps 默认分隔符）。
+回归：`tests/test_epro2_parser.py::TestSnapshotSelection`；金样重定基 1546→1627。

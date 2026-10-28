@@ -1,0 +1,495 @@
+{
+ "generated": "2026-10-28T11:20:21.772323",
+ "reason": "快照选择修复(x20/x23/x33/x37尾部空快照)后重算",
+ "boards": {
+  "x20": {
+   "ok": true,
+   "n": 21,
+   "violations": [
+    {
+     "rule": "连接器边沿布局检查",
+     "sev": "info",
+     "desc": "连接器 FPC2 距最近板边 29mm（>10mm），可能影响插拔操作"
+    },
+    {
+     "rule": "3W 串扰间距检查",
+     "sev": "warning",
+     "desc": "Bottom Layer 层 2 对走线平行间距 <3W 且重叠 ≥5.0mm；最严重 [SWDIO/USB_P] 8.7mm"
+    },
+    {
+     "rule": "3W 串扰间距检查",
+     "sev": "warning",
+     "desc": "Inner1 层 6 对走线平行间距 <3W 且重叠 ≥5.0mm；最严重 [DB14/DB15] 14.0mm"
+    },
+    {
+     "rule": "3W 串扰间距检查",
+     "sev": "warning",
+     "desc": "Top Layer 层 2 对走线平行间距 <3W 且重叠 ≥5.0mm；最严重 [SWDCLK/SWDIO] 38.1mm"
+    },
+    {
+     "rule": "晶振频率匹配",
+     "sev": "info",
+     "desc": "晶振 X1 (32.768Hz) 建议 CL=12.5pF~15pF"
+    },
+    {
+     "rule": "晶振频率匹配",
+     "sev": "info",
+     "desc": "晶振 X2 (8MHz) 建议 CL=18pF~22pF"
+    },
+    {
+     "rule": "去耦电容距离检查",
+     "sev": "warning",
+     "desc": "2 个去耦电容距 IC >15.0mm（2 对电容-IC 组合）: C13/U4(16.4mm), C43/U4(17.3mm)"
+    },
+    {
+     "rule": "光学定位点检查",
+     "sev": "info",
+     "desc": "未检测到光学定位(Mark)点器件，SMT 批量贴片前需确认"
+    },
+    {
+     "rule": "高速信号参考平面检查",
+     "sev": "warning",
+     "desc": "4 个高速网络需人工确认邻层为完整 GND 参考平面（需确认项：解析器无叠层/平面分割几何，未实测跨分割）: USB2_N, USB2_P, USB_N, USB_P"
+    },
+    {
+     "rule": "特征阻抗匹配检查",
+     "sev": "error",
+     "desc": "差分对 [USB2_N/USB2_P]: 线宽 0.152mm / 对内间距 0.305mm → Z≈130Ω，偏离目标 90Ω 超过 ±25%"
+    },
+    {
+     "rule": "特征阻抗匹配检查",
+     "sev": "error",
+     "desc": "差分对 [USB_N/USB_P]: 线宽 0.152mm / 对内间距 0.305mm → Z≈130Ω，偏离目标 90Ω 超过 ±25%"
+    },
+    {
+     "rule": "PDN 目标阻抗分析",
+     "sev": "info",
+     "desc": "5.0V/0.50A 电源(估算，板面积 7373mm²): 目标阻抗 Z_target=1000mΩ，平面电容 0.41nF（电源-地平面间距按 4 层板典型值 0.71mm），建议 ≥1 个去耦电容，IR压降≈0.5mV"
+    },
+    {
+     "rule": "电源滤波检查",
+     "sev": "warning",
+     "desc": "电源入口缺少: 大电解(≥100μF)"
+    },
+    {
+     "rule": "电源线载流检查",
+     "sev": "warning",
+     "desc": "电源网络 [VCC_3.3V] Inner1（内层）: 线宽 0.254mm 载流 0.44A ≈ 需求 0.30A，载流余量不足(<1.5×)，无故障裕量，建议宽 ≥0.148mm"
+    },
+    {
+     "rule": "电源线载流检查",
+     "sev": "error",
+     "desc": "电源网络 [DC_POWER_ADC] Bottom Layer（外层）: 线宽 0.254mm 载流 0.89A < 需求 1.00A，载流不足，需宽 ≥0.300mm"
+    },
+    {
+     "rule": "电源线载流检查",
+     "sev": "warning",
+     "desc": "电源网络 [VBAT] Bottom Layer（外层）: 线宽 0.508mm 载流 1.46A ≈ 需求 1.00A，载流余量不足(<1.5×)，无故障裕量，建议宽 ≥0.300mm"
+    },
+    {
+     "rule": "位号连续性检查",
+     "sev": "info",
+     "desc": "位号存在跳号: D3→D6(跳2号)"
+    },
+    {
+     "rule": "短桩线检查",
+     "sev": "info",
+     "desc": "5 层板高速网络 LCD_SCK, SWDCLK, USB2_P 各有 ≥2 个过孔，可能存在 stub 分支"
+    },
+    {
+     "rule": "测试点覆盖检查",
+     "sev": "info",
+     "desc": "板上未检测到测试点器件（位号 TP 前缀 / 封装 TP·TESTPOINT），10 个电源/复位/调试类关键网络缺乏专用测试点: VCC_5V, VCC_3.3V, VCC_LCD, LCD_RST, SWDIO"
+    },
+    {
+     "rule": "走线锐角检查",
+     "sev": "warning",
+     "desc": "网络 [IRON_REED_KEY] Bottom Layer 有 1 处锐角，最尖 45.3° @(-1.27, -10.55)mm"
+    },
+    {
+     "rule": "过孔热焊盘检查",
+     "sev": "info",
+     "desc": "电源/地网络过孔共 275 个（最密 [PGND] 122 个）——电源网络过孔密集，建议热焊盘/多过孔并联"
+    }
+   ]
+  },
+  "x23": {
+   "ok": true,
+   "n": 4,
+   "violations": [
+    {
+     "rule": "ESD 保护检查",
+     "sev": "warning",
+     "desc": "存在外部连接器但未检测到 TVS/ESD 保护器件"
+    },
+    {
+     "rule": "I2C 上拉电阻检查",
+     "sev": "warning",
+     "desc": "检测到 I2C 器件但未发现典型上拉电阻(2.2~10kΩ)"
+    },
+    {
+     "rule": "PDN 目标阻抗分析",
+     "sev": "info",
+     "desc": "3.3V/0.50A 电源(估算，板面积 288mm²): 目标阻抗 Z_target=660mΩ，2 层板无电源-地平面对，平面电容不适用，建议 ≥1 个去耦电容，IR压降≈0.5mV"
+    },
+    {
+     "rule": "测试点覆盖检查",
+     "sev": "info",
+     "desc": "板上未检测到测试点器件（位号 TP 前缀 / 封装 TP·TESTPOINT），2 个电源/复位/调试类关键网络缺乏专用测试点: +3V3, +3V30"
+    }
+   ]
+  },
+  "x33": {
+   "ok": true,
+   "n": 41,
+   "violations": [
+    {
+     "rule": "参数范围检查",
+     "sev": "info",
+     "desc": "R9 参数 [50kΩ] 不在E96/E24(±1%)标准系列"
+    },
+    {
+     "rule": "电容温度系数检查",
+     "sev": "info",
+     "desc": "2 个电容介质可疑（C11(电解/钽或≥10µF大容值), C2(电解/钽或≥10µF大容值)），温度系数与降额需注意：振荡/滤波/定时电路应选用 NP0/C0G(温漂<30ppm/°C)"
+    },
+    {
+     "rule": "时钟信号包地检查",
+     "sev": "info",
+     "desc": "时钟网络 [GMAC0_RXCLK] 走线长约 63mm，建议添加包地走线"
+    },
+    {
+     "rule": "时钟信号包地检查",
+     "sev": "info",
+     "desc": "时钟网络 [LCD_CLKP] 走线长约 30mm，建议添加包地走线"
+    },
+    {
+     "rule": "时钟信号包地检查",
+     "sev": "info",
+     "desc": "时钟网络 [LCD_CLKN] 走线长约 34mm，建议添加包地走线"
+    },
+    {
+     "rule": "时钟信号包地检查",
+     "sev": "info",
+     "desc": "时钟网络 [GMAC0_TXCLK] 走线长约 63mm，建议添加包地走线"
+    },
+    {
+     "rule": "时钟信号包地检查",
+     "sev": "info",
+     "desc": "时钟网络 [GMAC0_MCLKINOUT] 走线长约 31mm，建议添加包地走线"
+    },
+    {
+     "rule": "连接器边沿布局检查",
+     "sev": "info",
+     "desc": "连接器 FPC1 距最近板边 17mm（>10mm），可能影响插拔操作"
+    },
+    {
+     "rule": "连接器边沿布局检查",
+     "sev": "info",
+     "desc": "连接器 FPC4 距最近板边 26mm（>10mm），可能影响插拔操作"
+    },
+    {
+     "rule": "连接器边沿布局检查",
+     "sev": "info",
+     "desc": "连接器 U2 距最近板边 24mm（>10mm），可能影响插拔操作"
+    },
+    {
+     "rule": "3W 串扰间距检查",
+     "sev": "warning",
+     "desc": "Bottom Layer 层 1 对走线平行间距 <3W 且重叠 ≥5.0mm；最严重 [GMAC0_MCLKINOUT/GMAC0_RSTN] 5.8mm"
+    },
+    {
+     "rule": "晶振频率匹配",
+     "sev": "info",
+     "desc": "晶振 X1 (25MHz) 建议 CL=12pF~18pF"
+    },
+    {
+     "rule": "DC-DC 反馈网络检查",
+     "sev": "error",
+     "desc": "开关稳压器 U1(ETA9740E8A) 反馈网络未检出：其 8 个网络中未见挂两个分压电阻的反馈网络（FB/FEEDBACK/VSENSE 命名网或匿名分压中点，FB 分压电阻缺失）"
+    },
+    {
+     "rule": "DC-DC 反馈网络检查",
+     "sev": "error",
+     "desc": "开关稳压器 U7(TMI6260D) 反馈网络未检出：其 4 个网络中未见挂两个分压电阻的反馈网络（FB/FEEDBACK/VSENSE 命名网或匿名分压中点，FB 分压电阻缺失）"
+    },
+    {
+     "rule": "去耦电容距离检查",
+     "sev": "warning",
+     "desc": "2 个去耦电容距 IC >15.0mm（2 对电容-IC 组合）: C17/U7(16.6mm), C18/U7(16.0mm)"
+    },
+    {
+     "rule": "差分对等长检查",
+     "sev": "info",
+     "desc": "差分/等长组 [LCD_D0] 走线长度差 26.3165mm (表外差分组判据门限 2.00mm，组内平均长 42.8mm)；接口未识别，参考判定: LCD_D0N, LCD_D0P"
+    },
+    {
+     "rule": "差分对等长检查",
+     "sev": "info",
+     "desc": "差分/等长组 [LCD_CLK] 走线长度差 6.6481mm (表外差分组判据门限 1.62mm，组内平均长 16.2mm)；接口未识别，参考判定: LCD_CLKN, LCD_CLKP"
+    },
+    {
+     "rule": "差分对等长检查",
+     "sev": "info",
+     "desc": "差分/等长组 [LCD_D1] 走线长度差 13.9457mm (表外差分组判据门限 1.89mm，组内平均长 18.9mm)；接口未识别，参考判定: LCD_D1N, LCD_D1P"
+    },
+    {
+     "rule": "差分对等长检查",
+     "sev": "info",
+     "desc": "差分/等长组 [LCD_D2] 走线长度差 3.3185mm (表外差分组判据门限 1.87mm，组内平均长 18.7mm)；接口未识别，参考判定: LCD_D2N, LCD_D2P"
+    },
+    {
+     "rule": "差分对等长检查",
+     "sev": "warning",
+     "desc": "差分/等长组 [USB3_HOST1_TX] 走线长度差 3.5115mm (USB2.0判据门限 2.00mm，组内平均长 6.5mm): USB3_HOST1_SSTXN/SATA1_TXN, USB3_HOST1_SSTXP/SATA1_TXP"
+    },
+    {
+     "rule": "差分对等长检查",
+     "sev": "warning",
+     "desc": "差分/等长组 [USB3_HOST1_RX] 走线长度差 3.6819mm (USB2.0判据门限 2.00mm，组内平均长 5.6mm): USB3_HOST1_SSRXN/SATA1_RXN, USB3_HOST1_SSRXP/SATA1_RXP"
+    },
+    {
+     "rule": "差分对等长检查",
+     "sev": "info",
+     "desc": "差分/等长组 [PHY2] 走线长度差 0.3423mm (表外差分组判据门限 0.08mm，组内平均长 0.8mm)；接口未识别，参考判定: MDIN2_PHY, MDIP2_PHY"
+    },
+    {
+     "rule": "差分对等长检查",
+     "sev": "info",
+     "desc": "差分/等长组 [812_SS3D] 走线长度差 41.9202mm (表外差分组判据门限 2.00mm，组内平均长 88.6mm)；接口未识别，参考判定: 812_SS3D+, 812_SS3D-"
+    },
+    {
+     "rule": "差分对等长检查",
+     "sev": "info",
+     "desc": "差分/等长组 [812_SS1D] 走线长度差 0.6357mm (表外差分组判据门限 0.46mm，组内平均长 4.6mm)；接口未识别，参考判定: 812_SS1D+, 812_SS1D-"
+    },
+    {
+     "rule": "EMI 滤波器布局检查",
+     "sev": "warning",
+     "desc": "EMI 滤波器件距接口连接器 >30mm: L5/CN1(86mm), L5/CN2(74mm), L5/FPC1(75mm)"
+    },
+    {
+     "rule": "ESD 保护检查",
+     "sev": "warning",
+     "desc": "存在外部连接器但未检测到 TVS/ESD 保护器件"
+    },
+    {
+     "rule": "光学定位点检查",
+     "sev": "info",
+     "desc": "未检测到光学定位(Mark)点器件，SMT 批量贴片前需确认"
+    },
+    {
+     "rule": "高速信号参考平面检查",
+     "sev": "warning",
+     "desc": "4 个高速网络需人工确认邻层为完整 GND 参考平面（需确认项：解析器无叠层/平面分割几何，未实测跨分割）: USB3_HOST1_SSRXN/SATA1_RXN, USB3_HOST1_SSRXP/SATA1_RXP, USB3_HOST1_SSTXN/SATA1_TXN, USB3_HOST1_SSTXP/SATA1_TXP"
+    },
+    {
+     "rule": "特征阻抗匹配检查",
+     "sev": "error",
+     "desc": "差分对 [USB3_HOST1_SSRXN/SATA1_RXN/USB3_HOST1_SSRXP/SATA1_RXP]: 线宽 0.158mm / 对内间距 0.361mm → Z≈132Ω，偏离目标 90Ω 超过 ±25%"
+    },
+    {
+     "rule": "特征阻抗匹配检查",
+     "sev": "error",
+     "desc": "差分对 [USB3_HOST1_SSTXN/SATA1_TXN/USB3_HOST1_SSTXP/SATA1_TXP]: 线宽 0.158mm / 对内间距 0.361mm → Z≈132Ω，偏离目标 90Ω 超过 ±25%"
+    },
+    {
+     "rule": "电感饱和电流检查",
+     "sev": "info",
+     "desc": "功率电感 L1 建议验证额定电流 ≥1.3× Ipeak"
+    },
+    {
+     "rule": "天线效应检查",
+     "sev": "warning",
+     "desc": "18 个网络仅连接 ≤1 个引脚，可能为浮空网络或天线"
+    },
+    {
+     "rule": "PDN 目标阻抗分析",
+     "sev": "info",
+     "desc": "3.3V/0.50A 电源(估算，板面积 8496mm²): 目标阻抗 Z_target=660mΩ，平面电容 0.48nF（电源-地平面间距按 4 层板典型值 0.71mm），建议 ≥1 个去耦电容，IR压降≈0.5mV"
+    },
+    {
+     "rule": "功率回路面积检查",
+     "sev": "warning",
+     "desc": "检测到开关电源器件，输入电容→开关→电感→输出电容的 di/dt 回路需最小化"
+    },
+    {
+     "rule": "电源线载流检查",
+     "sev": "warning",
+     "desc": "电源网络 [VCC1V8] Inner2（内层）: 线宽 0.254mm 载流 0.44A ≈ 需求 0.30A，载流余量不足(<1.5×)，无故障裕量，建议宽 ≥0.148mm"
+    },
+    {
+     "rule": "电源线载流检查",
+     "sev": "error",
+     "desc": "电源网络 [VBAT] Top Layer（外层）: 线宽 0.254mm 载流 0.89A < 需求 1.00A，载流不足，需宽 ≥0.300mm"
+    },
+    {
+     "rule": "位号连续性检查",
+     "sev": "info",
+     "desc": "位号存在跳号: C3→C5(跳1号), C22→C25(跳2号), C38→C45(跳6号), C85→C260(跳174号) …"
+    },
+    {
+     "rule": "短桩线检查",
+     "sev": "info",
+     "desc": "4 层板高速网络 GMAC0_MCLKINOUT, GMAC0_RXCLK, GMAC0_TXCLK 各有 ≥2 个过孔，可能存在 stub 分支"
+    },
+    {
+     "rule": "开关电源布局检查",
+     "sev": "info",
+     "desc": "DC-DC U1 建议优化输入回路布局以降低 EMI"
+    },
+    {
+     "rule": "走线直角检查",
+     "sev": "info",
+     "desc": "网络 [USB_HOST_5V] Top Layer 有 2 处直角走线"
+    },
+    {
+     "rule": "过孔热焊盘检查",
+     "sev": "info",
+     "desc": "电源/地网络过孔共 290 个（最密 [GND] 201 个）——电源网络过孔密集，建议热焊盘/多过孔并联"
+    }
+   ]
+  },
+  "x37": {
+   "ok": true,
+   "n": 27,
+   "violations": [
+    {
+     "rule": "天线净空区检查",
+     "sev": "warning",
+     "desc": "无线模块 U20 天线周围需净空区"
+    },
+    {
+     "rule": "参数范围检查",
+     "sev": "info",
+     "desc": "R34 参数 [5mΩ] 不在E96/E24(±1%)标准系列"
+    },
+    {
+     "rule": "参数范围检查",
+     "sev": "info",
+     "desc": "R35 参数 [5mΩ] 不在E96/E24(±1%)标准系列"
+    },
+    {
+     "rule": "电容温度系数检查",
+     "sev": "info",
+     "desc": "4 个电容介质可疑（C17(电解/钽或≥10µF大容值), C60(电解/钽或≥10µF大容值), C61(电解/钽或≥10µF大容值), C75(电解/钽或≥10µF大容值)），温度系数与降额需注意：振荡/滤波/定时电路应选用 NP0/C0G(温漂<30ppm/°C)"
+    },
+    {
+     "rule": "板边间距检查",
+     "sev": "warning",
+     "desc": "7 个元件距板边 <3.0mm: LED1, LED2, LED3, R61, R62（另有 2 个连接器/排针/测试点等功能贴边件已豁免）"
+    },
+    {
+     "rule": "连接器边沿布局检查",
+     "sev": "info",
+     "desc": "连接器 U21 距最近板边 12mm（>10mm），可能影响插拔操作"
+    },
+    {
+     "rule": "连接器边沿布局检查",
+     "sev": "info",
+     "desc": "连接器 U22 距最近板边 22mm（>10mm），可能影响插拔操作"
+    },
+    {
+     "rule": "连接器边沿布局检查",
+     "sev": "info",
+     "desc": "连接器 U6 距最近板边 11mm（>10mm），可能影响插拔操作"
+    },
+    {
+     "rule": "3W 串扰间距检查",
+     "sev": "warning",
+     "desc": "Bottom Layer 层 6 对走线平行间距 <3W 且重叠 ≥5.0mm；最严重 [COM_DM/COM_DP] 21.3mm"
+    },
+    {
+     "rule": "3W 串扰间距检查",
+     "sev": "warning",
+     "desc": "Inner1 层 1 对走线平行间距 <3W 且重叠 ≥5.0mm；最严重 [VOS2_C3/VOUT2G_C3] 20.3mm"
+    },
+    {
+     "rule": "3W 串扰间距检查",
+     "sev": "warning",
+     "desc": "Inner2 层 6 对走线平行间距 <3W 且重叠 ≥5.0mm；最严重 [IO0/RXD0] 46.5mm"
+    },
+    {
+     "rule": "磁珠隔离检查",
+     "sev": "warning",
+     "desc": "数模混合电路缺少磁珠进行电源域隔离"
+    },
+    {
+     "rule": "光学定位点检查",
+     "sev": "info",
+     "desc": "未检测到光学定位(Mark)点器件，SMT 批量贴片前需确认"
+    },
+    {
+     "rule": "高速信号参考平面检查",
+     "sev": "warning",
+     "desc": "2 个高速网络需人工确认邻层为完整 GND 参考平面（需确认项：解析器无叠层/平面分割几何，未实测跨分割）: USB_DM, USB_DP"
+    },
+    {
+     "rule": "电感饱和电流检查",
+     "sev": "info",
+     "desc": "功率电感 L1 建议验证额定电流 ≥1.3× Ipeak"
+    },
+    {
+     "rule": "环路面积检查",
+     "sev": "info",
+     "desc": "网络 [FAN_PWM] 走线长度 61mm 且名字含高速关键词——环路面积可能偏大，需人工确认实际回流路径"
+    },
+    {
+     "rule": "封装一致性检查",
+     "sev": "warning",
+     "desc": "型号 [U262-161N-4BVC11] 出现多种封装: SMD, USB-3.1-SMD_U262-161N-4BVC11"
+    },
+    {
+     "rule": "PDN 目标阻抗分析",
+     "sev": "info",
+     "desc": "3.3V/1.00A 电源(估算，板面积 7920mm²): 目标阻抗 Z_target=330mΩ，平面电容 0.44nF（电源-地平面间距按 4 层板典型值 0.71mm），建议 ≥1 个去耦电容，IR压降≈1.0mV"
+    },
+    {
+     "rule": "功率回路面积检查",
+     "sev": "warning",
+     "desc": "检测到开关电源器件，输入电容→开关→电感→输出电容的 di/dt 回路需最小化"
+    },
+    {
+     "rule": "电源线载流检查",
+     "sev": "warning",
+     "desc": "电源网络 [VIN-H] Top Layer（外层）: 线宽 0.254mm 载流 0.89A ≈ 需求 0.60A，载流余量不足(<1.5×)，无故障裕量，建议宽 ≥0.148mm"
+    },
+    {
+     "rule": "电源线载流检查",
+     "sev": "warning",
+     "desc": "电源网络 [VIN-L] Top Layer（外层）: 线宽 0.254mm 载流 0.89A ≈ 需求 0.60A，载流余量不足(<1.5×)，无故障裕量，建议宽 ≥0.148mm"
+    },
+    {
+     "rule": "电源线载流检查",
+     "sev": "warning",
+     "desc": "电源网络 [VIN-C1&3] Top Layer（外层）: 线宽 0.203mm 载流 0.75A ≈ 需求 0.60A，载流余量不足(<1.5×)，无故障裕量，建议宽 ≥0.148mm"
+    },
+    {
+     "rule": "位号连续性检查",
+     "sev": "info",
+     "desc": "位号存在跳号: C12→C17(跳4号), C18→C21(跳2号), C23→C25(跳1号), C25→C30(跳4号) …"
+    },
+    {
+     "rule": "短桩线检查",
+     "sev": "info",
+     "desc": "4 层板高速网络 USB_DM, USB_DP 各有 ≥2 个过孔，可能存在 stub 分支"
+    },
+    {
+     "rule": "开关电源布局检查",
+     "sev": "info",
+     "desc": "DC-DC U22 建议优化输入回路布局以降低 EMI"
+    },
+    {
+     "rule": "测试点覆盖检查",
+     "sev": "info",
+     "desc": "板上未检测到测试点器件（位号 TP 前缀 / 封装 TP·TESTPOINT），2 个电源/复位/调试类关键网络缺乏专用测试点: +5V, LCD_RST"
+    },
+    {
+     "rule": "过孔热焊盘检查",
+     "sev": "info",
+     "desc": "电源/地网络过孔共 555 个（最密 [GND] 361 个）——电源网络过孔密集，建议热焊盘/多过孔并联"
+    }
+   ]
+  }
+ }
+}

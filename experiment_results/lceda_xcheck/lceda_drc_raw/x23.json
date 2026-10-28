@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "source": "x23",
+ "pcb_name": "FPC_0.5-25mm",
+ "n": 1,
+ "items": [
+  "{\"name\":\"Clearance Error\",\"list\":[{\"name\":\"Board Outline to SMD Pad\",\"list\":[{\"visible\":true,\"errorType\":\"Clearance Error\",\"errorObjType\":\"Board Outline to SMD Pad\",\"ruleName\":\"copperThickness1oz\",\"ruleTypeName\":\"Safe Spacing\",\"obj1\":{\"typeName\":\"Board Outline\",\"suffix\":\": e0\"},\"obj2\":{\"typeName\":\"SMD Pad\",\"suffix\":\": e28\"},\"layer\":\"Bottom Layer\",\"explanation\":{\"str\":\"{obj1} to {obj2} distance is "
+ ],
+ "drc_err": null,
+ "drc_seconds": 13.8
+}

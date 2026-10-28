@@ -1,0 +1,13 @@
+{
+ "ok": true,
+ "source": "x21",
+ "pcb_name": "AT32_MainController_V1.9",
+ "n": 3,
+ "items": [
+  "{\"name\":\"Clearance Error\",\"list\":[{\"name\":\"Copper Region(Filled) to Image\",\"list\":[{\"visible\":true,\"errorType\":\"Clearance Error\",\"errorObjType\":\"Copper Region(Filled) to Image\",\"ruleName\":\"Copper_copperRegion\",\"ruleTypeName\":\"Safe Spacing\",\"obj1\":{\"typeName\":\"Copper Region(Filled)\",\"suffix\":\"(PGND): e3917e21\"},\"obj2\":{\"typeName\":\"Image\",\"suffix\":\": e2178\"},\"layer\":\"Top Layer\",\"explanation\":{\"str\":",
+  "{\"name\":\"Differential Pair Error\",\"list\":[{\"name\":\"Track to Track\",\"list\":[{\"visible\":true,\"errorType\":\"Differential Pair Error\",\"errorObjType\":\"Track to Track\",\"ruleName\":\"differentialPair\",\"ruleTypeName\":\"Differential Pair\",\"obj1\":{\"suffix\":\"(1B_ISENSOR_P)\",\"typeName\":\"Track\"},\"obj2\":{\"suffix\":\"(PGND)\",\"typeName\":\"Track\"},\"explanation\":{\"str\":\"{obj1} to {obj2} length tolerance is {width}, should",
+  "{\"name\":\"Connection Error\",\"list\":[{\"name\":\"PGND\",\"list\":[{\"visible\":true,\"errorType\":\"Connection Error\",\"errorObjType\":\"Copper Region(Filled)\",\"ruleName\":\"Common\",\"obj1\":{\"typeName\":\"Copper Region(Filled)\",\"suffix\":\"(PGND): e2773e14\"},\"isFree\":true,\"net\":\"PGND\",\"explanation\":{\"str\":\"{obj1} is a free copper region\",\"param\":{\"obj1\":\"Object 1\",\"type\":\"ConnectError\"},\"errData\":{\"globalIndex\":\"err10\","
+ ],
+ "drc_err": null,
+ "drc_seconds": 31.0
+}

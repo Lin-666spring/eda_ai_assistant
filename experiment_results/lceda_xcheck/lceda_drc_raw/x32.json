@@ -1,0 +1,9 @@
+{
+ "ok": true,
+ "source": "x32",
+ "pcb_name": "摄像头补光板PCB",
+ "n": 0,
+ "items": [],
+ "drc_err": null,
+ "drc_seconds": 15.3
+}

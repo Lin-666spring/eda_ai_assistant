@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "source": "x44",
+ "pcb_name": "FlexPCIeBoardPcb",
+ "n": 1,
+ "items": [
+  "{\"name\":\"Clearance Error in the same footprint\",\"list\":[{\"name\":\"SMD Pad to TH Pad\",\"list\":[{\"visible\":true,\"errorType\":\"Clearance Error in the same footprint\",\"errorObjType\":\"SMD Pad to TH Pad\",\"ruleName\":\"copperThickness1oz\",\"ruleTypeName\":\"Safe Spacing\",\"obj1\":{\"typeName\":\"SMD Pad\",\"suffix\":\"(GND): PCIE1_C2\"},\"obj2\":{\"typeName\":\"TH Pad\",\"suffix\":\": PCIE1_C4\"},\"layer\":\"Top Layer\",\"explanation\":{"
+ ],
+ "drc_err": null,
+ "drc_seconds": 38.6
+}

@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "source": "x20",
+ "pcb_name": "前板垫板1.2",
+ "n": 1,
+ "items": [
+  "{\"name\":\"Connection Error\",\"list\":[{\"name\":\"PGND\",\"list\":[{\"visible\":true,\"errorType\":\"Connection Error\",\"errorObjType\":\"TH Pad\",\"ruleName\":\"Common\",\"obj1\":{\"typeName\":\"TH Pad\",\"suffix\":\"(PGND): e2611\"},\"isFree\":false,\"net\":\"PGND\",\"explanation\":{\"str\":\"{obj1} is disconnected from other objects of the same network\",\"param\":{\"obj1\":\"Object 1\",\"type\":\"ConnectError\"},\"errData\":{\"globalIndex\":\"err0\",\"p"
+ ],
+ "drc_err": null,
+ "drc_seconds": 19.4
+}

@@ -1,0 +1,9 @@
+{
+ "ok": true,
+ "source": "x43",
+ "pcb_name": "PCB1",
+ "n": 0,
+ "items": [],
+ "drc_err": null,
+ "drc_seconds": 24.7
+}

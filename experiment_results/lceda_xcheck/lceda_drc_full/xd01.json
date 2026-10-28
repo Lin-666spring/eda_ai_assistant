@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "source": "xd01",
+ "pcb_name": "底层电源板PCB图",
+ "n": 1,
+ "items": [
+  "{\"name\":\"Physical Error\",\"list\":[{\"name\":\"Track\",\"list\":[{\"visible\":true,\"errorType\":\"Physical Error\",\"errorObjType\":\"Track\",\"ruleName\":\"copperThickness1oz\",\"obj1\":{\"typeName\":\"Track\",\"suffix\":\"(BAT+): e220\"},\"layer\":\"内层1电源层\",\"explanation\":{\"str\":\"{obj1} stroke width is {width}, should be {shouldBe}\",\"param\":{\"width\":\"0.051mm\",\"shouldBe\":\"0.102mm ~ 2.54mm\",\"obj1\":\"Object 1\",\"type\":\"TrackError\"},\"errData\":{\"globalIndex\":\"err0\",\"position\":{\"x\":118.82493,\"y\":135.53961999999999},\"name\":\"copperThickness1oz\",\"obj1\":\"e220\",\"width\":0.2,\"minWidth\":0.40157,\"maxWidth\":10,\"layerIds\":[15]}},\"objs\":[\"e220\"],\"globalIndex\":\"err0\",\"pos\":{\"x\":118.82493,\"y\":135.53961999999999},\"parentId\":\"DRCTab|_|Errors|_|Physical Error|_|Track\"}],\"count\":1,\"title\":[\"Track\",\"(1)\"],\"visible\":true}],\"visible\":true,\"count\":1,\"title\":[\"Physical Error\",\"(1)\"]}"
+ ],
+ "drc_err": null,
+ "drc_seconds": 17.2
+}

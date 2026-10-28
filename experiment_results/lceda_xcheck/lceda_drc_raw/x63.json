@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "source": "x63",
+ "pcb_name": "PCB",
+ "n": 1,
+ "items": [
+  "{\"name\":\"Clearance Error\",\"list\":[{\"name\":\"Copper Region(Filled) to Prohibited Region\",\"list\":[{\"visible\":true,\"errorType\":\"Clearance Error\",\"errorObjType\":\"Copper Region(Filled) to Prohibited Region\",\"ruleName\":\"Copper_copperRegion\",\"ruleTypeName\":\"Safe Spacing\",\"obj1\":{\"typeName\":\"Copper Region(Filled)\",\"suffix\":\"(GND): e3517e2\"},\"obj2\":{\"typeName\":\"Prohibited Region\",\"suffix\":\": e29\"},\"layer\":\""
+ ],
+ "drc_err": null,
+ "drc_seconds": 21.8
+}

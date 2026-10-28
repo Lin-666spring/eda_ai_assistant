@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "source": "x62",
+ "pcb_name": "PCB",
+ "n": 1,
+ "items": [
+  "{\"name\":\"Differential Pair Error\",\"list\":[{\"name\":\"Track to Track\",\"list\":[{\"visible\":true,\"errorType\":\"Differential Pair Error\",\"errorObjType\":\"Track to Track\",\"ruleName\":\"differentialPair\",\"ruleTypeName\":\"Differential Pair\",\"obj1\":{\"suffix\":\"(USB_D-)\",\"typeName\":\"Track\"},\"obj2\":{\"suffix\":\"(USB_D+)\",\"typeName\":\"Track\"},\"explanation\":{\"str\":\"{obj1} to {obj2} length tolerance is {width}, should be "
+ ],
+ "drc_err": null,
+ "drc_seconds": 16.5
+}

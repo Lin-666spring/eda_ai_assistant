@@ -1,0 +1,12 @@
+{
+ "ok": true,
+ "source": "x75",
+ "pcb_name": "PCB-ESP-USB-Expansion-Board-V1_0",
+ "n": 2,
+ "items": [
+  "{\"name\":\"Clearance Error\",\"list\":[{\"name\":\"Board Outline to TH Pad\",\"list\":[{\"visible\":true,\"errorType\":\"Clearance Error\",\"errorObjType\":\"Board Outline to TH Pad\",\"ruleName\":\"copperThickness1oz\",\"ruleTypeName\":\"Safe Spacing\",\"obj1\":{\"typeName\":\"Board Outline\",\"suffix\":\": e9\"},\"obj2\":{\"typeName\":\"TH Pad\",\"suffix\":\"(GND): USB1_3\"},\"layer\":\"Top Layer\",\"explanation\":{\"str\":\"{obj1} to {obj2} distance i",
+  "{\"name\":\"Clearance Error in the same footprint\",\"list\":[{\"name\":\"Board Outline to TH Pad\",\"list\":[{\"visible\":true,\"errorType\":\"Clearance Error in the same footprint\",\"errorObjType\":\"Board Outline to TH Pad\",\"ruleName\":\"copperThickness1oz\",\"ruleTypeName\":\"Safe Spacing\",\"obj1\":{\"typeName\":\"Board Outline\",\"suffix\":\": e4e58\"},\"obj2\":{\"typeName\":\"TH Pad\",\"suffix\":\"(GND): USB1_4\"},\"layer\":\"Top Layer\",\"e"
+ ],
+ "drc_err": null,
+ "drc_seconds": 22.7
+}

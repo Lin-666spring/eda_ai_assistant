@@ -77,6 +77,12 @@ _KEEP_PCB = frozenset({
     "COMPONENT", "ATTR", "POLY", "FILL",
 })
 
+#: 快照含铜判据（见 _last_pcb_doc_uuid）：铜元素行 + 非空 netName。
+#: 行首 type 与 netName 键值都允许冒号后带空格（合成测试夹具用
+#: json.dumps 默认分隔符；真实 .epru 是压缩格式，两者都要能匹配）
+_COPPER_TYPE_RE = re.compile(r'^\{"type"\s*:\s*"(?:LINE|ARC|VIA|POUR)"')
+_COPPER_NET_RE = re.compile(r'"netName"\s*:\s*"[^"]')
+
 
 class Epro2Parser(PCBParseStrategy):
     """立创 EDA V3 ``.epro2`` 工程解析器
@@ -806,25 +812,39 @@ def _mm_points(pts, scale) -> list[tuple[float, float]]:
 
 
 def _last_pcb_doc_uuid(zf: zipfile.ZipFile, epru: str) -> Optional[str]:
-    """预扫工程日志，返回最后一个 PCB 文档的 uuid（=最新板快照）。
+    """预扫工程日志，返回最后一个**含铜** PCB 文档的 uuid（=最新板快照）。
 
-    只解析 DOCHEAD 行（子串快筛 + JSON），整条日志过一遍的开销远小于
-    把历史快照全并进结果的代价。单 PCB 文档的工程返回其 uuid，语义不变。
+    只解析 DOCHEAD 行（子串快筛 + JSON）；铜元素行只做子串判空，不 JSON
+    解析。整条日志过一遍的开销远小于把历史快照全并进结果的代价。单 PCB
+    文档的工程返回其 uuid，语义不变。
+
+    为什么不是"最后一个 PCB 文档"：日志尾部可能是新建空板/第二块未布线
+    板（78 板实测 4 例：LW焊台尾部快照零走线、真板在倒数第二个快照），
+    取最后快照会静默丢整板铜。无任何含铜快照（真·空板工程）时回退取
+    最后一个。含铜判据 = LINE/ARC/VIA/POUR 任一元素带非空 netName，与
+    _assemble 消费铜元素的口径一致。
     """
-    last = None
+    last_pcb = None
+    last_copper_pcb = None
+    cur_doc = cur_uuid = None
     with zf.open(epru) as fh:
         for raw_line in fh:
             line = raw_line.decode("utf-8", "replace").strip()
-            if '"DOCHEAD"' not in line[:80] or "||" not in line:
+            if '"DOCHEAD"' in line[:80] and "||" in line:
+                _, atom_s = line.split("||", 1)
+                try:
+                    atom = json.loads(atom_s.rstrip("|"))
+                except json.JSONDecodeError:
+                    atom = None
+                cur_doc = atom.get("docType") if atom else None
+                cur_uuid = atom.get("uuid") if atom else None
+                if cur_doc == "PCB" and cur_uuid:
+                    last_pcb = cur_uuid
                 continue
-            meta_s, atom_s = line.split("||", 1)
-            try:
-                atom = json.loads(atom_s.rstrip("|"))
-            except json.JSONDecodeError:
-                continue
-            if atom.get("docType") == "PCB":
-                last = atom.get("uuid") or last
-    return last
+            if cur_doc == "PCB" and cur_uuid \
+                    and _COPPER_TYPE_RE.match(line) and _COPPER_NET_RE.search(line):
+                last_copper_pcb = cur_uuid
+    return last_copper_pcb or last_pcb
 
 
 def _rect_corners(x: float, y: float, w: float, h: float, rot: float) -> list[tuple[float, float]]:

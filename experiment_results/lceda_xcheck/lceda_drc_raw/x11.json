@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "source": "x11",
+ "pcb_name": "PCB4_1",
+ "n": 1,
+ "items": [
+  "{\"name\":\"Physical Error\",\"list\":[{\"name\":\"Net Length Range\",\"list\":[{\"visible\":true,\"errorType\":\"Physical Error\",\"errorObjType\":\"Net Length Range\",\"ruleName\":\"netLength\",\"ruleType\":\"\",\"obj1\":{\"typeName\":\"Net\",\"suffix\":\": DAC\"},\"explanation\":{\"str\":\"{obj1} net length is {netLength}, should be {shouldBe}\",\"param\":{\"netLength\":\"0mil\",\"shouldBe\":\"3mil ~ 100000mil\",\"obj1\":\"Object 1\",\"type\":\"NetLengthEr"
+ ],
+ "drc_err": null,
+ "drc_seconds": 34.7
+}

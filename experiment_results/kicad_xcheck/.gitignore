@@ -1,0 +1,7 @@
+# 重产物不入库：均可由 README 复现命令再生
+kicad_boards/
+kicad_drc/
+output/
+dirty/
+convert_stats.json
+__pycache__/

@@ -1,0 +1,1086 @@
+{
+ "generated": "2026-10-27",
+ "boards_expected": 27,
+ "boards_ok": [
+  "x02",
+  "x05",
+  "x08",
+  "x11",
+  "x14",
+  "x15",
+  "x16",
+  "x18",
+  "x20",
+  "x21",
+  "x23",
+  "x31",
+  "x35",
+  "x38",
+  "x40",
+  "x44",
+  "x46",
+  "x47",
+  "x62",
+  "x63",
+  "x68",
+  "x69",
+  "x72",
+  "x75",
+  "x76",
+  "x77",
+  "xd01"
+ ],
+ "boards_fail": [],
+ "top_level_items": 44,
+ "total_instances": 4066,
+ "n_consistency_mismatch_vs_round1": [],
+ "categories": {
+  "Clearance Error": {
+   "total": 2377,
+   "subtypes": {
+    "Hole to Hole": {
+     "total": 36,
+     "rules": {
+      "otherClearance": {
+       "count": 34,
+       "boards": [
+        "x02",
+        "x05",
+        "x18",
+        "x31",
+        "x68"
+       ]
+      },
+      "Common": {
+       "count": 2,
+       "boards": [
+        "x38"
+       ]
+      }
+     }
+    },
+    "Board Outline to TearDrop": {
+     "total": 1,
+     "rules": {
+      "safeClearance": {
+       "count": 1,
+       "boards": [
+        "x02"
+       ]
+      }
+     }
+    },
+    "Board Outline to TH Pad": {
+     "total": 25,
+     "rules": {
+      "safeClearance": {
+       "count": 9,
+       "boards": [
+        "x02",
+        "x21"
+       ]
+      },
+      "copperThickness1oz": {
+       "count": 6,
+       "boards": [
+        "x15",
+        "x75"
+       ]
+      },
+      "Default": {
+       "count": 10,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "Board Outline to Via": {
+     "total": 14,
+     "rules": {
+      "safeClearance": {
+       "count": 13,
+       "boards": [
+        "x02",
+        "x18",
+        "x38"
+       ]
+      },
+      "copperThickness1oz": {
+       "count": 1,
+       "boards": [
+        "x40"
+       ]
+      }
+     }
+    },
+    "Board Outline to SMD Pad": {
+     "total": 181,
+     "rules": {
+      "safeClearance": {
+       "count": 56,
+       "boards": [
+        "x02",
+        "x38"
+       ]
+      },
+      "copperThickness1oz": {
+       "count": 81,
+       "boards": [
+        "x23",
+        "x35",
+        "x40"
+       ]
+      },
+      "Default": {
+       "count": 44,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "Board Outline to Slot Region": {
+     "total": 8,
+     "rules": {
+      "copperThickness1oz": {
+       "count": 8,
+       "boards": [
+        "x08",
+        "x40",
+        "x77"
+       ]
+      }
+     }
+    },
+    "TH Pad to TearDrop": {
+     "total": 1,
+     "rules": {
+      "safeClearance": {
+       "count": 1,
+       "boards": [
+        "x14"
+       ]
+      }
+     }
+    },
+    "Hole to TearDrop": {
+     "total": 2,
+     "rules": {
+      "safeClearance": {
+       "count": 2,
+       "boards": [
+        "x14"
+       ]
+      }
+     }
+    },
+    "TearDrop to Via": {
+     "total": 2,
+     "rules": {
+      "safeClearance": {
+       "count": 2,
+       "boards": [
+        "x14"
+       ]
+      }
+     }
+    },
+    "TearDrop to TearDrop": {
+     "total": 7,
+     "rules": {
+      "safeClearance": {
+       "count": 7,
+       "boards": [
+        "x14"
+       ]
+      }
+     }
+    },
+    "TearDrop to Track": {
+     "total": 1,
+     "rules": {
+      "safeClearance": {
+       "count": 1,
+       "boards": [
+        "x14"
+       ]
+      }
+     }
+    },
+    "Device to Device": {
+     "total": 57,
+     "rules": {
+      "otherClearance": {
+       "count": 57,
+       "boards": [
+        "x14"
+       ]
+      }
+     }
+    },
+    "SMD Pad to Track": {
+     "total": 93,
+     "rules": {
+      "copperThickness1oz": {
+       "count": 18,
+       "boards": [
+        "x16",
+        "x46",
+        "x47"
+       ]
+      },
+      "Default": {
+       "count": 75,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "Via to Via": {
+     "total": 5,
+     "rules": {
+      "safeClearance": {
+       "count": 5,
+       "boards": [
+        "x18"
+       ]
+      }
+     }
+    },
+    "Fill Region to Slot Region": {
+     "total": 1,
+     "rules": {
+      "safeClearance": {
+       "count": 1,
+       "boards": [
+        "x18"
+       ]
+      }
+     }
+    },
+    "Fill Region to Hole": {
+     "total": 28,
+     "rules": {
+      "safeClearance": {
+       "count": 24,
+       "boards": [
+        "x18"
+       ]
+      },
+      "copperThickness1oz": {
+       "count": 4,
+       "boards": [
+        "x72"
+       ]
+      }
+     }
+    },
+    "Fill Region to Via": {
+     "total": 28,
+     "rules": {
+      "safeClearance": {
+       "count": 24,
+       "boards": [
+        "x18"
+       ]
+      },
+      "copperThickness1oz": {
+       "count": 4,
+       "boards": [
+        "x72"
+       ]
+      }
+     }
+    },
+    "Hole to Track": {
+     "total": 103,
+     "rules": {
+      "safeClearance": {
+       "count": 1,
+       "boards": [
+        "x18"
+       ]
+      },
+      "Default": {
+       "count": 95,
+       "boards": [
+        "x31"
+       ]
+      },
+      "copperThickness1oz": {
+       "count": 7,
+       "boards": [
+        "x72"
+       ]
+      }
+     }
+    },
+    "Track to Via": {
+     "total": 29,
+     "rules": {
+      "safeClearance": {
+       "count": 9,
+       "boards": [
+        "x18"
+       ]
+      },
+      "Default": {
+       "count": 10,
+       "boards": [
+        "x31"
+       ]
+      },
+      "0": {
+       "count": 3,
+       "boards": [
+        "x69"
+       ]
+      },
+      "copperThickness1oz": {
+       "count": 7,
+       "boards": [
+        "x72"
+       ]
+      }
+     }
+    },
+    "Board Outline to Hole": {
+     "total": 11,
+     "rules": {
+      "safeClearance": {
+       "count": 1,
+       "boards": [
+        "x18"
+       ]
+      },
+      "Default": {
+       "count": 10,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "Fill Region to SMD Pad": {
+     "total": 3,
+     "rules": {
+      "safeClearance": {
+       "count": 3,
+       "boards": [
+        "x18"
+       ]
+      }
+     }
+    },
+    "Track to Track": {
+     "total": 428,
+     "rules": {
+      "safeClearance": {
+       "count": 3,
+       "boards": [
+        "x18"
+       ]
+      },
+      "Default": {
+       "count": 425,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "Copper Region(Filled) to Image": {
+     "total": 1,
+     "rules": {
+      "Copper_copperRegion": {
+       "count": 1,
+       "boards": [
+        "x21"
+       ]
+      }
+     }
+    },
+    "Hole to Slot Region": {
+     "total": 4,
+     "rules": {
+      "Default": {
+       "count": 4,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "Slot Region to TH Pad": {
+     "total": 5,
+     "rules": {
+      "Default": {
+       "count": 5,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "TH Pad to TH Pad": {
+     "total": 12,
+     "rules": {
+      "Default": {
+       "count": 12,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "Hole to TH Pad": {
+     "total": 23,
+     "rules": {
+      "Default": {
+       "count": 23,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "Hole to Via": {
+     "total": 2,
+     "rules": {
+      "Default": {
+       "count": 2,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "TH Pad to Via": {
+     "total": 2,
+     "rules": {
+      "Default": {
+       "count": 2,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "Line to Slot Region": {
+     "total": 4,
+     "rules": {
+      "Default": {
+       "count": 4,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "SMD Pad to Slot Region": {
+     "total": 23,
+     "rules": {
+      "Default": {
+       "count": 4,
+       "boards": [
+        "x31"
+       ]
+      },
+      "copperThickness1oz": {
+       "count": 19,
+       "boards": [
+        "x40",
+        "x76",
+        "x77"
+       ]
+      }
+     }
+    },
+    "Slot Region to Track": {
+     "total": 4,
+     "rules": {
+      "Default": {
+       "count": 3,
+       "boards": [
+        "x31"
+       ]
+      },
+      "copperThickness1oz": {
+       "count": 1,
+       "boards": [
+        "x40"
+       ]
+      }
+     }
+    },
+    "Copper Region(Filled) to Hole": {
+     "total": 210,
+     "rules": {
+      "Copper_gge459636": {
+       "count": 194,
+       "boards": [
+        "x31"
+       ]
+      },
+      "Copper_copperRegion": {
+       "count": 16,
+       "boards": [
+        "x72"
+       ]
+      }
+     }
+    },
+    "Copper Region(Filled) to TH Pad": {
+     "total": 231,
+     "rules": {
+      "Copper_gge459636": {
+       "count": 231,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "Line to TH Pad": {
+     "total": 6,
+     "rules": {
+      "Default": {
+       "count": 6,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "SMD Pad to TH Pad": {
+     "total": 31,
+     "rules": {
+      "Default": {
+       "count": 31,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "TH Pad to Track": {
+     "total": 95,
+     "rules": {
+      "Default": {
+       "count": 95,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "Hole to Line": {
+     "total": 9,
+     "rules": {
+      "Default": {
+       "count": 9,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "Line to Via": {
+     "total": 3,
+     "rules": {
+      "Default": {
+       "count": 3,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "Hole to SMD Pad": {
+     "total": 36,
+     "rules": {
+      "Default": {
+       "count": 36,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "SMD Pad to Via": {
+     "total": 10,
+     "rules": {
+      "Default": {
+       "count": 9,
+       "boards": [
+        "x31"
+       ]
+      },
+      "0": {
+       "count": 1,
+       "boards": [
+        "x69"
+       ]
+      }
+     }
+    },
+    "Board Outline to Line": {
+     "total": 9,
+     "rules": {
+      "Default": {
+       "count": 4,
+       "boards": [
+        "x31"
+       ]
+      },
+      "safeClearance": {
+       "count": 5,
+       "boards": [
+        "x38"
+       ]
+      }
+     }
+    },
+    "Board Outline to Copper Region(Filled)": {
+     "total": 8,
+     "rules": {
+      "Copper_gge459636": {
+       "count": 8,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "Board Outline to Track": {
+     "total": 144,
+     "rules": {
+      "Default": {
+       "count": 130,
+       "boards": [
+        "x31"
+       ]
+      },
+      "safeClearance": {
+       "count": 12,
+       "boards": [
+        "x38"
+       ]
+      },
+      "copperThickness1oz": {
+       "count": 2,
+       "boards": [
+        "x40"
+       ]
+      }
+     }
+    },
+    "Copper Region(Filled) to Line": {
+     "total": 176,
+     "rules": {
+      "Copper_gge459636": {
+       "count": 176,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "Line to SMD Pad": {
+     "total": 16,
+     "rules": {
+      "Default": {
+       "count": 16,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "SMD Pad to SMD Pad": {
+     "total": 16,
+     "rules": {
+      "Default": {
+       "count": 16,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "Copper Region(Filled) to SMD Pad": {
+     "total": 116,
+     "rules": {
+      "Copper_gge459636": {
+       "count": 116,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "Line to Track": {
+     "total": 77,
+     "rules": {
+      "Default": {
+       "count": 77,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "Board Outline to Fill Region": {
+     "total": 22,
+     "rules": {
+      "safeClearance": {
+       "count": 22,
+       "boards": [
+        "x38"
+       ]
+      }
+     }
+    },
+    "Copper Region(Filled) to Prohibited Region": {
+     "total": 1,
+     "rules": {
+      "Copper_copperRegion": {
+       "count": 1,
+       "boards": [
+        "x63"
+       ]
+      }
+     }
+    },
+    "Plane Zone to Plane Zone": {
+     "total": 1,
+     "rules": {
+      "Plane_innerPlane": {
+       "count": 1,
+       "boards": [
+        "x68"
+       ]
+      }
+     }
+    },
+    "Copper Region(Filled) to Via": {
+     "total": 16,
+     "rules": {
+      "Copper_copperRegion": {
+       "count": 16,
+       "boards": [
+        "x72"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "Physical Error": {
+   "total": 518,
+   "subtypes": {
+    "Net Length Range": {
+     "total": 7,
+     "rules": {
+      "netLength": {
+       "count": 7,
+       "boards": [
+        "x11"
+       ]
+      }
+     }
+    },
+    "Via Size": {
+     "total": 488,
+     "rules": {
+      "viaSize": {
+       "count": 488,
+       "boards": [
+        "x14",
+        "x18"
+       ]
+      }
+     }
+    },
+    "Track": {
+     "total": 23,
+     "rules": {
+      "POWER": {
+       "count": 22,
+       "boards": [
+        "x18"
+       ]
+      },
+      "copperThickness1oz": {
+       "count": 1,
+       "boards": [
+        "xd01"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "Clearance Error in the same footprint": {
+   "total": 744,
+   "subtypes": {
+    "SMD Pad to Slot Region": {
+     "total": 7,
+     "rules": {
+      "safeClearance": {
+       "count": 4,
+       "boards": [
+        "x18"
+       ]
+      },
+      "copperThickness1oz": {
+       "count": 3,
+       "boards": [
+        "x44"
+       ]
+      }
+     }
+    },
+    "SMD Pad to Via": {
+     "total": 28,
+     "rules": {
+      "safeClearance": {
+       "count": 24,
+       "boards": [
+        "x18"
+       ]
+      },
+      "copperThickness1oz": {
+       "count": 4,
+       "boards": [
+        "x72"
+       ]
+      }
+     }
+    },
+    "SMD Pad to SMD Pad": {
+     "total": 39,
+     "rules": {
+      "safeClearance": {
+       "count": 21,
+       "boards": [
+        "x18"
+       ]
+      },
+      "Default": {
+       "count": 18,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "TH Pad to Via": {
+     "total": 2,
+     "rules": {
+      "Default": {
+       "count": 2,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "Line to TH Pad": {
+     "total": 297,
+     "rules": {
+      "Default": {
+       "count": 297,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "SMD Pad to TH Pad": {
+     "total": 26,
+     "rules": {
+      "Default": {
+       "count": 23,
+       "boards": [
+        "x31"
+       ]
+      },
+      "copperThickness1oz": {
+       "count": 3,
+       "boards": [
+        "x44"
+       ]
+      }
+     }
+    },
+    "Board Outline to SMD Pad": {
+     "total": 195,
+     "rules": {
+      "Default": {
+       "count": 183,
+       "boards": [
+        "x31"
+       ]
+      },
+      "copperThickness1oz": {
+       "count": 12,
+       "boards": [
+        "x77"
+       ]
+      }
+     }
+    },
+    "Line to SMD Pad": {
+     "total": 142,
+     "rules": {
+      "Default": {
+       "count": 138,
+       "boards": [
+        "x31"
+       ]
+      },
+      "copperThickness1oz": {
+       "count": 4,
+       "boards": [
+        "x46",
+        "x47"
+       ]
+      }
+     }
+    },
+    "Slot Region to TH Pad": {
+     "total": 6,
+     "rules": {
+      "copperThickness1oz": {
+       "count": 6,
+       "boards": [
+        "x44"
+       ]
+      }
+     }
+    },
+    "Board Outline to TH Pad": {
+     "total": 2,
+     "rules": {
+      "copperThickness1oz": {
+       "count": 2,
+       "boards": [
+        "x75"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "Differential Pair Error": {
+   "total": 6,
+   "subtypes": {
+    "Track to Track": {
+     "total": 6,
+     "rules": {
+      "differentialPair": {
+       "count": 6,
+       "boards": [
+        "x18",
+        "x21",
+        "x40",
+        "x62"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "Connection Error": {
+   "total": 421,
+   "subtypes": {
+    "TH Pad": {
+     "total": 132,
+     "rules": {
+      "Common": {
+       "count": 132,
+       "boards": [
+        "x20",
+        "x31"
+       ]
+      }
+     }
+    },
+    "Copper Region(Filled)": {
+     "total": 165,
+     "rules": {
+      "Common": {
+       "count": 165,
+       "boards": [
+        "x21"
+       ]
+      }
+     }
+    },
+    "SMD Pad": {
+     "total": 99,
+     "rules": {
+      "Common": {
+       "count": 99,
+       "boards": [
+        "x31",
+        "x38",
+        "x46",
+        "x47"
+       ]
+      }
+     }
+    },
+    "Track": {
+     "total": 14,
+     "rules": {
+      "Common": {
+       "count": 14,
+       "boards": [
+        "x31"
+       ]
+      }
+     }
+    },
+    "Via": {
+     "total": 7,
+     "rules": {
+      "Common": {
+       "count": 7,
+       "boards": [
+        "x31",
+        "x46",
+        "x47"
+       ]
+      }
+     }
+    },
+    "Fill Region": {
+     "total": 3,
+     "rules": {
+      "Common": {
+       "count": 3,
+       "boards": [
+        "x38"
+       ]
+      }
+     }
+    },
+    "Line": {
+     "total": 1,
+     "rules": {
+      "Common": {
+       "count": 1,
+       "boards": [
+        "x38"
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

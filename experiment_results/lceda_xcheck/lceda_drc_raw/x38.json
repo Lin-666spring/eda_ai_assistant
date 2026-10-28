@@ -1,0 +1,12 @@
+{
+ "ok": true,
+ "source": "x38",
+ "pcb_name": "C245支架_板厚0.8",
+ "n": 2,
+ "items": [
+  "{\"name\":\"Clearance Error\",\"list\":[{\"name\":\"Board Outline to SMD Pad\",\"list\":[{\"visible\":true,\"errorType\":\"Clearance Error\",\"errorObjType\":\"Board Outline to SMD Pad\",\"ruleName\":\"safeClearance\",\"ruleTypeName\":\"Safe Spacing\",\"obj1\":{\"typeName\":\"Board Outline\",\"suffix\":\": e9\"},\"obj2\":{\"typeName\":\"SMD Pad\",\"suffix\":\"(GND): e59\"},\"layer\":\"Top Layer\",\"explanation\":{\"str\":\"{obj1} to {obj2} distance is {mi",
+  "{\"name\":\"Connection Error\",\"list\":[{\"name\":\"GND\",\"list\":[{\"visible\":true,\"errorType\":\"Connection Error\",\"errorObjType\":\"Fill Region\",\"ruleName\":\"Common\",\"obj1\":{\"typeName\":\"Fill Region\",\"suffix\":\"(GND): e248\"},\"isFree\":false,\"net\":\"GND\",\"explanation\":{\"str\":\"{obj1} is disconnected from other objects of the same network\",\"param\":{\"obj1\":\"Object 1\",\"type\":\"ConnectError\"},\"errData\":{\"globalIndex\":\"er"
+ ],
+ "drc_err": null,
+ "drc_seconds": 14.3
+}

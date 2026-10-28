@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "source": "x63",
+ "pcb_name": "PCB",
+ "n": 1,
+ "items": [
+  "{\"name\":\"Clearance Error\",\"list\":[{\"name\":\"Copper Region(Filled) to Prohibited Region\",\"list\":[{\"visible\":true,\"errorType\":\"Clearance Error\",\"errorObjType\":\"Copper Region(Filled) to Prohibited Region\",\"ruleName\":\"Copper_copperRegion\",\"ruleTypeName\":\"Safe Spacing\",\"obj1\":{\"typeName\":\"Copper Region(Filled)\",\"suffix\":\"(GND): e3517e2\"},\"obj2\":{\"typeName\":\"Prohibited Region\",\"suffix\":\": e29\"},\"layer\":\"Top Layer\",\"explanation\":{\"str\":\"{obj1} and {obj2} overlap\",\"param\":{\"obj1\":\"Object 1\",\"obj2\":\"object 2\"},\"errData\":{\"globalIndex\":\"err0\",\"position\":{\"x\":117.10083186515607,\"y\":58.783330187646925},\"name\":\"Copper_copperRegion\",\"obj1\":\"e252\",\"obj1Type\":\"Copper Region(Filled)\",\"obj2\":\"e29\",\"obj2Type\":\"Prohibited Region\",\"minDistance\":0,\"clearance\":0,\"errorType\":\"Safe Spacing\",\"isInSameComponent\":false,\"layerIds\":[1],\"obj1Suffix\":\"(GND): e3517e2\",\"obj2Suffix\":\": e29\"}},\"objs\":[\"e252\",\"e29\"],\"globalIndex\":\"err0\",\"pos\":{\"x\":117.10083186515607,\"y\":58.783330187646925},\"parentId\":\"DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Prohibited Region\"}],\"count\":1,\"title\":[\"Copper Region(Filled)\",\"to\",\"Prohibited Region\",\"(1)\"],\"visible\":true}],\"visible\":true,\"count\":1,\"title\":[\"Clearance Error\",\"(1)\"]}"
+ ],
+ "drc_err": null,
+ "drc_seconds": 16.9
+}

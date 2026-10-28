@@ -343,6 +343,74 @@ class TestEpro2Parsing:
         assert data.component_positions["R1"]["footprint_name"] == "R0402"
 
 
+# ══════════════════ 多 PCB 快照选择 ══════════════════
+
+class TestSnapshotSelection:
+    """尾部无铜快照（新建空板/第二块未布线板）不得被当作最新板快照。
+
+    78 板实测 4 例（LW焊台/MoCM0/MeXcon/多协议充电站）尾部快照零走线、
+    真板在更早快照——取"最后一个 PCB 文档"会静默丢整板铜。
+    """
+
+    def _write(self, workdir, epru_text):
+        p = workdir / "snap.epro2"
+        with zipfile.ZipFile(p, "w") as zf:
+            zf.writestr("project2.json", json.dumps({"title": "测试工程"}))
+            zf.writestr("测试工程.epru", epru_text)
+        return str(p)
+
+    def test_trailing_copperless_pcb_doc_skipped(self, workdir):
+        # 尾部追加只有 CANVAS/元件/无网络线的 PCB 文档 → 选更早的含铜快照
+        extra = [
+            _dochead("PCB", "pcb-0002"),
+            _line({"type": "CANVAS", "ticket": 40},
+                  {"originX": 0, "originY": 0, "unit": "mm"}),
+            _line({"type": "COMPONENT", "ticket": 41, "id": "z1"},
+                  {"layerId": 1, "x": 9, "y": 9, "angle": 0, "attrs": {}}),
+            _line({"type": "ATTR", "ticket": 42, "id": "z1-a"},
+                  {"parentId": "z1", "key": "Designator", "value": "ZZ1"}),
+            # 无网络的线不算铜——不能让空快照"伪装"成含铜
+            _line({"type": "LINE", "ticket": 43, "id": "z2"}, {
+                "netName": "", "layerId": 1, "startX": 0, "startY": 0,
+                "endX": 5, "endY": 5, "width": 6}),
+        ]
+        pcb = Epro2Parser().parse(self._write(workdir, build_epru() + "\n".join(extra) + "\n"))
+        assert pcb.trace_count == 1          # 第一个快照的 VCC 折线
+        assert pcb.via_count == 1
+        assert "ZZ1" not in pcb.component_positions
+
+    def test_all_snapshots_copperless_falls_back_to_last(self, workdir):
+        # 全部快照都无铜（真·空板工程）→ 维持旧语义取最后一个
+        doc = [
+            _dochead("PCB", "pcb-A"),
+            _line({"type": "COMPONENT", "ticket": 1, "id": "a1"},
+                  {"layerId": 1, "x": 1, "y": 1, "angle": 0, "attrs": {}}),
+            _line({"type": "ATTR", "ticket": 2, "id": "a1-a"},
+                  {"parentId": "a1", "key": "Designator", "value": "AA1"}),
+            _dochead("PCB", "pcb-B"),
+            _line({"type": "COMPONENT", "ticket": 3, "id": "b1"},
+                  {"layerId": 1, "x": 2, "y": 2, "angle": 0, "attrs": {}}),
+            _line({"type": "ATTR", "ticket": 4, "id": "b1-a"},
+                  {"parentId": "b1", "key": "Designator", "value": "BB1"}),
+        ]
+        pcb = Epro2Parser().parse(self._write(workdir, "\n".join(doc) + "\n"))
+        assert "BB1" in pcb.component_positions
+        assert "AA1" not in pcb.component_positions
+
+    def test_copper_in_trailing_doc_selects_it(self, workdir):
+        # 尾部快照自己有铜 → 正常选中尾部（旧语义不变的单快照延伸）
+        extra = [
+            _dochead("PCB", "pcb-0002"),
+            _line({"type": "LINE", "ticket": 44, "id": "z3"}, {
+                "netName": "GND", "layerId": 2, "startX": 0, "startY": 0,
+                "endX": 50, "endY": 0, "width": 8}),
+        ]
+        pcb = Epro2Parser().parse(self._write(workdir, build_epru() + "\n".join(extra) + "\n"))
+        assert pcb.trace_count == 1
+        assert len(pcb.traces[0].segments) == 1
+        assert pcb.via_count == 0            # 第一个快照的过孔不应混入
+
+
 # ══════════════════ 路径（多边形）解析 ══════════════════
 
 class TestPolygonPoints:

@@ -1,0 +1,54 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-28T10:58:21+0800",
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "9.0.9",
+    "schematic_parity": [],
+    "source": "probe_zone.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "间距违规 (填充区 间距 0.5000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "走线 [B] (top_layer), 长度: 10.0000 mm",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 20.0
+                    },
+                    "uuid": "15672565-55d4-4ee1-9e74-92edb5e5529f"
+                },
+                {
+                    "description": "填充区[A]在 top_layer 上, 优先级 0",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 5.0
+                    },
+                    "uuid": "fab96db2-45ce-4793-ade6-26fa27ca7f4f"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "死铜",
+            "items": [
+                {
+                    "description": "填充区[A]在 top_layer 上, 优先级 0",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 5.0
+                    },
+                    "uuid": "fab96db2-45ce-4793-ade6-26fa27ca7f4f"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        }
+    ]
+}

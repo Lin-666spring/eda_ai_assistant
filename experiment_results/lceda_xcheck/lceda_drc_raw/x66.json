@@ -1,0 +1,9 @@
+{
+ "ok": true,
+ "source": "x66",
+ "pcb_name": "ESP32-S3-V1_0_1",
+ "n": 0,
+ "items": [],
+ "drc_err": null,
+ "drc_seconds": 27.8
+}

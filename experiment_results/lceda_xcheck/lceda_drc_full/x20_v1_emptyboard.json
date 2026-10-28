@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "source": "x20",
+ "pcb_name": "前板垫板1.2",
+ "n": 1,
+ "items": [
+  "{\"name\":\"Connection Error\",\"list\":[{\"name\":\"PGND\",\"list\":[{\"visible\":true,\"errorType\":\"Connection Error\",\"errorObjType\":\"TH Pad\",\"ruleName\":\"Common\",\"obj1\":{\"typeName\":\"TH Pad\",\"suffix\":\"(PGND): e2611\"},\"isFree\":false,\"net\":\"PGND\",\"explanation\":{\"str\":\"{obj1} is disconnected from other objects of the same network\",\"param\":{\"obj1\":\"Object 1\",\"type\":\"ConnectError\"},\"errData\":{\"globalIndex\":\"err0\",\"position\":{\"x\":-55.11811,\"y\":-122.04724000000002},\"name\":\"Common\",\"obj1\":\"e2611\",\"obj1Type\":\"TH Pad\",\"net\":\"PGND\",\"isFree\":false,\"layerIds\":[12],\"errorType\":\"No Connection\",\"obj1Suffix\":\"(PGND): e2611\"}},\"objs\":[\"e2611\"],\"globalIndex\":\"err0\",\"pos\":{\"x\":-55.11811,\"y\":-122.04724000000002},\"parentId\":\"DRCTab|_|Errors|_|Connection Error|_|PGND\"},{\"visible\":true,\"errorType\":\"Connection Error\",\"errorObjType\":\"TH Pad\",\"ruleName\":\"Common\",\"obj1\":{\"typeName\":\"TH Pad\",\"suffix\":\"(PGND): e2610\"},\"isFree\":false,\"net\":\"PGND\",\"explanation\":{\"str\":\"{obj1} is disconnected from other objects of the same network\",\"param\":{\"obj1\":\"Object 1\",\"type\":\"ConnectError\"},\"errData\":{\"globalIndex\":\"err1\",\"position\":{\"x\":55.11811,\"y\":-122.04724000000002},\"name\":\"Common\",\"obj1\":\"e2610\",\"obj1Type\":\"TH Pad\",\"net\":\"PGND\",\"isFree\":false,\"layerIds\":[12],\"errorType\":\"No Connection\",\"obj1Suffix\":\"(PGND): e2610\"}},\"objs\":[\"e2610\"],\"globalIndex\":\"err1\",\"pos\":{\"x\":55.11811,\"y\":-122.04724000000002},\"parentId\":\"DRCTab|_|Errors|_|Connection Error|_|PGND\"}],\"doNotTranslate\":true,\"count\":2,\"title\":\"PGND (2)\",\"visible\":true}],\"visible\":true,\"count\":2,\"title\":[\"Connection Error\",\"(2)\"]}"
+ ],
+ "drc_err": null,
+ "drc_seconds": 18.8
+}

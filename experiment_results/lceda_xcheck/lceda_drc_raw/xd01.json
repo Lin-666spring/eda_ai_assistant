@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "source": "xd01",
+ "pcb_name": "底层电源板PCB图",
+ "n": 1,
+ "items": [
+  "{\"name\":\"Physical Error\",\"list\":[{\"name\":\"Track\",\"list\":[{\"visible\":true,\"errorType\":\"Physical Error\",\"errorObjType\":\"Track\",\"ruleName\":\"copperThickness1oz\",\"obj1\":{\"typeName\":\"Track\",\"suffix\":\"(BAT+): e220\"},\"layer\":\"内层1电源层\",\"explanation\":{\"str\":\"{obj1} stroke width is {width}, should be {shouldBe}\",\"param\":{\"width\":\"0.051mm\",\"shouldBe\":\"0.102mm ~ 2.54mm\",\"obj1\":\"Object 1\",\"type\":\"TrackError\"},\"e"
+ ],
+ "drc_err": null,
+ "drc_seconds": 25.3
+}

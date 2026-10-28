@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "source": "x62",
+ "pcb_name": "PCB",
+ "n": 1,
+ "items": [
+  "{\"name\":\"Differential Pair Error\",\"list\":[{\"name\":\"Track to Track\",\"list\":[{\"visible\":true,\"errorType\":\"Differential Pair Error\",\"errorObjType\":\"Track to Track\",\"ruleName\":\"differentialPair\",\"ruleTypeName\":\"Differential Pair\",\"obj1\":{\"suffix\":\"(USB_D-)\",\"typeName\":\"Track\"},\"obj2\":{\"suffix\":\"(USB_D+)\",\"typeName\":\"Track\"},\"explanation\":{\"str\":\"{obj1} to {obj2} length tolerance is {width}, should be {shouldBe}\",\"param\":{\"width\":\"0.841mm\",\"shouldBe\":\"<=0.254mm\",\"obj1\":\"Object 1\",\"obj2\":\"object 2\",\"type\":\"DifferentPairLengthError\"},\"errData\":{\"globalIndex\":\"err0\",\"position\":{\"x\":45.608180000000004,\"y\":48.769825},\"name\":\"differentialPair\",\"net_P\":\"USB_D-\",\"net_N\":\"USB_D+\",\"toleranceScope\":1,\"toleranceUnit\":\"mil\",\"value_P\":52.28082574134782,\"value_N\":48.96944903109616,\"unableComputeDelay\":false,\"errorType\":\"Differential Pair Error\"}},\"objs\":[\"USB_D-\",\"USB_D+\"],\"globalIndex\":\"err0\",\"globalIndexIsNet\":true,\"pos\":{\"x\":45.608180000000004,\"y\":48.769825},\"parentId\":\"DRCTab|_|Errors|_|Differential Pair Error|_|Track to Track\"}],\"count\":1,\"title\":[\"Track\",\"to\",\"Track\",\"(1)\"],\"visible\":true}],\"visible\":true,\"count\":1,\"title\":[\"Differential Pair Error\",\"(1)\"]}"
+ ],
+ "drc_err": null,
+ "drc_seconds": 25.3
+}

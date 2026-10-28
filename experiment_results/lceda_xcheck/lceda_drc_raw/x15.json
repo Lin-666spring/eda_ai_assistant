@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "source": "x15",
+ "pcb_name": "SCH-Hi-MainBoard-V1_1",
+ "n": 1,
+ "items": [
+  "{\"name\":\"Clearance Error\",\"list\":[{\"name\":\"Board Outline to TH Pad\",\"list\":[{\"visible\":true,\"errorType\":\"Clearance Error\",\"errorObjType\":\"Board Outline to TH Pad\",\"ruleName\":\"copperThickness1oz\",\"ruleTypeName\":\"Safe Spacing\",\"obj1\":{\"typeName\":\"Board Outline\",\"suffix\":\": e4812\"},\"obj2\":{\"typeName\":\"TH Pad\",\"suffix\":\"(GND): USB1_13\"},\"layer\":\"Top Layer\",\"explanation\":{\"str\":\"{obj1} to {obj2} distan"
+ ],
+ "drc_err": null,
+ "drc_seconds": 15.6
+}

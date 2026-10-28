@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "source": "x16",
+ "pcb_name": "PCB-ESP-VoCat-Base-MainBoard-V1_0",
+ "n": 1,
+ "items": [
+  "{\"name\":\"Clearance Error\",\"list\":[{\"name\":\"SMD Pad to Track\",\"list\":[{\"visible\":true,\"errorType\":\"Clearance Error\",\"errorObjType\":\"SMD Pad to Track\",\"ruleName\":\"copperThickness1oz\",\"ruleTypeName\":\"Safe Spacing\",\"obj1\":{\"typeName\":\"Track\",\"suffix\":\"(GPIO2): e1229\"},\"obj2\":{\"typeName\":\"SMD Pad\",\"suffix\":\"(GND): U5_A5\"},\"layer\":\"Top Layer\",\"explanation\":{\"str\":\"{obj1} to {obj2} distance is {minDistan"
+ ],
+ "drc_err": null,
+ "drc_seconds": 16.6
+}

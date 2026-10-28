@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "source": "x35",
+ "pcb_name": "PCB42",
+ "n": 1,
+ "items": [
+  "{\"name\":\"Clearance Error\",\"list\":[{\"name\":\"Board Outline to SMD Pad\",\"list\":[{\"visible\":true,\"errorType\":\"Clearance Error\",\"errorObjType\":\"Board Outline to SMD Pad\",\"ruleName\":\"copperThickness1oz\",\"ruleTypeName\":\"Safe Spacing\",\"obj1\":{\"typeName\":\"Board Outline\",\"suffix\":\": e559\"},\"obj2\":{\"typeName\":\"SMD Pad\",\"suffix\":\"(GND): FPC1_42\"},\"layer\":\"Top Layer\",\"explanation\":{\"str\":\"{obj1} to {obj2} dist"
+ ],
+ "drc_err": null,
+ "drc_seconds": 23.9
+}

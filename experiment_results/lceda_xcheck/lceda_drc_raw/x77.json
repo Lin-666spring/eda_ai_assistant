@@ -1,0 +1,12 @@
+{
+ "ok": true,
+ "source": "x77",
+ "pcb_name": "PCB1_1",
+ "n": 2,
+ "items": [
+  "{\"name\":\"Clearance Error\",\"list\":[{\"name\":\"Board Outline to Slot Region\",\"list\":[{\"visible\":true,\"errorType\":\"Clearance Error\",\"errorObjType\":\"Board Outline to Slot Region\",\"ruleName\":\"copperThickness1oz\",\"ruleTypeName\":\"Safe Spacing\",\"obj1\":{\"typeName\":\"Board Outline\",\"suffix\":\": e39\"},\"obj2\":{\"typeName\":\"Slot Region\",\"suffix\":\": e2732\"},\"layer\":\"Multi-Layer\",\"explanation\":{\"str\":\"{obj1} to {obj2",
+  "{\"name\":\"Clearance Error in the same footprint\",\"list\":[{\"name\":\"Board Outline to SMD Pad\",\"list\":[{\"visible\":true,\"errorType\":\"Clearance Error in the same footprint\",\"errorObjType\":\"Board Outline to SMD Pad\",\"ruleName\":\"copperThickness1oz\",\"ruleTypeName\":\"Safe Spacing\",\"obj1\":{\"typeName\":\"Board Outline\",\"suffix\":\": e31e74\"},\"obj2\":{\"typeName\":\"SMD Pad\",\"suffix\":\"(GND): USB1_12\"},\"layer\":\"Top Laye"
+ ],
+ "drc_err": null,
+ "drc_seconds": 15.7
+}
