@@ -1,0 +1,198 @@
+{
+  "baseline": "tfidf_word12_logreg",
+  "random_state": 42,
+  "config": {
+    "vectorizer": "TfidfVectorizer word 1-2gram (jieba tokens), sublinear_tf",
+    "clf": "LogisticRegression(max_iter=2000, multinomial)",
+    "C_grid": [
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0
+    ],
+    "selection": "val accuracy",
+    "seed": 42
+  },
+  "grid": [
+    {
+      "C": 0.5,
+      "val_acc": 0.8462,
+      "train_acc": 0.9935
+    },
+    {
+      "C": 1.0,
+      "val_acc": 0.859,
+      "train_acc": 0.9978
+    },
+    {
+      "C": 2.0,
+      "val_acc": 0.8718,
+      "train_acc": 0.9993
+    },
+    {
+      "C": 4.0,
+      "val_acc": 0.8718,
+      "train_acc": 1.0
+    },
+    {
+      "C": 8.0,
+      "val_acc": 0.8718,
+      "train_acc": 1.0
+    },
+    {
+      "C": 16.0,
+      "val_acc": 0.8654,
+      "train_acc": 1.0
+    }
+  ],
+  "best_C": 2.0,
+  "n_features": 2113,
+  "nnz_weights": 21130,
+  "val_accuracy": 0.8718,
+  "eval": {
+    "n": 112,
+    "accuracy": 0.8929,
+    "macro_f1": 0.8927,
+    "per_class": {
+      "BOM_ANALYSIS": {
+        "precision": 0.9,
+        "recall": 0.75,
+        "f1": 0.8182,
+        "support": 12
+      },
+      "BOM_HEALTH": {
+        "precision": 0.7143,
+        "recall": 0.9091,
+        "f1": 0.8,
+        "support": 11
+      },
+      "CODE_RULE_GEN": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 10
+      },
+      "COMPONENT_LOOKUP": {
+        "precision": 0.9091,
+        "recall": 0.9091,
+        "f1": 0.9091,
+        "support": 11
+      },
+      "LOCAL_ONLY": {
+        "precision": 0.9167,
+        "recall": 1.0,
+        "f1": 0.9565,
+        "support": 11
+      },
+      "PCB_ANALYSIS": {
+        "precision": 0.8462,
+        "recall": 0.9167,
+        "f1": 0.88,
+        "support": 12
+      },
+      "REPORT_GEN": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 11
+      },
+      "RULE_CHECK": {
+        "precision": 0.875,
+        "recall": 0.6364,
+        "f1": 0.7368,
+        "support": 11
+      },
+      "TEXT_CHAT": {
+        "precision": 0.8333,
+        "recall": 0.9091,
+        "f1": 0.8696,
+        "support": 11
+      },
+      "VISUAL": {
+        "precision": 1.0,
+        "recall": 0.9167,
+        "f1": 0.9565,
+        "support": 12
+      }
+    },
+    "errors": [
+      {
+        "text": "当前项目的布局有什么风险点",
+        "expected": "PCB_ANALYSIS",
+        "predicted": "LOCAL_ONLY",
+        "score": 0.2922
+      },
+      {
+        "text": "板框周围的禁布区留够了吗",
+        "expected": "RULE_CHECK",
+        "predicted": "PCB_ANALYSIS",
+        "score": 0.3216
+      },
+      {
+        "text": "过孔到焊盘的距离够不够",
+        "expected": "RULE_CHECK",
+        "predicted": "BOM_HEALTH",
+        "score": 0.1831
+      },
+      {
+        "text": "检查复位电路的设计有没有问题",
+        "expected": "RULE_CHECK",
+        "predicted": "PCB_ANALYSIS",
+        "score": 0.4837
+      },
+      {
+        "text": "帮我确认一下爬电距离是否满足安规",
+        "expected": "RULE_CHECK",
+        "predicted": "COMPONENT_LOOKUP",
+        "score": 0.178
+      },
+      {
+        "text": "对比一下这两个版本的BOM有什么区别",
+        "expected": "BOM_ANALYSIS",
+        "predicted": "TEXT_CHAT",
+        "score": 0.2686
+      },
+      {
+        "text": "查一下BOM中位号有没有漏标",
+        "expected": "BOM_ANALYSIS",
+        "predicted": "BOM_HEALTH",
+        "score": 0.3644
+      },
+      {
+        "text": "看看这份BOM的构成合不合理",
+        "expected": "BOM_ANALYSIS",
+        "predicted": "BOM_HEALTH",
+        "score": 0.2366
+      },
+      {
+        "text": "BOM里有没有报价异常的元件",
+        "expected": "BOM_HEALTH",
+        "predicted": "BOM_ANALYSIS",
+        "score": 0.617
+      },
+      {
+        "text": "查查这颗运放的带宽和压摆率",
+        "expected": "COMPONENT_LOOKUP",
+        "predicted": "TEXT_CHAT",
+        "score": 0.2382
+      },
+      {
+        "text": "差分线为什么要做等长处理",
+        "expected": "TEXT_CHAT",
+        "predicted": "RULE_CHECK",
+        "score": 0.3406
+      },
+      {
+        "text": "这张实物图上的元件有没有装反",
+        "expected": "VISUAL",
+        "predicted": "BOM_HEALTH",
+        "score": 0.241
+      }
+    ]
+  },
+  "fit_seconds": 0.089,
+  "latency_ms_per_sentence": 0.0104,
+  "elapsed_s": 1.213
+}

@@ -1,0 +1,219 @@
+{
+  "model": "IntentBertClassifier (hfl/rbt3 ONNX)",
+  "timestamp": "2026-10-24T15:39:45.850278",
+  "config": {
+    "epochs": 20,
+    "batch_size": 16,
+    "lr": 2e-05,
+    "weight_decay": 0.01,
+    "llrd_decay": 0.7,
+    "patience": 6,
+    "max_len": 32,
+    "seed": 42,
+    "device": "cpu",
+    "precision": "fp16",
+    "skipped_training": false
+  },
+  "training": {
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 2.3178,
+        "val_loss": 2.1983,
+        "val_acc": 0.2707
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.9789,
+        "val_loss": 1.8075,
+        "val_acc": 0.406
+      },
+      {
+        "epoch": 3,
+        "train_loss": 1.2499,
+        "val_loss": 1.1453,
+        "val_acc": 0.6541
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.6479,
+        "val_loss": 0.774,
+        "val_acc": 0.7895
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.3084,
+        "val_loss": 0.5343,
+        "val_acc": 0.8421
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.1352,
+        "val_loss": 0.4104,
+        "val_acc": 0.8647
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.0535,
+        "val_loss": 0.3513,
+        "val_acc": 0.9098
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.0253,
+        "val_loss": 0.3467,
+        "val_acc": 0.8947
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.0136,
+        "val_loss": 0.3233,
+        "val_acc": 0.9248
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.0096,
+        "val_loss": 0.3055,
+        "val_acc": 0.9173
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.007,
+        "val_loss": 0.3152,
+        "val_acc": 0.9248
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.006,
+        "val_loss": 0.3122,
+        "val_acc": 0.9248
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.0051,
+        "val_loss": 0.32,
+        "val_acc": 0.9173
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.0047,
+        "val_loss": 0.3155,
+        "val_acc": 0.9323
+      },
+      {
+        "epoch": 15,
+        "train_loss": 0.0043,
+        "val_loss": 0.3239,
+        "val_acc": 0.9173
+      },
+      {
+        "epoch": 16,
+        "train_loss": 0.004,
+        "val_loss": 0.3244,
+        "val_acc": 0.9173
+      },
+      {
+        "epoch": 17,
+        "train_loss": 0.004,
+        "val_loss": 0.3233,
+        "val_acc": 0.9248
+      },
+      {
+        "epoch": 18,
+        "train_loss": 0.0038,
+        "val_loss": 0.323,
+        "val_acc": 0.9248
+      },
+      {
+        "epoch": 19,
+        "train_loss": 0.0038,
+        "val_loss": 0.3235,
+        "val_acc": 0.9248
+      },
+      {
+        "epoch": 20,
+        "train_loss": 0.0036,
+        "val_loss": 0.3236,
+        "val_acc": 0.9248
+      }
+    ],
+    "best_epoch": 14,
+    "best_val_acc": 0.9323,
+    "stopped_early": true
+  },
+  "calibration": {
+    "temperature": 1.2,
+    "ece_before": 0.0646,
+    "ece_after": 0.0665
+  },
+  "results": {
+    "val_acc": 0.9323,
+    "eval_acc": 0.9762,
+    "eval_total": 84,
+    "per_class": {
+      "BOM_ANALYSIS": {
+        "correct": 13,
+        "total": 14
+      },
+      "BOM_HEALTH": {
+        "correct": 7,
+        "total": 7
+      },
+      "CODE_RULE_GEN": {
+        "correct": 5,
+        "total": 5
+      },
+      "COMPONENT_LOOKUP": {
+        "correct": 6,
+        "total": 6
+      },
+      "LOCAL_ONLY": {
+        "correct": 2,
+        "total": 2
+      },
+      "PCB_ANALYSIS": {
+        "correct": 21,
+        "total": 21
+      },
+      "REPORT_GEN": {
+        "correct": 6,
+        "total": 6
+      },
+      "RULE_CHECK": {
+        "correct": 13,
+        "total": 13
+      },
+      "TEXT_CHAT": {
+        "correct": 6,
+        "total": 6
+      },
+      "VISUAL": {
+        "correct": 3,
+        "total": 4
+      }
+    },
+    "errors": [
+      {
+        "text": "检查一下元件的封装对不对",
+        "expected": "BOM_ANALYSIS",
+        "predicted": "RULE_CHECK",
+        "confidence": 0.897
+      },
+      {
+        "text": "波形怎么有振铃",
+        "expected": "VISUAL",
+        "predicted": "PCB_ANALYSIS",
+        "confidence": 0.5441
+      }
+    ]
+  },
+  "artifacts": {
+    "model": "C:\\Users\\ASUS\\Desktop\\eda_ai_assistant\\data\\models\\intent_bert\\model.onnx",
+    "parity": {
+      "n_samples": 217,
+      "argmax_agreement": 1.0,
+      "max_prob_diff": 0.002209,
+      "precision": "fp16"
+    }
+  }
+}

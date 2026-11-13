@@ -1,0 +1,187 @@
+{
+  "baseline": "tfidf_char13_linearsvc",
+  "random_state": 42,
+  "config": {
+    "vectorizer": "TfidfVectorizer char 1-3gram, sublinear_tf, lowercase",
+    "clf": "LinearSVC(dual=auto, max_iter=5000)",
+    "C_grid": [
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "selection": "val accuracy",
+    "seed": 42,
+    "confidence": "softmax(decision_function), not calibrated"
+  },
+  "grid": [
+    {
+      "C": 0.25,
+      "val_acc": 0.8974,
+      "train_acc": 1.0
+    },
+    {
+      "C": 0.5,
+      "val_acc": 0.9231,
+      "train_acc": 1.0
+    },
+    {
+      "C": 1.0,
+      "val_acc": 0.9231,
+      "train_acc": 1.0
+    },
+    {
+      "C": 2.0,
+      "val_acc": 0.9487,
+      "train_acc": 1.0
+    },
+    {
+      "C": 4.0,
+      "val_acc": 0.9551,
+      "train_acc": 1.0
+    },
+    {
+      "C": 8.0,
+      "val_acc": 0.9551,
+      "train_acc": 1.0
+    }
+  ],
+  "best_C": 4.0,
+  "n_features": 5119,
+  "nnz_weights": 42600,
+  "val_accuracy": 0.9551,
+  "eval": {
+    "n": 112,
+    "accuracy": 0.9107,
+    "macro_f1": 0.9124,
+    "per_class": {
+      "BOM_ANALYSIS": {
+        "precision": 0.8333,
+        "recall": 0.8333,
+        "f1": 0.8333,
+        "support": 12
+      },
+      "BOM_HEALTH": {
+        "precision": 1.0,
+        "recall": 0.9091,
+        "f1": 0.9524,
+        "support": 11
+      },
+      "CODE_RULE_GEN": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9474,
+        "support": 10
+      },
+      "COMPONENT_LOOKUP": {
+        "precision": 1.0,
+        "recall": 0.8182,
+        "f1": 0.9,
+        "support": 11
+      },
+      "LOCAL_ONLY": {
+        "precision": 0.9167,
+        "recall": 1.0,
+        "f1": 0.9565,
+        "support": 11
+      },
+      "PCB_ANALYSIS": {
+        "precision": 0.7857,
+        "recall": 0.9167,
+        "f1": 0.8462,
+        "support": 12
+      },
+      "REPORT_GEN": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 11
+      },
+      "RULE_CHECK": {
+        "precision": 0.8182,
+        "recall": 0.8182,
+        "f1": 0.8182,
+        "support": 11
+      },
+      "TEXT_CHAT": {
+        "precision": 0.8333,
+        "recall": 0.9091,
+        "f1": 0.8696,
+        "support": 11
+      },
+      "VISUAL": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 12
+      }
+    },
+    "errors": [
+      {
+        "text": "当前项目的布局有什么风险点",
+        "expected": "PCB_ANALYSIS",
+        "predicted": "LOCAL_ONLY",
+        "score": 0.189
+      },
+      {
+        "text": "看看电源线的载流是否达标",
+        "expected": "RULE_CHECK",
+        "predicted": "PCB_ANALYSIS",
+        "score": 0.2217
+      },
+      {
+        "text": "检查复位电路的设计有没有问题",
+        "expected": "RULE_CHECK",
+        "predicted": "PCB_ANALYSIS",
+        "score": 0.2676
+      },
+      {
+        "text": "对比一下这两个版本的BOM有什么区别",
+        "expected": "BOM_ANALYSIS",
+        "predicted": "TEXT_CHAT",
+        "score": 0.1953
+      },
+      {
+        "text": "看看这份BOM的构成合不合理",
+        "expected": "BOM_ANALYSIS",
+        "predicted": "PCB_ANALYSIS",
+        "score": 0.169
+      },
+      {
+        "text": "BOM里有没有报价异常的元件",
+        "expected": "BOM_HEALTH",
+        "predicted": "BOM_ANALYSIS",
+        "score": 0.3427
+      },
+      {
+        "text": "查查这颗运放的带宽和压摆率",
+        "expected": "COMPONENT_LOOKUP",
+        "predicted": "TEXT_CHAT",
+        "score": 0.1265
+      },
+      {
+        "text": "查一下这颗电容的容值和精度",
+        "expected": "COMPONENT_LOOKUP",
+        "predicted": "RULE_CHECK",
+        "score": 0.1525
+      },
+      {
+        "text": "帮我定制一条检查差分线等长的规则",
+        "expected": "CODE_RULE_GEN",
+        "predicted": "RULE_CHECK",
+        "score": 0.2806
+      },
+      {
+        "text": "0402和0201封装哪个更好焊",
+        "expected": "TEXT_CHAT",
+        "predicted": "BOM_ANALYSIS",
+        "score": 0.248
+      }
+    ]
+  },
+  "fit_seconds": 0.062,
+  "latency_ms_per_sentence": 0.0012,
+  "elapsed_s": 0.405
+}

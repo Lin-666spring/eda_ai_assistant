@@ -1,0 +1,182 @@
+[
+  {
+    "text": "把元件库面板打开",
+    "intent": "LOCAL_ONLY",
+    "pair": "A"
+  },
+  {
+    "text": "把搜索框里的历史记录清一下",
+    "intent": "LOCAL_ONLY",
+    "pair": "A"
+  },
+  {
+    "text": "把元件搜索栏切到高级模式",
+    "intent": "LOCAL_ONLY",
+    "pair": "A"
+  },
+  {
+    "text": "打开最近文件列表里的那个工程",
+    "intent": "LOCAL_ONLY",
+    "pair": "A"
+  },
+  {
+    "text": "把元件详情窗口关掉",
+    "intent": "LOCAL_ONLY",
+    "pair": "A"
+  },
+  {
+    "text": "帮我放大一下原理图画布",
+    "intent": "LOCAL_ONLY",
+    "pair": "A"
+  },
+  {
+    "text": "帮我搜一下带CAN的收发器芯片有哪些型号",
+    "intent": "COMPONENT_LOOKUP",
+    "pair": "A"
+  },
+  {
+    "text": "元件库里找一颗LQFP-64的MCU给我备选",
+    "intent": "COMPONENT_LOOKUP",
+    "pair": "A"
+  },
+  {
+    "text": "查查TJA1050这个收发器的供电电压范围",
+    "intent": "COMPONENT_LOOKUP",
+    "pair": "A"
+  },
+  {
+    "text": "有没有带硬件SPI接口的Flash芯片，推荐一个型号",
+    "intent": "COMPONENT_LOOKUP",
+    "pair": "A"
+  },
+  {
+    "text": "找找看这颗LDO在500mA输出时的压差典型值",
+    "intent": "COMPONENT_LOOKUP",
+    "pair": "A"
+  },
+  {
+    "text": "帮我看看元件库里温漂最小的基准源是哪个型号",
+    "intent": "COMPONENT_LOOKUP",
+    "pair": "A"
+  },
+  {
+    "text": "查一下0402电容的额定电压是多少",
+    "intent": "COMPONENT_LOOKUP",
+    "pair": "B"
+  },
+  {
+    "text": "这颗MOSFET的连续电流规格是多少，帮我查查",
+    "intent": "COMPONENT_LOOKUP",
+    "pair": "B"
+  },
+  {
+    "text": "LQFP-64的引脚间距规格书里写的多少",
+    "intent": "COMPONENT_LOOKUP",
+    "pair": "B"
+  },
+  {
+    "text": "帮我查这个型号存储器的工作温度上限",
+    "intent": "COMPONENT_LOOKUP",
+    "pair": "B"
+  },
+  {
+    "text": "查查这颗DCDC芯片最大占空比能到多少",
+    "intent": "COMPONENT_LOOKUP",
+    "pair": "B"
+  },
+  {
+    "text": "这种电容的ESR规格范围查一下给我",
+    "intent": "COMPONENT_LOOKUP",
+    "pair": "B"
+  },
+  {
+    "text": "检查一下0402电容的耐压选型是否满足电源轨要求",
+    "intent": "RULE_CHECK",
+    "pair": "B"
+  },
+  {
+    "text": "核查一下这颗MOSFET的电流余量是否达标",
+    "intent": "RULE_CHECK",
+    "pair": "B"
+  },
+  {
+    "text": "帮我把全板IC的去耦电容配置核对一遍看有没有漏",
+    "intent": "RULE_CHECK",
+    "pair": "B"
+  },
+  {
+    "text": "排查一下有没有元件的耐压低于所在网络的电压",
+    "intent": "RULE_CHECK",
+    "pair": "B"
+  },
+  {
+    "text": "核对一下晶振负载电容的取值跟计算值对不对得上",
+    "intent": "RULE_CHECK",
+    "pair": "B"
+  },
+  {
+    "text": "检查一下这版选用的LDO压差会不会不满足输入输出条件",
+    "intent": "RULE_CHECK",
+    "pair": "B"
+  },
+  {
+    "text": "BOM里这些物料有哪几个是马上要断供的",
+    "intent": "BOM_HEALTH",
+    "pair": "C"
+  },
+  {
+    "text": "帮我看看清单里哪些料的备货周期超过十二周了",
+    "intent": "BOM_HEALTH",
+    "pair": "C"
+  },
+  {
+    "text": "查查这份BOM里面有没有已经EOL的器件还在用",
+    "intent": "BOM_HEALTH",
+    "pair": "C"
+  },
+  {
+    "text": "从这份清单里找出渠道最少、最难买的那几样",
+    "intent": "BOM_HEALTH",
+    "pair": "C"
+  },
+  {
+    "text": "这版BOM的物料哪些有涨价苗头，帮我盯一下",
+    "intent": "BOM_HEALTH",
+    "pair": "C"
+  },
+  {
+    "text": "帮我把风险等级最高的几种料排在前面给我看",
+    "intent": "BOM_HEALTH",
+    "pair": "C"
+  },
+  {
+    "text": "统计一下BOM里每家厂商的元件数量占比",
+    "intent": "BOM_ANALYSIS",
+    "pair": "C"
+  },
+  {
+    "text": "把BOM按封装种类分个组，看看每组的行数",
+    "intent": "BOM_ANALYSIS",
+    "pair": "C"
+  },
+  {
+    "text": "帮我把清单里物料描述一栏为空的行都找出来",
+    "intent": "BOM_ANALYSIS",
+    "pair": "C"
+  },
+  {
+    "text": "数数这份清单里有多少行是同一个料号拆开的",
+    "intent": "BOM_ANALYSIS",
+    "pair": "C"
+  },
+  {
+    "text": "把BOM里的元件按值大小排个序展示出来",
+    "intent": "BOM_ANALYSIS",
+    "pair": "C"
+  },
+  {
+    "text": "帮我核对一下清单里行号有没有断号的情况",
+    "intent": "BOM_ANALYSIS",
+    "pair": "C"
+  }
+]

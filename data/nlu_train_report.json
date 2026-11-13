@@ -1,6 +1,6 @@
 {
   "model": "IntentClassifier (TextCNN)",
-  "timestamp": "2026-10-24T15:30:24.522076",
+  "timestamp": "2026-11-13T09:31:33.231126",
   "config": {
     "vocab_size": 1468,
     "embed_dim": 96,
@@ -21,163 +21,233 @@
     "batch_size": 32,
     "learning_rate": 0.001,
     "weight_decay": 0.0001,
-    "train_samples": 1328,
-    "val_samples": 133,
-    "best_epoch": 6,
-    "best_val_acc": 0.8195,
-    "final_val_acc": 0.812
+    "train_samples": 1391,
+    "val_samples": 156,
+    "best_epoch": 15,
+    "best_val_acc": 0.9295,
+    "final_val_acc": 0.9231
   },
   "results": {
-    "train_loss_final": 0.0039,
-    "val_loss_final": 0.6263,
-    "val_acc_final": 0.812,
+    "train_loss_final": 0.005,
+    "val_loss_final": 0.248,
+    "val_acc_final": 0.9231,
     "per_class": {
       "TEXT_CHAT": {
-        "total": 16,
+        "total": 17,
         "correct": 15,
-        "accuracy": 0.9375
+        "accuracy": 0.8824
       },
       "BOM_ANALYSIS": {
-        "total": 19,
-        "correct": 16,
-        "accuracy": 0.8421
+        "total": 22,
+        "correct": 20,
+        "accuracy": 0.9091
       },
       "BOM_HEALTH": {
-        "total": 11,
-        "correct": 7,
-        "accuracy": 0.6364
+        "total": 9,
+        "correct": 8,
+        "accuracy": 0.8889
       },
       "RULE_CHECK": {
-        "total": 14,
-        "correct": 9,
-        "accuracy": 0.6429
+        "total": 16,
+        "correct": 16,
+        "accuracy": 1.0
       },
       "PCB_ANALYSIS": {
-        "total": 18,
-        "correct": 11,
-        "accuracy": 0.6111
+        "total": 21,
+        "correct": 21,
+        "accuracy": 1.0
       },
       "CODE_RULE_GEN": {
+        "total": 14,
+        "correct": 13,
+        "accuracy": 0.9286
+      },
+      "REPORT_GEN": {
         "total": 11,
         "correct": 10,
         "accuracy": 0.9091
       },
-      "REPORT_GEN": {
-        "total": 8,
-        "correct": 8,
+      "COMPONENT_LOOKUP": {
+        "total": 23,
+        "correct": 23,
         "accuracy": 1.0
       },
-      "COMPONENT_LOOKUP": {
-        "total": 25,
-        "correct": 24,
-        "accuracy": 0.96
-      },
       "VISUAL": {
-        "total": 5,
-        "correct": 4,
-        "accuracy": 0.8
+        "total": 14,
+        "correct": 13,
+        "accuracy": 0.9286
       },
       "LOCAL_ONLY": {
-        "total": 6,
-        "correct": 5,
-        "accuracy": 0.8333
+        "total": 9,
+        "correct": 6,
+        "accuracy": 0.6667
       }
     },
     "eval_set": {
       "path": "data/nlu_eval.json",
-      "total": 84,
-      "correct": 83,
-      "accuracy": 0.9881,
+      "total": 112,
+      "correct": 97,
+      "accuracy": 0.8661,
       "errors": [
         {
-          "text": "波形怎么有振铃",
+          "text": "看看电源线的载流是否达标",
+          "expected": "RULE_CHECK",
+          "predicted": "PCB_ANALYSIS"
+        },
+        {
+          "text": "帮我数一下板子上用了多少颗电容",
+          "expected": "BOM_ANALYSIS",
+          "predicted": "COMPONENT_LOOKUP"
+        },
+        {
+          "text": "看看这份BOM的构成合不合理",
+          "expected": "BOM_ANALYSIS",
+          "predicted": "REPORT_GEN"
+        },
+        {
+          "text": "BOM里有没有报价异常的元件",
+          "expected": "BOM_HEALTH",
+          "predicted": "BOM_ANALYSIS"
+        },
+        {
+          "text": "帮我确认这些元件是不是都还在产",
+          "expected": "BOM_HEALTH",
+          "predicted": "COMPONENT_LOOKUP"
+        },
+        {
+          "text": "查一下AMS1117的输出电流",
+          "expected": "COMPONENT_LOOKUP",
+          "predicted": "REPORT_GEN"
+        },
+        {
+          "text": "查查这颗运放的带宽和压摆率",
+          "expected": "COMPONENT_LOOKUP",
+          "predicted": "RULE_CHECK"
+        },
+        {
+          "text": "推荐一款低静态电流的DCDC",
+          "expected": "COMPONENT_LOOKUP",
+          "predicted": "RULE_CHECK"
+        },
+        {
+          "text": "查一下这颗电容的容值和精度",
+          "expected": "COMPONENT_LOOKUP",
+          "predicted": "RULE_CHECK"
+        },
+        {
+          "text": "帮我定制一条检查差分线等长的规则",
+          "expected": "CODE_RULE_GEN",
+          "predicted": "RULE_CHECK"
+        },
+        {
+          "text": "EDA软件里飞线是怎么产生的",
+          "expected": "TEXT_CHAT",
+          "predicted": "PCB_ANALYSIS"
+        },
+        {
+          "text": "0402和0201封装哪个更好焊",
+          "expected": "TEXT_CHAT",
+          "predicted": "BOM_ANALYSIS"
+        },
+        {
+          "text": "看看当前加载的是哪个文件",
+          "expected": "LOCAL_ONLY",
+          "predicted": "BOM_ANALYSIS"
+        },
+        {
+          "text": "显示软件的版本号",
+          "expected": "LOCAL_ONLY",
+          "predicted": "BOM_HEALTH"
+        },
+        {
+          "text": "看看这个阻抗曲线的仿真结果",
           "expected": "VISUAL",
-          "predicted": "TEXT_CHAT"
+          "predicted": "RULE_CHECK"
         }
       ]
     }
   },
   "history": {
     "train_loss": [
-      2.1357,
-      1.2722,
-      0.4122,
-      0.1477,
-      0.0629,
-      0.0341,
-      0.0226,
-      0.0146,
-      0.0112,
-      0.0089,
-      0.0078,
-      0.0073,
+      2.1335,
+      1.2516,
+      0.4213,
+      0.1515,
+      0.0705,
+      0.0426,
+      0.0278,
+      0.0165,
+      0.0141,
+      0.0106,
+      0.0099,
       0.0074,
-      0.007,
-      0.0054,
-      0.0048,
+      0.0073,
+      0.0065,
+      0.008,
+      0.0062,
       0.0051,
-      0.0046,
       0.0045,
-      0.0041,
-      0.0049,
+      0.0048,
+      0.0045,
+      0.0045,
+      0.0046,
       0.0039,
-      0.0042,
-      0.0038,
-      0.0039
+      0.0044,
+      0.005
     ],
     "val_loss": [
-      2.0112,
-      1.2132,
-      0.8309,
-      0.7077,
-      0.6615,
-      0.6165,
-      0.6413,
-      0.6122,
-      0.6036,
-      0.6066,
-      0.6062,
-      0.6393,
-      0.6275,
-      0.6183,
-      0.6124,
-      0.6237,
-      0.6226,
-      0.6264,
-      0.6307,
-      0.6278,
-      0.6253,
-      0.6254,
-      0.6256,
-      0.6264,
-      0.6263
+      1.9165,
+      1.0283,
+      0.5616,
+      0.3871,
+      0.3276,
+      0.3011,
+      0.2738,
+      0.2751,
+      0.2634,
+      0.2611,
+      0.2542,
+      0.2496,
+      0.2443,
+      0.2486,
+      0.2568,
+      0.2471,
+      0.2472,
+      0.2471,
+      0.248,
+      0.2482,
+      0.2478,
+      0.2483,
+      0.2478,
+      0.248,
+      0.248
     ],
     "val_acc": [
-      0.4135,
-      0.6692,
-      0.7444,
-      0.7594,
-      0.782,
-      0.8195,
-      0.797,
-      0.8195,
-      0.8045,
-      0.8195,
-      0.8195,
-      0.8045,
-      0.8045,
-      0.8045,
-      0.812,
-      0.812,
-      0.812,
-      0.812,
-      0.812,
-      0.812,
-      0.812,
-      0.812,
-      0.812,
-      0.812,
-      0.812
+      0.609,
+      0.7885,
+      0.859,
+      0.8974,
+      0.9038,
+      0.9103,
+      0.9103,
+      0.9103,
+      0.9167,
+      0.9167,
+      0.9167,
+      0.9231,
+      0.9231,
+      0.9167,
+      0.9295,
+      0.9231,
+      0.9231,
+      0.9231,
+      0.9231,
+      0.9231,
+      0.9231,
+      0.9231,
+      0.9231,
+      0.9231,
+      0.9231
     ]
   }
 }

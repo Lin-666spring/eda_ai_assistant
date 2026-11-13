@@ -1,0 +1,20 @@
+{
+  "textcnn": {
+    "params": 244298,
+    "artifact_bytes": 982491,
+    "load_seconds": 0.009,
+    "latency_ms_per_sentence": 0.4335,
+    "precision": "fp32",
+    "runtime": "torch CPU",
+    "eval_digest_acc": 0.8661
+  },
+  "bert_onnx": {
+    "params_est": 38518177,
+    "artifact_bytes": 77036354,
+    "load_seconds": 0.271,
+    "latency_ms_per_sentence": 4.3463,
+    "precision": "fp16",
+    "runtime": "onnxruntime CPU",
+    "eval_digest_acc": 0.9375
+  }
+}

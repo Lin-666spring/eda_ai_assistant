@@ -1,0 +1,102 @@
+[
+  {
+    "text": "帮我把这次的检查结果整理成PDF报告，顺便再看看BOM里哪些料有停产风险",
+    "intent": "REPORT_GEN",
+    "secondary": "BOM_HEALTH"
+  },
+  {
+    "text": "把这版设计的评估结论写成一份正式报告，报告里把没过的规则也列出来",
+    "intent": "REPORT_GEN",
+    "secondary": "RULE_CHECK"
+  },
+  {
+    "text": "先跑一遍全板的规则检查，跑完之后把违规项导出成一份清单",
+    "intent": "RULE_CHECK",
+    "secondary": "REPORT_GEN"
+  },
+  {
+    "text": "检查一下电源线宽够不够载流，顺便整体评价一下这块板子的电源设计",
+    "intent": "RULE_CHECK",
+    "secondary": "PCB_ANALYSIS"
+  },
+  {
+    "text": "统计一下BOM里各种封装的用量，然后把统计结果做成一张表",
+    "intent": "BOM_ANALYSIS",
+    "secondary": "REPORT_GEN"
+  },
+  {
+    "text": "把BOM里的电容按容值分组统计一下，顺便查一下其中X7R电容的规格",
+    "intent": "BOM_ANALYSIS",
+    "secondary": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "帮我确认一下这批料现在还买不买得到，确认完把有风险的元件整理成一份表",
+    "intent": "BOM_HEALTH",
+    "secondary": "REPORT_GEN"
+  },
+  {
+    "text": "看看BOM里哪些元件快要停产了，顺便把BOM中使用的封装种类也数一下",
+    "intent": "BOM_HEALTH",
+    "secondary": "BOM_ANALYSIS"
+  },
+  {
+    "text": "帮我整体评估一下这块板的布局布线质量，然后针对发现的问题跑一次规则检查",
+    "intent": "PCB_ANALYSIS",
+    "secondary": "RULE_CHECK"
+  },
+  {
+    "text": "评价一下这次设计的整体水平，再给我讲讲提升EMC性能一般有哪些手段",
+    "intent": "PCB_ANALYSIS",
+    "secondary": "TEXT_CHAT"
+  },
+  {
+    "text": "帮我写一个检查过孔密度的Python脚本，写好后直接用它跑一遍全板检查",
+    "intent": "CODE_RULE_GEN",
+    "secondary": "RULE_CHECK"
+  },
+  {
+    "text": "写一段自动统计BOM元件数量的代码，生成后顺便用它检查一下位号有没有重复",
+    "intent": "CODE_RULE_GEN",
+    "secondary": "BOM_ANALYSIS"
+  },
+  {
+    "text": "查一下TPS5430的典型应用电路，再给我讲讲Buck拓扑的工作原理",
+    "intent": "COMPONENT_LOOKUP",
+    "secondary": "TEXT_CHAT"
+  },
+  {
+    "text": "查一下AMS1117的输出电流参数，顺便看看这颗料最近缺不缺货",
+    "intent": "COMPONENT_LOOKUP",
+    "secondary": "BOM_HEALTH"
+  },
+  {
+    "text": "看看这张示波器截图上的波形振铃严不严重，再给我解释一下振铃一般是怎么引起的",
+    "intent": "VISUAL",
+    "secondary": "TEXT_CHAT"
+  },
+  {
+    "text": "帮我看看这个3D渲染图里的装配效果，顺便从整体上评一评这版布局的观感",
+    "intent": "VISUAL",
+    "secondary": "PCB_ANALYSIS"
+  },
+  {
+    "text": "先把界面切到深色主题，然后告诉我当前PCB加载的状态",
+    "intent": "LOCAL_ONLY",
+    "secondary": "PCB_ANALYSIS"
+  },
+  {
+    "text": "打开设置面板看看有哪些选项，然后把刚才的结果导出成一份报告存着",
+    "intent": "LOCAL_ONLY",
+    "secondary": "REPORT_GEN"
+  },
+  {
+    "text": "给我讲讲LDO和DCDC在效率上的差别，讲完推荐一颗5V转3.3V的低功耗LDO",
+    "intent": "TEXT_CHAT",
+    "secondary": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "什么是Tg值？另外帮我看一眼这张板材截图上的标识对不对",
+    "intent": "TEXT_CHAT",
+    "secondary": "VISUAL"
+  }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "text": "邦我讲讲电组和电溶有啥区别",
+    "intent": "TEXT_CHAT",
+    "note": "邦=帮/电组=电阻/电溶=电容"
+  },
+  {
+    "text": "问下PCB为啥要pu铜呢",
+    "intent": "TEXT_CHAT",
+    "note": "pu=铺 拼音混排"
+  },
+  {
+    "text": "啥叫过孔盖油啊，有啥子用嘛",
+    "intent": "TEXT_CHAT",
+    "note": "啥子 川渝方言"
+  },
+  {
+    "text": "帮我把BOM li面的原件都归哈类",
+    "intent": "BOM_ANALYSIS",
+    "note": "li=里/原件=元件/归哈类 方言"
+  },
+  {
+    "text": "瞅瞅这个BOM zhong有没有chongfu的料号",
+    "intent": "BOM_ANALYSIS",
+    "note": "瞅瞅 方言/zhong=中/chongfu=重复"
+  },
+  {
+    "text": "数一数BOM里电组用了好多个嘛",
+    "intent": "BOM_ANALYSIS",
+    "note": "电组=电阻/好多个 方言"
+  },
+  {
+    "text": "查哈这些料有没有廷产的",
+    "intent": "BOM_HEALTH",
+    "note": "查哈 方言/廷产=停产"
+  },
+  {
+    "text": "这个料现在交齐紧不紧哦，会不会买不到",
+    "intent": "BOM_HEALTH",
+    "note": "交齐=交期/哦 语气词"
+  },
+  {
+    "text": "BOM li的料有没得货源方面的风险嘛",
+    "intent": "BOM_HEALTH",
+    "note": "li=里/有没得 方言"
+  },
+  {
+    "text": "帮我把全板的DRC pao一遍",
+    "intent": "RULE_CHECK",
+    "note": "pao=跑 拼音混排"
+  },
+  {
+    "text": "捡查一下晶阵旁边的接地做没做好",
+    "intent": "RULE_CHECK",
+    "note": "捡查=检查/晶阵=晶振"
+  },
+  {
+    "text": "瞅瞅邹线有没有zhi jiao的违规",
+    "intent": "RULE_CHECK",
+    "note": "邹线=走线/zhi jiao=直角"
+  },
+  {
+    "text": "评一下这块板子的布ju水品咋样",
+    "intent": "PCB_ANALYSIS",
+    "note": "布ju=布局/水品=水平/咋样 方言"
+  },
+  {
+    "text": "这块板的叠层sheji得咋样，有没有啥子问题",
+    "intent": "PCB_ANALYSIS",
+    "note": "sheji=设计/咋样啥子 方言"
+  },
+  {
+    "text": "帮我看哈这块板的迪处理得咋样",
+    "intent": "PCB_ANALYSIS",
+    "note": "看哈 方言/迪=地"
+  },
+  {
+    "text": "帮我xie一个捡查过孔密度的脚本",
+    "intent": "CODE_RULE_GEN",
+    "note": "xie=写/捡查=检查"
+  },
+  {
+    "text": "搞一段代码自动统计BOM里料的shuliang",
+    "intent": "CODE_RULE_GEN",
+    "note": "搞 口语/shuliang=数量"
+  },
+  {
+    "text": "整一个自动标记违规未号的规则嘛",
+    "intent": "CODE_RULE_GEN",
+    "note": "整 方言/未号=位号"
+  },
+  {
+    "text": "把这次的检查结果导出成一份Excel的biaoge",
+    "intent": "REPORT_GEN",
+    "note": "biaoge=表格"
+  },
+  {
+    "text": "生城一份PDF的检测报告",
+    "intent": "REPORT_GEN",
+    "note": "生城=生成"
+  },
+  {
+    "text": "帮我作一份违规项目的汇总清单",
+    "intent": "REPORT_GEN",
+    "note": "作=做 错字"
+  },
+  {
+    "text": "帮偶查查AMS1117的输出电六是好多",
+    "intent": "COMPONENT_LOOKUP",
+    "note": "偶=我/电六=电流/好多 方言"
+  },
+  {
+    "text": "这个MOS管的导通电组是好多",
+    "intent": "COMPONENT_LOOKUP",
+    "note": "电组=电阻/好多 方言"
+  },
+  {
+    "text": "帮wo找一颗Dai EN脚的LDO嘛",
+    "intent": "COMPONENT_LOOKUP",
+    "note": "wo=我/Dai=带/嘛 语气词"
+  },
+  {
+    "text": "瞅一眼这个波型截图的振玲严不严重",
+    "intent": "VISUAL",
+    "note": "瞅一眼 方言/波型=波形/振玲=振铃"
+  },
+  {
+    "text": "帮我看哈这张3D试图里元件有没得装反",
+    "intent": "VISUAL",
+    "note": "看哈/有没得 方言/试图=视图"
+  },
+  {
+    "text": "这张热成像tu上哪里最烫哦",
+    "intent": "VISUAL",
+    "note": "tu=图/烫 口语/哦 语气词"
+  },
+  {
+    "text": "大开设置页mian看看",
+    "intent": "LOCAL_ONLY",
+    "note": "大开=打开/mian=面"
+  },
+  {
+    "text": "现在ruan件开的是哪个wenjian哦",
+    "intent": "LOCAL_ONLY",
+    "note": "ruan件=软件/wenjian=文件"
+  },
+  {
+    "text": "把当前版本号xianshi出来嘛",
+    "intent": "LOCAL_ONLY",
+    "note": "xianshi=显示/嘛 语气词"
+  }
+]

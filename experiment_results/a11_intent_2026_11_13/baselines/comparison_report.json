@@ -1,0 +1,1342 @@
+{
+  "meta": {
+    "generated_at": "2026-11-13T10:12:42",
+    "batch": "a11 阶段2: 同类型方向对比实验（3 个轻量基线 vs TextCNN/BERT）",
+    "protocol": "train=nlu_train_train.json(1391) / 模型选择与人工微调只用 nlu_train_val.json(156) / 评估=nlu_eval.json(112句, 与模板库零逐字重叠的纯OOD口径), random_state=42",
+    "env_note": "本批新装依赖: scikit-learn 1.9.1, jieba 0.42.1 (仅 baselines 使用, src/ 与 data/ 未改动)",
+    "reference_numbers": {
+      "TextCNN": 0.8661,
+      "BERT": 0.9375,
+      "source": "experiment_results/a11_intent_2026_11_13/subagent_training_summary.md"
+    }
+  },
+  "overall": [
+    {
+      "short": "TextCNN",
+      "in_repo": true,
+      "name": "TextCNN（自训练, in-repo 现方案）",
+      "val_accuracy": 0.9295,
+      "eval_accuracy": 0.8661,
+      "eval_errors": 15,
+      "per_class": {
+        "PCB_ANALYSIS": {
+          "precision": 0.8571,
+          "recall": 1.0,
+          "f1": 0.9231,
+          "support": 12
+        },
+        "RULE_CHECK": {
+          "precision": 0.6667,
+          "recall": 0.9091,
+          "f1": 0.7692,
+          "support": 11
+        },
+        "BOM_ANALYSIS": {
+          "precision": 0.7692,
+          "recall": 0.8333,
+          "f1": 0.8,
+          "support": 12
+        },
+        "BOM_HEALTH": {
+          "precision": 0.9,
+          "recall": 0.8182,
+          "f1": 0.8571,
+          "support": 11
+        },
+        "COMPONENT_LOOKUP": {
+          "precision": 0.7778,
+          "recall": 0.6364,
+          "f1": 0.7,
+          "support": 11
+        },
+        "CODE_RULE_GEN": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9474,
+          "support": 10
+        },
+        "REPORT_GEN": {
+          "precision": 0.8462,
+          "recall": 1.0,
+          "f1": 0.9167,
+          "support": 11
+        },
+        "TEXT_CHAT": {
+          "precision": 1.0,
+          "recall": 0.8182,
+          "f1": 0.9,
+          "support": 11
+        },
+        "LOCAL_ONLY": {
+          "precision": 1.0,
+          "recall": 0.8182,
+          "f1": 0.9,
+          "support": 11
+        },
+        "VISUAL": {
+          "precision": 1.0,
+          "recall": 0.9167,
+          "f1": 0.9565,
+          "support": 12
+        }
+      },
+      "macro_f1": 0.867,
+      "params": 244298,
+      "artifact_mb": 0.937,
+      "latency_ms": 0.4335,
+      "precision": "fp32",
+      "runtime": "torch CPU",
+      "notes": "2层Conv1D+FC, best epoch 15; 训练约12s(torch CPU); 校准T=1.0721"
+    },
+    {
+      "short": "BERT",
+      "in_repo": true,
+      "name": "Rbt3 BERT（微调+ONNX, in-repo 现方案）",
+      "val_accuracy": 0.9295,
+      "eval_accuracy": 0.9375,
+      "eval_errors": 7,
+      "per_class": {
+        "PCB_ANALYSIS": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8889,
+          "support": 12
+        },
+        "RULE_CHECK": {
+          "precision": 0.9091,
+          "recall": 0.9091,
+          "f1": 0.9091,
+          "support": 11
+        },
+        "BOM_ANALYSIS": {
+          "precision": 1.0,
+          "recall": 0.9167,
+          "f1": 0.9565,
+          "support": 12
+        },
+        "BOM_HEALTH": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 11
+        },
+        "COMPONENT_LOOKUP": {
+          "precision": 0.8333,
+          "recall": 0.9091,
+          "f1": 0.8696,
+          "support": 11
+        },
+        "CODE_RULE_GEN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "REPORT_GEN": {
+          "precision": 0.9167,
+          "recall": 1.0,
+          "f1": 0.9565,
+          "support": 11
+        },
+        "TEXT_CHAT": {
+          "precision": 1.0,
+          "recall": 0.9091,
+          "f1": 0.9524,
+          "support": 11
+        },
+        "LOCAL_ONLY": {
+          "precision": 1.0,
+          "recall": 0.7273,
+          "f1": 0.8421,
+          "support": 11
+        },
+        "VISUAL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 12
+        }
+      },
+      "macro_f1": 0.9375,
+      "params": 38518177,
+      "artifact_mb": 73.47,
+      "latency_ms": 4.3463,
+      "precision": "fp16",
+      "runtime": "onnxruntime CPU",
+      "notes": "rbt3 6层, fp16 ONNX; 训练约6min; 内置校准T=1.05, ECE 0.0277"
+    },
+    {
+      "short": "Keyword",
+      "in_repo": false,
+      "name": "关键词/规则匹配（自动提取400词+人工微调）",
+      "val_accuracy": 0.8718,
+      "eval_accuracy": 0.7589,
+      "eval_errors": 27,
+      "per_class": {
+        "BOM_ANALYSIS": {
+          "precision": 0.875,
+          "recall": 0.5833,
+          "f1": 0.7,
+          "support": 12
+        },
+        "BOM_HEALTH": {
+          "precision": 0.8462,
+          "recall": 1.0,
+          "f1": 0.9167,
+          "support": 11
+        },
+        "CODE_RULE_GEN": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9474,
+          "support": 10
+        },
+        "COMPONENT_LOOKUP": {
+          "precision": 0.8571,
+          "recall": 0.5455,
+          "f1": 0.6667,
+          "support": 11
+        },
+        "LOCAL_ONLY": {
+          "precision": 0.5789,
+          "recall": 1.0,
+          "f1": 0.7333,
+          "support": 11
+        },
+        "PCB_ANALYSIS": {
+          "precision": 1.0,
+          "recall": 0.5833,
+          "f1": 0.7368,
+          "support": 12
+        },
+        "REPORT_GEN": {
+          "precision": 0.6111,
+          "recall": 1.0,
+          "f1": 0.7586,
+          "support": 11
+        },
+        "RULE_CHECK": {
+          "precision": 0.6667,
+          "recall": 0.3636,
+          "f1": 0.4706,
+          "support": 11
+        },
+        "TEXT_CHAT": {
+          "precision": 0.8,
+          "recall": 0.7273,
+          "f1": 0.7619,
+          "support": 11
+        },
+        "VISUAL": {
+          "precision": 0.7333,
+          "recall": 0.9167,
+          "f1": 0.8148,
+          "support": 12
+        }
+      },
+      "macro_f1": 0.7507,
+      "params": 858,
+      "artifact_mb": null,
+      "latency_ms": 0.065,
+      "precision": "—",
+      "runtime": "纯Python",
+      "notes": "429关键词(自动400+人工微调30条), 零训练, zero-hit回退7/112句, 人工微调仅用val"
+    },
+    {
+      "short": "TFIDF-LR",
+      "in_repo": false,
+      "name": "TF-IDF word1-2gram + LogisticRegression",
+      "val_accuracy": 0.8718,
+      "eval_accuracy": 0.8929,
+      "eval_errors": 12,
+      "per_class": {
+        "BOM_ANALYSIS": {
+          "precision": 0.9,
+          "recall": 0.75,
+          "f1": 0.8182,
+          "support": 12
+        },
+        "BOM_HEALTH": {
+          "precision": 0.7143,
+          "recall": 0.9091,
+          "f1": 0.8,
+          "support": 11
+        },
+        "CODE_RULE_GEN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "COMPONENT_LOOKUP": {
+          "precision": 0.9091,
+          "recall": 0.9091,
+          "f1": 0.9091,
+          "support": 11
+        },
+        "LOCAL_ONLY": {
+          "precision": 0.9167,
+          "recall": 1.0,
+          "f1": 0.9565,
+          "support": 11
+        },
+        "PCB_ANALYSIS": {
+          "precision": 0.8462,
+          "recall": 0.9167,
+          "f1": 0.88,
+          "support": 12
+        },
+        "REPORT_GEN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 11
+        },
+        "RULE_CHECK": {
+          "precision": 0.875,
+          "recall": 0.6364,
+          "f1": 0.7368,
+          "support": 11
+        },
+        "TEXT_CHAT": {
+          "precision": 0.8333,
+          "recall": 0.9091,
+          "f1": 0.8696,
+          "support": 11
+        },
+        "VISUAL": {
+          "precision": 1.0,
+          "recall": 0.9167,
+          "f1": 0.9565,
+          "support": 12
+        }
+      },
+      "macro_f1": 0.8927,
+      "params": 21130,
+      "artifact_mb": null,
+      "latency_ms": 0.0104,
+      "precision": "fp32",
+      "runtime": "sklearn",
+      "notes": "jieba分词, 2113特征, C=2.0(val选择), 训练0.089s"
+    },
+    {
+      "short": "TFIDF-SVC",
+      "in_repo": false,
+      "name": "TF-IDF char1-3gram + LinearSVC",
+      "val_accuracy": 0.9551,
+      "eval_accuracy": 0.9107,
+      "eval_errors": 10,
+      "per_class": {
+        "BOM_ANALYSIS": {
+          "precision": 0.8333,
+          "recall": 0.8333,
+          "f1": 0.8333,
+          "support": 12
+        },
+        "BOM_HEALTH": {
+          "precision": 1.0,
+          "recall": 0.9091,
+          "f1": 0.9524,
+          "support": 11
+        },
+        "CODE_RULE_GEN": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9474,
+          "support": 10
+        },
+        "COMPONENT_LOOKUP": {
+          "precision": 1.0,
+          "recall": 0.8182,
+          "f1": 0.9,
+          "support": 11
+        },
+        "LOCAL_ONLY": {
+          "precision": 0.9167,
+          "recall": 1.0,
+          "f1": 0.9565,
+          "support": 11
+        },
+        "PCB_ANALYSIS": {
+          "precision": 0.7857,
+          "recall": 0.9167,
+          "f1": 0.8462,
+          "support": 12
+        },
+        "REPORT_GEN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 11
+        },
+        "RULE_CHECK": {
+          "precision": 0.8182,
+          "recall": 0.8182,
+          "f1": 0.8182,
+          "support": 11
+        },
+        "TEXT_CHAT": {
+          "precision": 0.8333,
+          "recall": 0.9091,
+          "f1": 0.8696,
+          "support": 11
+        },
+        "VISUAL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 12
+        }
+      },
+      "macro_f1": 0.9124,
+      "params": 42600,
+      "artifact_mb": null,
+      "latency_ms": 0.0012,
+      "precision": "fp32",
+      "runtime": "sklearn",
+      "notes": "字符级1-3gram, 5119特征, C=4.0(val选择), 训练0.062s; softmax(决策值)置信度未校准"
+    }
+  ],
+  "per_class_f1": {
+    "TextCNN": {
+      "PCB_ANALYSIS": {
+        "precision": 0.8571,
+        "recall": 1.0,
+        "f1": 0.9231,
+        "support": 12
+      },
+      "RULE_CHECK": {
+        "precision": 0.6667,
+        "recall": 0.9091,
+        "f1": 0.7692,
+        "support": 11
+      },
+      "BOM_ANALYSIS": {
+        "precision": 0.7692,
+        "recall": 0.8333,
+        "f1": 0.8,
+        "support": 12
+      },
+      "BOM_HEALTH": {
+        "precision": 0.9,
+        "recall": 0.8182,
+        "f1": 0.8571,
+        "support": 11
+      },
+      "COMPONENT_LOOKUP": {
+        "precision": 0.7778,
+        "recall": 0.6364,
+        "f1": 0.7,
+        "support": 11
+      },
+      "CODE_RULE_GEN": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9474,
+        "support": 10
+      },
+      "REPORT_GEN": {
+        "precision": 0.8462,
+        "recall": 1.0,
+        "f1": 0.9167,
+        "support": 11
+      },
+      "TEXT_CHAT": {
+        "precision": 1.0,
+        "recall": 0.8182,
+        "f1": 0.9,
+        "support": 11
+      },
+      "LOCAL_ONLY": {
+        "precision": 1.0,
+        "recall": 0.8182,
+        "f1": 0.9,
+        "support": 11
+      },
+      "VISUAL": {
+        "precision": 1.0,
+        "recall": 0.9167,
+        "f1": 0.9565,
+        "support": 12
+      }
+    },
+    "BERT": {
+      "PCB_ANALYSIS": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8889,
+        "support": 12
+      },
+      "RULE_CHECK": {
+        "precision": 0.9091,
+        "recall": 0.9091,
+        "f1": 0.9091,
+        "support": 11
+      },
+      "BOM_ANALYSIS": {
+        "precision": 1.0,
+        "recall": 0.9167,
+        "f1": 0.9565,
+        "support": 12
+      },
+      "BOM_HEALTH": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 11
+      },
+      "COMPONENT_LOOKUP": {
+        "precision": 0.8333,
+        "recall": 0.9091,
+        "f1": 0.8696,
+        "support": 11
+      },
+      "CODE_RULE_GEN": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 10
+      },
+      "REPORT_GEN": {
+        "precision": 0.9167,
+        "recall": 1.0,
+        "f1": 0.9565,
+        "support": 11
+      },
+      "TEXT_CHAT": {
+        "precision": 1.0,
+        "recall": 0.9091,
+        "f1": 0.9524,
+        "support": 11
+      },
+      "LOCAL_ONLY": {
+        "precision": 1.0,
+        "recall": 0.7273,
+        "f1": 0.8421,
+        "support": 11
+      },
+      "VISUAL": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 12
+      }
+    },
+    "Keyword": {
+      "BOM_ANALYSIS": {
+        "precision": 0.875,
+        "recall": 0.5833,
+        "f1": 0.7,
+        "support": 12
+      },
+      "BOM_HEALTH": {
+        "precision": 0.8462,
+        "recall": 1.0,
+        "f1": 0.9167,
+        "support": 11
+      },
+      "CODE_RULE_GEN": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9474,
+        "support": 10
+      },
+      "COMPONENT_LOOKUP": {
+        "precision": 0.8571,
+        "recall": 0.5455,
+        "f1": 0.6667,
+        "support": 11
+      },
+      "LOCAL_ONLY": {
+        "precision": 0.5789,
+        "recall": 1.0,
+        "f1": 0.7333,
+        "support": 11
+      },
+      "PCB_ANALYSIS": {
+        "precision": 1.0,
+        "recall": 0.5833,
+        "f1": 0.7368,
+        "support": 12
+      },
+      "REPORT_GEN": {
+        "precision": 0.6111,
+        "recall": 1.0,
+        "f1": 0.7586,
+        "support": 11
+      },
+      "RULE_CHECK": {
+        "precision": 0.6667,
+        "recall": 0.3636,
+        "f1": 0.4706,
+        "support": 11
+      },
+      "TEXT_CHAT": {
+        "precision": 0.8,
+        "recall": 0.7273,
+        "f1": 0.7619,
+        "support": 11
+      },
+      "VISUAL": {
+        "precision": 0.7333,
+        "recall": 0.9167,
+        "f1": 0.8148,
+        "support": 12
+      }
+    },
+    "TFIDF-LR": {
+      "BOM_ANALYSIS": {
+        "precision": 0.9,
+        "recall": 0.75,
+        "f1": 0.8182,
+        "support": 12
+      },
+      "BOM_HEALTH": {
+        "precision": 0.7143,
+        "recall": 0.9091,
+        "f1": 0.8,
+        "support": 11
+      },
+      "CODE_RULE_GEN": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 10
+      },
+      "COMPONENT_LOOKUP": {
+        "precision": 0.9091,
+        "recall": 0.9091,
+        "f1": 0.9091,
+        "support": 11
+      },
+      "LOCAL_ONLY": {
+        "precision": 0.9167,
+        "recall": 1.0,
+        "f1": 0.9565,
+        "support": 11
+      },
+      "PCB_ANALYSIS": {
+        "precision": 0.8462,
+        "recall": 0.9167,
+        "f1": 0.88,
+        "support": 12
+      },
+      "REPORT_GEN": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 11
+      },
+      "RULE_CHECK": {
+        "precision": 0.875,
+        "recall": 0.6364,
+        "f1": 0.7368,
+        "support": 11
+      },
+      "TEXT_CHAT": {
+        "precision": 0.8333,
+        "recall": 0.9091,
+        "f1": 0.8696,
+        "support": 11
+      },
+      "VISUAL": {
+        "precision": 1.0,
+        "recall": 0.9167,
+        "f1": 0.9565,
+        "support": 12
+      }
+    },
+    "TFIDF-SVC": {
+      "BOM_ANALYSIS": {
+        "precision": 0.8333,
+        "recall": 0.8333,
+        "f1": 0.8333,
+        "support": 12
+      },
+      "BOM_HEALTH": {
+        "precision": 1.0,
+        "recall": 0.9091,
+        "f1": 0.9524,
+        "support": 11
+      },
+      "CODE_RULE_GEN": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9474,
+        "support": 10
+      },
+      "COMPONENT_LOOKUP": {
+        "precision": 1.0,
+        "recall": 0.8182,
+        "f1": 0.9,
+        "support": 11
+      },
+      "LOCAL_ONLY": {
+        "precision": 0.9167,
+        "recall": 1.0,
+        "f1": 0.9565,
+        "support": 11
+      },
+      "PCB_ANALYSIS": {
+        "precision": 0.7857,
+        "recall": 0.9167,
+        "f1": 0.8462,
+        "support": 12
+      },
+      "REPORT_GEN": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 11
+      },
+      "RULE_CHECK": {
+        "precision": 0.8182,
+        "recall": 0.8182,
+        "f1": 0.8182,
+        "support": 11
+      },
+      "TEXT_CHAT": {
+        "precision": 0.8333,
+        "recall": 0.9091,
+        "f1": 0.8696,
+        "support": 11
+      },
+      "VISUAL": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 12
+      }
+    }
+  },
+  "per_class_f1_diff_vs_repo": {
+    "Keyword": {
+      "PCB_ANALYSIS": {
+        "vs_TextCNN": -0.1863,
+        "vs_BERT": -0.1521
+      },
+      "RULE_CHECK": {
+        "vs_TextCNN": -0.2986,
+        "vs_BERT": -0.4385
+      },
+      "BOM_ANALYSIS": {
+        "vs_TextCNN": -0.1,
+        "vs_BERT": -0.2565
+      },
+      "BOM_HEALTH": {
+        "vs_TextCNN": 0.0596,
+        "vs_BERT": -0.0833
+      },
+      "REPORT_GEN": {
+        "vs_TextCNN": -0.1581,
+        "vs_BERT": -0.1979
+      },
+      "TEXT_CHAT": {
+        "vs_TextCNN": -0.1381,
+        "vs_BERT": -0.1905
+      },
+      "COMPONENT_LOOKUP": {
+        "vs_TextCNN": -0.0333,
+        "vs_BERT": -0.2029
+      },
+      "CODE_RULE_GEN": {
+        "vs_TextCNN": 0.0,
+        "vs_BERT": -0.0526
+      },
+      "VISUAL": {
+        "vs_TextCNN": -0.1417,
+        "vs_BERT": -0.1852
+      },
+      "LOCAL_ONLY": {
+        "vs_TextCNN": -0.1667,
+        "vs_BERT": -0.1088
+      }
+    },
+    "TFIDF-LR": {
+      "PCB_ANALYSIS": {
+        "vs_TextCNN": -0.0431,
+        "vs_BERT": -0.0089
+      },
+      "RULE_CHECK": {
+        "vs_TextCNN": -0.0324,
+        "vs_BERT": -0.1723
+      },
+      "BOM_ANALYSIS": {
+        "vs_TextCNN": 0.0182,
+        "vs_BERT": -0.1383
+      },
+      "BOM_HEALTH": {
+        "vs_TextCNN": -0.0571,
+        "vs_BERT": -0.2
+      },
+      "REPORT_GEN": {
+        "vs_TextCNN": 0.0833,
+        "vs_BERT": 0.0435
+      },
+      "TEXT_CHAT": {
+        "vs_TextCNN": -0.0304,
+        "vs_BERT": -0.0828
+      },
+      "COMPONENT_LOOKUP": {
+        "vs_TextCNN": 0.2091,
+        "vs_BERT": 0.0395
+      },
+      "CODE_RULE_GEN": {
+        "vs_TextCNN": 0.0526,
+        "vs_BERT": 0.0
+      },
+      "VISUAL": {
+        "vs_TextCNN": 0.0,
+        "vs_BERT": -0.0435
+      },
+      "LOCAL_ONLY": {
+        "vs_TextCNN": 0.0565,
+        "vs_BERT": 0.1144
+      }
+    },
+    "TFIDF-SVC": {
+      "PCB_ANALYSIS": {
+        "vs_TextCNN": -0.0769,
+        "vs_BERT": -0.0427
+      },
+      "RULE_CHECK": {
+        "vs_TextCNN": 0.049,
+        "vs_BERT": -0.0909
+      },
+      "BOM_ANALYSIS": {
+        "vs_TextCNN": 0.0333,
+        "vs_BERT": -0.1232
+      },
+      "BOM_HEALTH": {
+        "vs_TextCNN": 0.0953,
+        "vs_BERT": -0.0476
+      },
+      "REPORT_GEN": {
+        "vs_TextCNN": 0.0833,
+        "vs_BERT": 0.0435
+      },
+      "TEXT_CHAT": {
+        "vs_TextCNN": -0.0304,
+        "vs_BERT": -0.0828
+      },
+      "COMPONENT_LOOKUP": {
+        "vs_TextCNN": 0.2,
+        "vs_BERT": 0.0304
+      },
+      "CODE_RULE_GEN": {
+        "vs_TextCNN": 0.0,
+        "vs_BERT": -0.0526
+      },
+      "VISUAL": {
+        "vs_TextCNN": 0.0435,
+        "vs_BERT": 0.0
+      },
+      "LOCAL_ONLY": {
+        "vs_TextCNN": 0.0565,
+        "vs_BERT": 0.1144
+      }
+    }
+  },
+  "axis_rows": [
+    {
+      "class": "PCB_ANALYSIS",
+      "support": 12,
+      "repo_best": 0.9231,
+      "repo_best_by": "TextCNN",
+      "repo_worst": 0.8889,
+      "baseline_best": 0.88,
+      "baseline_best_by": "TFIDF-LR",
+      "baseline_best_f1s": {
+        "Keyword": 0.7368,
+        "TFIDF-LR": 0.88,
+        "TFIDF-SVC": 0.8462
+      },
+      "repo_minus_baseline_best": 0.0431,
+      "verdict": "close"
+    },
+    {
+      "class": "RULE_CHECK",
+      "support": 11,
+      "repo_best": 0.9091,
+      "repo_best_by": "BERT",
+      "repo_worst": 0.7692,
+      "baseline_best": 0.8182,
+      "baseline_best_by": "TFIDF-SVC",
+      "baseline_best_f1s": {
+        "Keyword": 0.4706,
+        "TFIDF-LR": 0.7368,
+        "TFIDF-SVC": 0.8182
+      },
+      "repo_minus_baseline_best": 0.0909,
+      "verdict": "repo_win"
+    },
+    {
+      "class": "BOM_ANALYSIS",
+      "support": 12,
+      "repo_best": 0.9565,
+      "repo_best_by": "BERT",
+      "repo_worst": 0.8,
+      "baseline_best": 0.8333,
+      "baseline_best_by": "TFIDF-SVC",
+      "baseline_best_f1s": {
+        "Keyword": 0.7,
+        "TFIDF-LR": 0.8182,
+        "TFIDF-SVC": 0.8333
+      },
+      "repo_minus_baseline_best": 0.1232,
+      "verdict": "repo_win"
+    },
+    {
+      "class": "BOM_HEALTH",
+      "support": 11,
+      "repo_best": 1.0,
+      "repo_best_by": "BERT",
+      "repo_worst": 0.8571,
+      "baseline_best": 0.9524,
+      "baseline_best_by": "TFIDF-SVC",
+      "baseline_best_f1s": {
+        "Keyword": 0.9167,
+        "TFIDF-LR": 0.8,
+        "TFIDF-SVC": 0.9524
+      },
+      "repo_minus_baseline_best": 0.0476,
+      "verdict": "close"
+    },
+    {
+      "class": "REPORT_GEN",
+      "support": 11,
+      "repo_best": 0.9565,
+      "repo_best_by": "BERT",
+      "repo_worst": 0.9167,
+      "baseline_best": 1.0,
+      "baseline_best_by": "TFIDF-LR",
+      "baseline_best_f1s": {
+        "Keyword": 0.7586,
+        "TFIDF-LR": 1.0,
+        "TFIDF-SVC": 1.0
+      },
+      "repo_minus_baseline_best": -0.0435,
+      "verdict": "baseline_win"
+    },
+    {
+      "class": "TEXT_CHAT",
+      "support": 11,
+      "repo_best": 0.9524,
+      "repo_best_by": "BERT",
+      "repo_worst": 0.9,
+      "baseline_best": 0.8696,
+      "baseline_best_by": "TFIDF-LR",
+      "baseline_best_f1s": {
+        "Keyword": 0.7619,
+        "TFIDF-LR": 0.8696,
+        "TFIDF-SVC": 0.8696
+      },
+      "repo_minus_baseline_best": 0.0828,
+      "verdict": "repo_win"
+    },
+    {
+      "class": "COMPONENT_LOOKUP",
+      "support": 11,
+      "repo_best": 0.8696,
+      "repo_best_by": "BERT",
+      "repo_worst": 0.7,
+      "baseline_best": 0.9091,
+      "baseline_best_by": "TFIDF-LR",
+      "baseline_best_f1s": {
+        "Keyword": 0.6667,
+        "TFIDF-LR": 0.9091,
+        "TFIDF-SVC": 0.9
+      },
+      "repo_minus_baseline_best": -0.0395,
+      "verdict": "baseline_win"
+    },
+    {
+      "class": "CODE_RULE_GEN",
+      "support": 10,
+      "repo_best": 1.0,
+      "repo_best_by": "BERT",
+      "repo_worst": 0.9474,
+      "baseline_best": 1.0,
+      "baseline_best_by": "TFIDF-LR",
+      "baseline_best_f1s": {
+        "Keyword": 0.9474,
+        "TFIDF-LR": 1.0,
+        "TFIDF-SVC": 0.9474
+      },
+      "repo_minus_baseline_best": 0.0,
+      "verdict": "close"
+    },
+    {
+      "class": "VISUAL",
+      "support": 12,
+      "repo_best": 1.0,
+      "repo_best_by": "BERT",
+      "repo_worst": 0.9565,
+      "baseline_best": 1.0,
+      "baseline_best_by": "TFIDF-SVC",
+      "baseline_best_f1s": {
+        "Keyword": 0.8148,
+        "TFIDF-LR": 0.9565,
+        "TFIDF-SVC": 1.0
+      },
+      "repo_minus_baseline_best": 0.0,
+      "verdict": "close"
+    },
+    {
+      "class": "LOCAL_ONLY",
+      "support": 11,
+      "repo_best": 0.9,
+      "repo_best_by": "TextCNN",
+      "repo_worst": 0.8421,
+      "baseline_best": 0.9565,
+      "baseline_best_by": "TFIDF-LR",
+      "baseline_best_f1s": {
+        "Keyword": 0.7333,
+        "TFIDF-LR": 0.9565,
+        "TFIDF-SVC": 0.9565
+      },
+      "repo_minus_baseline_best": -0.0565,
+      "verdict": "baseline_win"
+    }
+  ],
+  "advantage_disadvantage_axes": {
+    "verdict_rule": "repo_win: 类内两in-repo最优F1 − 基线最优F1 ≥ +0.08; baseline_win: 基线最优F1 − 两in-repo最优F1 ≥ +0.03; 其余 close",
+    "repo_significantly_wins": [
+      {
+        "class": "RULE_CHECK",
+        "support": 11,
+        "repo_best": 0.9091,
+        "repo_best_by": "BERT",
+        "repo_worst": 0.7692,
+        "baseline_best": 0.8182,
+        "baseline_best_by": "TFIDF-SVC",
+        "baseline_best_f1s": {
+          "Keyword": 0.4706,
+          "TFIDF-LR": 0.7368,
+          "TFIDF-SVC": 0.8182
+        },
+        "repo_minus_baseline_best": 0.0909,
+        "verdict": "repo_win"
+      },
+      {
+        "class": "BOM_ANALYSIS",
+        "support": 12,
+        "repo_best": 0.9565,
+        "repo_best_by": "BERT",
+        "repo_worst": 0.8,
+        "baseline_best": 0.8333,
+        "baseline_best_by": "TFIDF-SVC",
+        "baseline_best_f1s": {
+          "Keyword": 0.7,
+          "TFIDF-LR": 0.8182,
+          "TFIDF-SVC": 0.8333
+        },
+        "repo_minus_baseline_best": 0.1232,
+        "verdict": "repo_win"
+      },
+      {
+        "class": "TEXT_CHAT",
+        "support": 11,
+        "repo_best": 0.9524,
+        "repo_best_by": "BERT",
+        "repo_worst": 0.9,
+        "baseline_best": 0.8696,
+        "baseline_best_by": "TFIDF-LR",
+        "baseline_best_f1s": {
+          "Keyword": 0.7619,
+          "TFIDF-LR": 0.8696,
+          "TFIDF-SVC": 0.8696
+        },
+        "repo_minus_baseline_best": 0.0828,
+        "verdict": "repo_win"
+      }
+    ],
+    "baselines_win": [
+      {
+        "class": "REPORT_GEN",
+        "support": 11,
+        "repo_best": 0.9565,
+        "repo_best_by": "BERT",
+        "repo_worst": 0.9167,
+        "baseline_best": 1.0,
+        "baseline_best_by": "TFIDF-LR",
+        "baseline_best_f1s": {
+          "Keyword": 0.7586,
+          "TFIDF-LR": 1.0,
+          "TFIDF-SVC": 1.0
+        },
+        "repo_minus_baseline_best": -0.0435,
+        "verdict": "baseline_win"
+      },
+      {
+        "class": "COMPONENT_LOOKUP",
+        "support": 11,
+        "repo_best": 0.8696,
+        "repo_best_by": "BERT",
+        "repo_worst": 0.7,
+        "baseline_best": 0.9091,
+        "baseline_best_by": "TFIDF-LR",
+        "baseline_best_f1s": {
+          "Keyword": 0.6667,
+          "TFIDF-LR": 0.9091,
+          "TFIDF-SVC": 0.9
+        },
+        "repo_minus_baseline_best": -0.0395,
+        "verdict": "baseline_win"
+      },
+      {
+        "class": "LOCAL_ONLY",
+        "support": 11,
+        "repo_best": 0.9,
+        "repo_best_by": "TextCNN",
+        "repo_worst": 0.8421,
+        "baseline_best": 0.9565,
+        "baseline_best_by": "TFIDF-LR",
+        "baseline_best_f1s": {
+          "Keyword": 0.7333,
+          "TFIDF-LR": 0.9565,
+          "TFIDF-SVC": 0.9565
+        },
+        "repo_minus_baseline_best": -0.0565,
+        "verdict": "baseline_win"
+      }
+    ],
+    "close": [
+      {
+        "class": "PCB_ANALYSIS",
+        "support": 12,
+        "repo_best": 0.9231,
+        "repo_best_by": "TextCNN",
+        "repo_worst": 0.8889,
+        "baseline_best": 0.88,
+        "baseline_best_by": "TFIDF-LR",
+        "baseline_best_f1s": {
+          "Keyword": 0.7368,
+          "TFIDF-LR": 0.88,
+          "TFIDF-SVC": 0.8462
+        },
+        "repo_minus_baseline_best": 0.0431,
+        "verdict": "close"
+      },
+      {
+        "class": "BOM_HEALTH",
+        "support": 11,
+        "repo_best": 1.0,
+        "repo_best_by": "BERT",
+        "repo_worst": 0.8571,
+        "baseline_best": 0.9524,
+        "baseline_best_by": "TFIDF-SVC",
+        "baseline_best_f1s": {
+          "Keyword": 0.9167,
+          "TFIDF-LR": 0.8,
+          "TFIDF-SVC": 0.9524
+        },
+        "repo_minus_baseline_best": 0.0476,
+        "verdict": "close"
+      },
+      {
+        "class": "CODE_RULE_GEN",
+        "support": 10,
+        "repo_best": 1.0,
+        "repo_best_by": "BERT",
+        "repo_worst": 0.9474,
+        "baseline_best": 1.0,
+        "baseline_best_by": "TFIDF-LR",
+        "baseline_best_f1s": {
+          "Keyword": 0.9474,
+          "TFIDF-LR": 1.0,
+          "TFIDF-SVC": 0.9474
+        },
+        "repo_minus_baseline_best": 0.0,
+        "verdict": "close"
+      },
+      {
+        "class": "VISUAL",
+        "support": 12,
+        "repo_best": 1.0,
+        "repo_best_by": "BERT",
+        "repo_worst": 0.9565,
+        "baseline_best": 1.0,
+        "baseline_best_by": "TFIDF-SVC",
+        "baseline_best_f1s": {
+          "Keyword": 0.8148,
+          "TFIDF-LR": 0.9565,
+          "TFIDF-SVC": 1.0
+        },
+        "repo_minus_baseline_best": 0.0,
+        "verdict": "close"
+      }
+    ]
+  },
+  "error_overlap": {
+    "n_common_to_all_five": 1,
+    "common_texts": [
+      "看看这份BOM的构成合不合理"
+    ],
+    "pairwise_intersections": {
+      "TextCNN|BERT": [
+        "查查这颗运放的带宽和压摆率",
+        "看看电源线的载流是否达标",
+        "看看这份BOM的构成合不合理"
+      ],
+      "TextCNN|Keyword": [
+        "EDA软件里飞线是怎么产生的",
+        "帮我定制一条检查差分线等长的规则",
+        "查一下AMS1117的输出电流",
+        "查一下这颗电容的容值和精度",
+        "看看这个阻抗曲线的仿真结果",
+        "看看这份BOM的构成合不合理"
+      ],
+      "TextCNN|TFIDF-LR": [
+        "BOM里有没有报价异常的元件",
+        "查查这颗运放的带宽和压摆率",
+        "看看这份BOM的构成合不合理"
+      ],
+      "TextCNN|TFIDF-SVC": [
+        "0402和0201封装哪个更好焊",
+        "BOM里有没有报价异常的元件",
+        "帮我定制一条检查差分线等长的规则",
+        "查一下这颗电容的容值和精度",
+        "查查这颗运放的带宽和压摆率",
+        "看看电源线的载流是否达标",
+        "看看这份BOM的构成合不合理"
+      ],
+      "BERT|Keyword": [
+        "差分线为什么要做等长处理",
+        "看看这份BOM的构成合不合理"
+      ],
+      "BERT|TFIDF-LR": [
+        "差分线为什么要做等长处理",
+        "查查这颗运放的带宽和压摆率",
+        "看看这份BOM的构成合不合理"
+      ],
+      "BERT|TFIDF-SVC": [
+        "查查这颗运放的带宽和压摆率",
+        "看看电源线的载流是否达标",
+        "看看这份BOM的构成合不合理"
+      ],
+      "Keyword|TFIDF-LR": [
+        "对比一下这两个版本的BOM有什么区别",
+        "差分线为什么要做等长处理",
+        "帮我确认一下爬电距离是否满足安规",
+        "当前项目的布局有什么风险点",
+        "板框周围的禁布区留够了吗",
+        "查一下BOM中位号有没有漏标",
+        "检查复位电路的设计有没有问题",
+        "看看这份BOM的构成合不合理"
+      ],
+      "Keyword|TFIDF-SVC": [
+        "对比一下这两个版本的BOM有什么区别",
+        "帮我定制一条检查差分线等长的规则",
+        "当前项目的布局有什么风险点",
+        "查一下这颗电容的容值和精度",
+        "检查复位电路的设计有没有问题",
+        "看看这份BOM的构成合不合理"
+      ],
+      "TFIDF-LR|TFIDF-SVC": [
+        "BOM里有没有报价异常的元件",
+        "对比一下这两个版本的BOM有什么区别",
+        "当前项目的布局有什么风险点",
+        "查查这颗运放的带宽和压摆率",
+        "检查复位电路的设计有没有问题",
+        "看看这份BOM的构成合不合理"
+      ]
+    },
+    "per_method_error_counts": {
+      "TextCNN": 15,
+      "BERT": 7,
+      "Keyword": 27,
+      "TFIDF-LR": 12,
+      "TFIDF-SVC": 10
+    },
+    "repo_two_model_common_errors": [
+      "查查这颗运放的带宽和压摆率",
+      "看看电源线的载流是否达标",
+      "看看这份BOM的构成合不合理"
+    ],
+    "baseline_union_errors": [
+      "0402和0201封装哪个更好焊",
+      "3W原则满足了吗",
+      "BOM里有没有报价异常的元件",
+      "EDA软件里飞线是怎么产生的",
+      "ESP32的datasheet发我一份",
+      "分析一下当前板子的电源树设计",
+      "对比一下这两个版本的BOM有什么区别",
+      "差分线为什么要做等长处理",
+      "帮我定制一条检查差分线等长的规则",
+      "帮我把BOM按元件类型分组",
+      "帮我查查有没有锐角走线的违规",
+      "帮我确认一下爬电距离是否满足安规",
+      "当前项目的布局有什么风险点",
+      "怎么减少开关电源的纹波噪声",
+      "执行一次完整的设计规则检查",
+      "把BOM里的贴片元件都挑出来",
+      "板框周围的禁布区留够了吗",
+      "查一下AMS1117的输出电流",
+      "查一下BOM中位号有没有漏标",
+      "查一下这颗电容的容值和精度",
+      "查查这颗运放的带宽和压摆率",
+      "检查一下晶振下面的接地是否完整",
+      "检查复位电路的设计有没有问题",
+      "看看电源线的载流是否达标",
+      "看看这个阻抗曲线的仿真结果",
+      "看看这份BOM的构成合不合理",
+      "评估一下PCB的散热设计是否充分",
+      "过孔到焊盘的距离够不够",
+      "这个MOSFET的导通电阻是多少",
+      "这个型号的封装热阻是多少",
+      "这张实物图上的元件有没有装反",
+      "这次设计的可制造性水平怎么样",
+      "这版设计的高速信号处理得怎么样"
+    ],
+    "n_baseline_union": 33
+  },
+  "cost_comparison": {
+    "note": "延迟=112句逐句循环均值(预热后); BERT/TextCNN 实测复现官方 eval 数字 0.9375/0.8661 后才计时",
+    "train_time": {
+      "TextCNN": "约12s (torch CPU, 25 epochs)",
+      "BERT": "约6min (rbt3 微调, 20 epochs 早停)",
+      "Keyword": "0s (纯规则)",
+      "TFIDF-LR": "0.089s (C 网格另计, 每次<0.5s)",
+      "TFIDF-SVC": "0.062s (C 网格另计, 每次<0.5s)"
+    },
+    "params": {
+      "TextCNN": 244298,
+      "BERT": 38518177,
+      "Keyword": 858,
+      "TFIDF-LR": 21130,
+      "TFIDF-SVC": 42600
+    },
+    "artifact_mb": {
+      "TextCNN": 0.937,
+      "BERT": 73.47,
+      "Keyword": null,
+      "TFIDF-LR": null,
+      "TFIDF-SVC": null
+    },
+    "latency_ms_per_sentence": {
+      "TextCNN": 0.4335,
+      "BERT": 4.3463,
+      "Keyword": 0.065,
+      "TFIDF-LR": 0.0104,
+      "TFIDF-SVC": 0.0012
+    }
+  },
+  "artifacts": {
+    "scripts": [
+      "C:\\Users\\ASUS\\Desktop\\eda_ai_assistant\\experiment_results\\a11_intent_2026_11_13\\baselines\\common.py",
+      "C:\\Users\\ASUS\\Desktop\\eda_ai_assistant\\experiment_results\\a11_intent_2026_11_13\\baselines\\baseline_keyword.py",
+      "C:\\Users\\ASUS\\Desktop\\eda_ai_assistant\\experiment_results\\a11_intent_2026_11_13\\baselines\\baseline_tfidf_lr.py",
+      "C:\\Users\\ASUS\\Desktop\\eda_ai_assistant\\experiment_results\\a11_intent_2026_11_13\\baselines\\baseline_tfidf_svc.py",
+      "C:\\Users\\ASUS\\Desktop\\eda_ai_assistant\\experiment_results\\a11_intent_2026_11_13\\baselines\\measure_native_latency.py",
+      "C:\\Users\\ASUS\\Desktop\\eda_ai_assistant\\experiment_results\\a11_intent_2026_11_13\\baselines\\build_comparison.py"
+    ],
+    "results": [
+      "C:\\Users\\ASUS\\Desktop\\eda_ai_assistant\\experiment_results\\a11_intent_2026_11_13\\baselines\\results\\keyword.json",
+      "C:\\Users\\ASUS\\Desktop\\eda_ai_assistant\\experiment_results\\a11_intent_2026_11_13\\baselines\\results\\tfidf_word12_logreg.json",
+      "C:\\Users\\ASUS\\Desktop\\eda_ai_assistant\\experiment_results\\a11_intent_2026_11_13\\baselines\\results\\tfidf_char13_linearsvc.json",
+      "C:\\Users\\ASUS\\Desktop\\eda_ai_assistant\\experiment_results\\a11_intent_2026_11_13\\baselines\\results\\native_latency.json"
+    ],
+    "logs": "C:\\Users\\ASUS\\Desktop\\eda_ai_assistant\\experiment_results\\a11_intent_2026_11_13\\baselines\\logs"
+  }
+}

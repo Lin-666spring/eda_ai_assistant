@@ -1,0 +1,162 @@
+[
+  {
+    "text": "麻烦科普一下什么叫安规X电容和Y电容，它们的差异在哪",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "想弄明白绿油和白油分别指的是什么",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "请教一下，多层板的压合工艺大概是个什么流程",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "为什么贴片电解电容有时候会鼓包失效",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "能不能帮我梳理一下手头这份物料表，把同一物料的多个行项归拢起来",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "手里这份元件清单想按厂商维度捋一遍，看看每家占了多少",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "帮我对一下这次改版前后的物料差异，多出来和少了的都标出来",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "想确认清单里的封装字段填得规范不规范，麻烦过一遍",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "这批物料往后半年还拿不拿得到货，帮我摸个底",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "帮我把价格波动比较大的几样料挑出来提醒我",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "清单上这些元件哪些快走到生命周期末尾了，帮忙排查下",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "从采购角度看看这份清单成本上有没有能省的空间",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "帮我核实一下这颗稳压芯片静态电流标称是多少",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "查查LM358的共模输入电压范围到多少",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "这款MCU片上RAM到底给了多大，帮我确认下",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "找几颗车规级的TVS管给我备选",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "把全板的设计规则从头到尾校验一遍看看有没有过不了的",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "帮我把这版的安规间距核一遍，怕有不满足的地方",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "检查一下FPGA周围的去耦电容配置是否到位",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "排查一下当前设计里还有哪些规则红线没过",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "从整体上给我把把关，看看这版设计能打几分",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "站在评审的角度给这版Layout把把脉",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "这块板高频部分的走线处理水平如何，帮我品评一下",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "整板的设计短板都在哪，帮我系统地捋一捋",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "能不能帮我造一个自动化检查丝印方向的规则出来",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "想要一个能够发现BOM里行项重复的校验函数，帮我整一个",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "帮我以脚本形式实现堆叠过孔的检测逻辑",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "麻烦定制一个检查相距过近焊盘的检查项",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "把这次审查的所有发现落成一份正式文档",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "我想要一份能发给客户的检测结论书，帮我产出",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "把板子的评估结论汇总成一页要点文件",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "帮忙输出一份按违规等级排序的明细表",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "刚拍的板子照片发你了，帮我瞧瞧有没有明显问题",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "上传了一张波形抓图，帮忙判断一下质量",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "这张原理图截图里的电源标识是不是画反了，给看看",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "我把热像图放这儿了，帮忙读一下温度分布",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我调一下界面配色，换成夜间模式",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "查一下这个软件当前是什么版本",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "把此刻正开着的工程信息给我看下",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "帮我把左边的功能栏收起来",
+    "intent": "LOCAL_ONLY"
+  }
+]
