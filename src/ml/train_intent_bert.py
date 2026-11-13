@@ -175,8 +175,34 @@ def learn_temperature(all_logits: torch.Tensor, all_labels: torch.Tensor,
         if cand_nll < best_nll:
             best_t, best_nll = float(cand), cand_nll
 
+    # ── A-12 意图批（2026-11-13）：NLL 最优 T 邻域内按 ECE 最小二次选择 ──
+    # 与 calibrate.py 同口径：a10/a11 连续两批「NLL 最优 T ≠ ECE 最优」使
+    # 校准后 ECE 微升（a11 内置校准 +0.0040）。在 NLL 最优 T ±0.1（步长
+    # 0.01，21 候选）内取 val ECE 最小者，并列取距 T_nll 最近者；T_nll 自身
+    # 是候选之一，最坏退化为原选择。argmax 不随 T 变，val/eval acc 不受影响。
+    t_nll = best_t
+    probs0 = F.softmax(all_logits / t_nll, dim=1)
+    confs0, preds0 = probs0.max(dim=1)
+    ece_nll = compute_ece(confs0.numpy(),
+                          (preds0 == all_labels).numpy().astype(float))["ece"]
+    t_sel, ece_sel = t_nll, ece_nll
+    for k in range(-10, 11):
+        cand = round(t_nll + k * 0.01, 4)
+        if cand <= 0.05:
+            continue
+        probs_c = F.softmax(all_logits / cand, dim=1)
+        confs_c, preds_c = probs_c.max(dim=1)
+        ece_c = compute_ece(confs_c.numpy(),
+                            (preds_c == all_labels).numpy().astype(float))["ece"]
+        if (ece_c, abs(cand - t_nll)) < (ece_sel, abs(t_sel - t_nll)):
+            t_sel, ece_sel = cand, ece_c
+    logger.info("A-12 邻域 ECE 二次选择: T_nll=%.4f/ECE=%.4f -> T=%.4f/ECE=%.4f",
+                t_nll, ece_nll, t_sel, ece_sel)
+    best_t = t_sel
+
     logger.info("温度：LBFGS=%.4f → 网格校正=%.4f (NLL=%.4f)", t, best_t, best_nll)
-    return best_t, best_nll
+    return best_t, best_nll, {"t_nll": round(t_nll, 4), "ece_at_t_nll": ece_nll,
+                              "ece_at_t_selected": ece_sel}
 
 
 def eval_logits_accuracy(all_logits: torch.Tensor, all_labels: torch.Tensor,
@@ -471,7 +497,7 @@ def main() -> int:
     val_logits, val_labels = collect_logits(model, encoder, val_samples, args.device)
     confs_before, accs_before, _ = eval_logits_accuracy(val_logits, val_labels, 1.0)
     ece_before = compute_ece(confs_before, accs_before)
-    temperature, final_nll = learn_temperature(val_logits, val_labels)
+    temperature, final_nll, t_nll_info = learn_temperature(val_logits, val_labels)
     confs_after, accs_after, val_acc = eval_logits_accuracy(val_logits, val_labels, temperature)
     ece_after = compute_ece(confs_after, accs_after)
     logger.info("校准：T=%.4f  ECE %.4f→%.4f  val_acc=%.4f",
@@ -547,6 +573,9 @@ def main() -> int:
         "method": "Temperature Scaling (Guo et al. 2017)",
         "n_samples": len(val_samples),
         "temperature": round(temperature, 4),
+        "temperature_nll": t_nll_info["t_nll"],
+        "ece_at_t_nll": t_nll_info["ece_at_t_nll"],
+        "ece_at_t_selected": t_nll_info["ece_at_t_selected"],
         "final_nll": round(final_nll, 4),
         "before": {"accuracy": round(float(accs_before.mean()), 4),
                    "ece": ece_before["ece"], "mce": ece_before["mce"]},
@@ -570,6 +599,7 @@ def main() -> int:
                    "skipped_training": bool(args.skip_train)},
         "training": finetune_info,
         "calibration": {"temperature": round(temperature, 4),
+                        "temperature_nll": t_nll_info["t_nll"],
                         "ece_before": ece_before["ece"], "ece_after": ece_after["ece"]},
         "results": {"val_acc": round(val_acc, 4), "eval_acc": round(eval_acc, 4),
                     "eval_total": len(eval_samples),

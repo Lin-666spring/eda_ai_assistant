@@ -175,12 +175,52 @@ class GUIConfig:
 
 
 @dataclass
+class NLUConfig:
+    """NLU / 意图路由配置 — a12 批（2026-11-13）工程侧改进
+
+    背景：a11 压力实验（experiment_results/a11_intent_2026_11_13）发现
+    OOD 错误更自信（conf≥0.9 错误 TextCNN 10 条 / BERT 7 条），且 NLUEngine
+    内置 OOD 门对 conf≥0.9 无关键词佐证的输入直接放行（硬编码 bypass）。
+
+    - intent_confidence_gate: 置信门阈值。路由执行带（conf≥0.70）中低于该值
+      且满足 evidence_only 条件的输入不再按原意图直接执行，转澄清/降级。
+      默认 0.98 依据：a12 离线量化（a12_intent_2026_11_13/engineering/
+      threshold_curve.json，当前生产模型实测）——evidence-only 口径下
+      0.98 是 eval 正确句误拦率 <3% 约束的最后可行点（BERT 1/103=0.97%、
+      TextCNN 0/94=0.00%），0.99 起 BERT 误拦 4/103=3.88% 违约；该约束下
+      0.98 同时给出最大拦截窗口（压力集 conf≥0.9 错误拦截 BERT 1/4、
+      TextCNN 1/7）。
+    - intent_confidence_gate_evidence_only: True 时门只拦"无关键词佐证"的
+      输入（纯 OOD 收紧）。False 时退化为普通低置信门——离线量化表明
+      plain 口径下满足 <3% 误拦的阈值（BERT 仅 T≤0.81）对 conf≥0.9 错误
+      拦截为 0/4，而拦截起效的阈值（≥0.97）误拦 21%-35% 均违约，即不存在
+      同时满足两目标的阈值，默认保持 True。
+    - compound_split_enabled: 复合句分句兜底开关（先…然后/再/接着/之后 等
+      双动作连接词输入先分句逐句分类，多意图按序返回子任务识别结果）。
+    """
+
+    intent_confidence_gate_enabled: bool = field(
+        default_factory=lambda: _env("NLU_INTENT_CONFIDENCE_GATE", "1") == "1"
+    )
+    intent_confidence_gate: float = field(
+        default_factory=lambda: float(_env("NLU_CONFIDENCE_GATE_THRESHOLD", "0.98"))
+    )
+    intent_confidence_gate_evidence_only: bool = field(
+        default_factory=lambda: _env("NLU_CONFIDENCE_GATE_EVIDENCE_ONLY", "1") == "1"
+    )
+    compound_split_enabled: bool = field(
+        default_factory=lambda: _env("NLU_COMPOUND_SPLIT", "1") == "1"
+    )
+
+
+@dataclass
 class AppConfig:
     """应用全局配置 — 组合式结构，按域分组的配置子集"""
 
     llm: LLMConfig = field(default_factory=LLMConfig)
     paths: PathConfig = field(default_factory=PathConfig)
     gui: GUIConfig = field(default_factory=GUIConfig)
+    nlu: NLUConfig = field(default_factory=NLUConfig)
 
     @property
     def is_api_configured(self) -> bool:

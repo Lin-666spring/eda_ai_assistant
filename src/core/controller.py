@@ -1405,6 +1405,12 @@ class AppController:
         try:
             nlu = self._get_nlu_engine()
             if nlu is not None:
+                # a12 批：复合句分句兜底 — 在整句意图路由前识别双动作
+                # 连接词输入，多意图时按序返回子任务识别结果
+                compound_reply = self._classify_compound_input(user_input, nlu)
+                if compound_reply is not None:
+                    return compound_reply
+
                 intent_name, confidence, _debug = nlu.classify(user_input)
                 try:
                     intent = TaskIntent[intent_name]
@@ -1420,6 +1426,15 @@ class AppController:
                     # 中置信 → 追问
                     return self._ask_clarification(user_input, nlu)
                 else:
+                    # a12 批：OOD 置信门 — 执行带内低于可配置阈值且（默认）
+                    # 无关键词佐证的输入不再按原意图直接执行，转澄清/降级。
+                    # 阈值依据见 src/config.py:NLUConfig 注释。
+                    if LLMRouter.confidence_gate_intercept(
+                        user_input, intent.name, confidence,
+                    ):
+                        return self._degrade_by_confidence_gate(
+                            user_input, intent, confidence, nlu,
+                        )
                     # 高置信 → Stage 2
                     return self._execute_with_intent(user_input, intent)
             else:
@@ -1428,6 +1443,72 @@ class AppController:
         except Exception:
             logger.exception("AI processing failed, falling back to local")
             return None
+
+    def _classify_compound_input(self, user_input: str, nlu) -> Optional[str]:
+        """复合句分句兜底（a12 批）— 多意图时按序返回子任务识别结果
+
+        含双动作连接词（先…然后/再/接着/之后/顺便/另外/…完/…好后）的输入
+        先分句、逐句过意图分类；子句意图 ≥2 个不同类时不再走单意图路由，
+        返回结构化多意图识别结果（各自置信；低于置信门的子任务标注不确定），
+        由 Agent Loop / 用户消化。子句意图同类则返回 None 走整句正常路由。
+        """
+        if not config.nlu.compound_split_enabled:
+            return None
+        try:
+            from src.agent.router import (
+                LLMRouter as _Router,
+                format_compound_reply,
+                split_compound_input,
+            )
+
+            clauses = split_compound_input(user_input)
+            if len(clauses) < 2:
+                return None
+
+            clause_results = []
+            for clause in clauses:
+                intent_name, conf, _dbg = nlu.classify(clause)
+                gated = _Router.confidence_gate_intercept(clause, intent_name, conf)
+                clause_results.append({
+                    "text": clause,
+                    "intent": intent_name,
+                    "confidence": float(conf),
+                    "gated": gated,
+                })
+
+            if len({r["intent"] for r in clause_results}) < 2:
+                return None  # 同一意图 → 整句正常路由
+
+            logger.info(
+                "Compound split: %d clauses -> %s",
+                len(clause_results),
+                [r["intent"] for r in clause_results],
+            )
+            return format_compound_reply(clause_results)
+        except Exception:
+            logger.exception("Compound split fallback failed; falling back")
+            return None
+
+    def _degrade_by_confidence_gate(
+        self, user_input: str, intent: TaskIntent, confidence: float, nlu=None,
+    ) -> str:
+        """置信门拦截后的降级（a12 批）
+
+        优先复用现有澄清机制（NLU 在场 → 追问）；NLU 不可用时落 TEXT_CHAT
+        兜底并在响应中提示不确定。
+        """
+        if nlu is not None:
+            reply = self._ask_clarification(user_input, nlu)
+            logger.info(
+                "Confidence gate: '%s' intent=%s conf=%.2f below gate -> clarify",
+                user_input[:30], intent.name, confidence,
+            )
+            return reply
+        return (
+            " 不太确定您的意图（候选：{}，置信度 {:.2f}，低于门槛）。\n"
+            "请换一种说法，或直接输入操作指令，如："
+            "合并BOM / 检查设计规则 / 分析PCB布局".format(intent.name, confidence)
+        )
 
     def _try_ai_stream(
         self, user_input: str, on_token: Callable[[str], None]

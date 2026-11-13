@@ -210,9 +210,43 @@ def learn_temperature(
         )
         optimal_t = 1.0
     final_nll = nll_criterion(all_logits / optimal_t, all_labels).item()
+    t_nll = optimal_t
+
+    # ── A-12 意图批（2026-11-13）：NLL 最优 T 邻域内按 ECE 最小二次选择 ──
+    # a10/a11 连续两批出现「LBFGS 学的是 NLL 最优 T ≠ ECE 最优 T」，校准后
+    # ECE 反而微升（IntentClassifier +0.0141 / BERT 内置 +0.0040）。改为：
+    # 在 NLL 最优 T 的 ±0.1 邻域（步长 0.01，21 个候选）内取 val ECE 最小者；
+    # ECE 并列时取距 NLL 最优点最近者。NLL 最优点本身是候选之一，故最坏
+    # 退化为原 NLL 最优解；argmax 不随 T 变化，准确率不受影响。
+    probs0 = F.softmax(all_logits / t_nll, dim=1)
+    confs0, preds0 = probs0.max(dim=1)
+    ece_nll = compute_ece(confs0.cpu().numpy(),
+                          (preds0 == all_labels).cpu().numpy().astype(float))["ece"]
+    best_t, best_ece = t_nll, ece_nll
+    for k in range(-10, 11):
+        cand = round(t_nll + k * 0.01, 4)
+        if not (0.05 <= cand <= 10.0):
+            continue
+        probs_c = F.softmax(all_logits / cand, dim=1)
+        confs_c, preds_c = probs_c.max(dim=1)
+        accs_c = (preds_c == all_labels).cpu().numpy().astype(float)
+        ece_c = compute_ece(confs_c.cpu().numpy(), accs_c)["ece"]
+        if (ece_c, abs(cand - t_nll)) < (best_ece, abs(best_t - t_nll)):
+            best_t, best_ece = cand, ece_c
+    logger.info(
+        "A-12 邻域 ECE 二次选择: T_nll=%.4f/ECE=%.4f -> T=%.4f/ECE=%.4f",
+        t_nll, ece_nll, best_t, best_ece,
+    )
+    optimal_t = best_t
+    final_nll = nll_criterion(all_logits / optimal_t, all_labels).item()
 
     logger.info("Optimal temperature: %.4f, NLL: %.4f", optimal_t, final_nll)
-    return optimal_t, final_nll
+    return optimal_t, final_nll, {
+        "t_nll": round(t_nll, 4),
+        "ece_at_t_nll": ece_nll,
+        "ece_at_t_selected": best_ece,
+        "neighborhood": "T_nll ± 0.1 step 0.01, min ECE (tie: nearest to T_nll)",
+    }
 
 
 # ── 模型评估 ──
@@ -288,7 +322,7 @@ def calibrate_intent_model(
 
     # 学习温度
     logger.info("学习温度参数...")
-    T, nll = learn_temperature(model, loader, device=device)
+    T, nll, calib_info = learn_temperature(model, loader, device=device)
 
     # 校准后评估
     logger.info("评估校准后...")
@@ -306,6 +340,10 @@ def calibrate_intent_model(
         "model": "IntentClassifier",
         "n_samples": len(val_samples),
         "temperature": round(T, 4),
+        "temperature_nll": calib_info["t_nll"],
+        "ece_at_t_nll": calib_info["ece_at_t_nll"],
+        "ece_at_t_selected": calib_info["ece_at_t_selected"],
+        "t_selection": "A-12: NLL 最优 T ±0.1（步长 0.01）邻域内按 val ECE 最小二次选择",
         "before": {
             "accuracy": round(acc, 4),
             "ece": ece_before["ece"],
@@ -353,7 +391,7 @@ def calibrate_component_model(
 
     # 学习温度
     logger.info("学习温度参数...")
-    T, nll = learn_temperature(model, loader, device=device)
+    T, nll, calib_info = learn_temperature(model, loader, device=device)
 
     # 校准后评估
     logger.info("评估校准后...")
@@ -371,6 +409,10 @@ def calibrate_component_model(
         "model": "ComponentClassifier",
         "n_samples": len(val_samples),
         "temperature": round(T, 4),
+        "temperature_nll": calib_info["t_nll"],
+        "ece_at_t_nll": calib_info["ece_at_t_nll"],
+        "ece_at_t_selected": calib_info["ece_at_t_selected"],
+        "t_selection": "A-12: NLL 最优 T ±0.1（步长 0.01）邻域内按 val ECE 最小二次选择",
         "before": {
             "accuracy": round(acc, 4),
             "ece": ece_before["ece"],

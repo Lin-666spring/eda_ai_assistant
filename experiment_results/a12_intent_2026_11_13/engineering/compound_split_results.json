@@ -1,0 +1,1062 @@
+{
+  "date": "2026-11-13",
+  "engine": "NLUEngine.classify (当前生产模型)",
+  "splitter": "src/agent/router.py:split_compound_input",
+  "buckets": {
+    "compound_total": {
+      "n": 32,
+      "baseline_primary_hit": 24,
+      "baseline_soft_hit": 29,
+      "baseline_tail_bias": 5,
+      "split_triggered": 31,
+      "split_primary_hit_on_triggered": 30,
+      "system_primary_hit": 31,
+      "system_soft_hit": 32,
+      "system_both_hit": 23,
+      "baseline_both_hit": 0,
+      "baseline_acc_strict": 0.75,
+      "system_acc_strict": 0.9688,
+      "baseline_soft": 0.9062,
+      "system_soft": 1.0
+    },
+    "G1_a11_stress": {
+      "n": 20,
+      "baseline_primary_hit": 14,
+      "baseline_soft_hit": 18,
+      "baseline_tail_bias": 4,
+      "split_triggered": 19,
+      "split_primary_hit_on_triggered": 18,
+      "system_primary_hit": 19,
+      "system_soft_hit": 20,
+      "system_both_hit": 15,
+      "baseline_both_hit": 0
+    },
+    "new_selfbuilt": {
+      "n": 12,
+      "baseline_primary_hit": 10,
+      "baseline_soft_hit": 11,
+      "baseline_tail_bias": 1,
+      "split_triggered": 12,
+      "split_primary_hit_on_triggered": 12,
+      "system_primary_hit": 12,
+      "system_soft_hit": 12,
+      "system_both_hit": 8,
+      "baseline_both_hit": 0
+    }
+  },
+  "detail_compound": [
+    {
+      "text": "帮我把这次的检查结果整理成PDF报告，顺便再看看BOM里哪些料有停产风险",
+      "set": "G1_a11_stress",
+      "primary_true": "REPORT_GEN",
+      "secondary_true": "BOM_HEALTH",
+      "baseline_pred": "RULE_CHECK",
+      "baseline_conf": 0.8696,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "帮我把这次的检查结果整理成PDF报告",
+        "看看BOM里哪些料有停产风险"
+      ],
+      "clause_preds": [
+        {
+          "clause": "帮我把这次的检查结果整理成PDF报告",
+          "intent": "RULE_CHECK",
+          "conf": 0.4919
+        },
+        {
+          "clause": "看看BOM里哪些料有停产风险",
+          "intent": "BOM_HEALTH",
+          "conf": 0.9947
+        }
+      ],
+      "split_primary_pred": "RULE_CHECK",
+      "split_intents": [
+        "RULE_CHECK",
+        "BOM_HEALTH"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "把这版设计的评估结论写成一份正式报告，报告里把没过的规则也列出来",
+      "set": "G1_a11_stress",
+      "primary_true": "REPORT_GEN",
+      "secondary_true": "RULE_CHECK",
+      "baseline_pred": "REPORT_GEN",
+      "baseline_conf": 0.3951,
+      "model": "local_bert_onnx",
+      "clauses": [],
+      "split_primary_pred": null,
+      "split_intents": [],
+      "split_multi_intent": false
+    },
+    {
+      "text": "先跑一遍全板的规则检查，跑完之后把违规项导出成一份清单",
+      "set": "G1_a11_stress",
+      "primary_true": "RULE_CHECK",
+      "secondary_true": "REPORT_GEN",
+      "baseline_pred": "RULE_CHECK",
+      "baseline_conf": 0.9928,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "跑一遍全板的规则检查",
+        "把违规项导出成一份清单"
+      ],
+      "clause_preds": [
+        {
+          "clause": "跑一遍全板的规则检查",
+          "intent": "RULE_CHECK",
+          "conf": 0.9966
+        },
+        {
+          "clause": "把违规项导出成一份清单",
+          "intent": "REPORT_GEN",
+          "conf": 0.9914
+        }
+      ],
+      "split_primary_pred": "RULE_CHECK",
+      "split_intents": [
+        "RULE_CHECK",
+        "REPORT_GEN"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "检查一下电源线宽够不够载流，顺便整体评价一下这块板子的电源设计",
+      "set": "G1_a11_stress",
+      "primary_true": "RULE_CHECK",
+      "secondary_true": "PCB_ANALYSIS",
+      "baseline_pred": "PCB_ANALYSIS",
+      "baseline_conf": 0.8992,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "检查一下电源线宽够不够载流",
+        "整体评价一下这块板子的电源设计"
+      ],
+      "clause_preds": [
+        {
+          "clause": "检查一下电源线宽够不够载流",
+          "intent": "RULE_CHECK",
+          "conf": 0.9957
+        },
+        {
+          "clause": "整体评价一下这块板子的电源设计",
+          "intent": "PCB_ANALYSIS",
+          "conf": 0.996
+        }
+      ],
+      "split_primary_pred": "RULE_CHECK",
+      "split_intents": [
+        "RULE_CHECK",
+        "PCB_ANALYSIS"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "统计一下BOM里各种封装的用量，然后把统计结果做成一张表",
+      "set": "G1_a11_stress",
+      "primary_true": "BOM_ANALYSIS",
+      "secondary_true": "REPORT_GEN",
+      "baseline_pred": "BOM_ANALYSIS",
+      "baseline_conf": 0.9924,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "统计一下BOM里各种封装的用量",
+        "把统计结果做成一张表"
+      ],
+      "clause_preds": [
+        {
+          "clause": "统计一下BOM里各种封装的用量",
+          "intent": "BOM_ANALYSIS",
+          "conf": 0.9962
+        },
+        {
+          "clause": "把统计结果做成一张表",
+          "intent": "VISUAL",
+          "conf": 0.5419
+        }
+      ],
+      "split_primary_pred": "BOM_ANALYSIS",
+      "split_intents": [
+        "BOM_ANALYSIS",
+        "VISUAL"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "把BOM里的电容按容值分组统计一下，顺便查一下其中X7R电容的规格",
+      "set": "G1_a11_stress",
+      "primary_true": "BOM_ANALYSIS",
+      "secondary_true": "COMPONENT_LOOKUP",
+      "baseline_pred": "BOM_ANALYSIS",
+      "baseline_conf": 0.8787,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "把BOM里的电容按容值分组统计一下",
+        "查一下其中X7R电容的规格"
+      ],
+      "clause_preds": [
+        {
+          "clause": "把BOM里的电容按容值分组统计一下",
+          "intent": "BOM_ANALYSIS",
+          "conf": 0.9771
+        },
+        {
+          "clause": "查一下其中X7R电容的规格",
+          "intent": "COMPONENT_LOOKUP",
+          "conf": 0.9909
+        }
+      ],
+      "split_primary_pred": "BOM_ANALYSIS",
+      "split_intents": [
+        "BOM_ANALYSIS",
+        "COMPONENT_LOOKUP"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "帮我确认一下这批料现在还买不买得到，确认完把有风险的元件整理成一份表",
+      "set": "G1_a11_stress",
+      "primary_true": "BOM_HEALTH",
+      "secondary_true": "REPORT_GEN",
+      "baseline_pred": "BOM_ANALYSIS",
+      "baseline_conf": 0.6199,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "帮我确认一下这批料现在还买不买得到",
+        "把有风险的元件整理成一份表"
+      ],
+      "clause_preds": [
+        {
+          "clause": "帮我确认一下这批料现在还买不买得到",
+          "intent": "BOM_HEALTH",
+          "conf": 0.9914
+        },
+        {
+          "clause": "把有风险的元件整理成一份表",
+          "intent": "REPORT_GEN",
+          "conf": 0.7361
+        }
+      ],
+      "split_primary_pred": "BOM_HEALTH",
+      "split_intents": [
+        "BOM_HEALTH",
+        "REPORT_GEN"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "看看BOM里哪些元件快要停产了，顺便把BOM中使用的封装种类也数一下",
+      "set": "G1_a11_stress",
+      "primary_true": "BOM_HEALTH",
+      "secondary_true": "BOM_ANALYSIS",
+      "baseline_pred": "BOM_ANALYSIS",
+      "baseline_conf": 0.9229,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "看看BOM里哪些元件快要停产了",
+        "把BOM中使用的封装种类也数一下"
+      ],
+      "clause_preds": [
+        {
+          "clause": "看看BOM里哪些元件快要停产了",
+          "intent": "BOM_HEALTH",
+          "conf": 0.9679
+        },
+        {
+          "clause": "把BOM中使用的封装种类也数一下",
+          "intent": "BOM_ANALYSIS",
+          "conf": 0.9952
+        }
+      ],
+      "split_primary_pred": "BOM_HEALTH",
+      "split_intents": [
+        "BOM_HEALTH",
+        "BOM_ANALYSIS"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "帮我整体评估一下这块板的布局布线质量，然后针对发现的问题跑一次规则检查",
+      "set": "G1_a11_stress",
+      "primary_true": "PCB_ANALYSIS",
+      "secondary_true": "RULE_CHECK",
+      "baseline_pred": "PCB_ANALYSIS",
+      "baseline_conf": 0.9967,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "帮我整体评估一下这块板的布局布线质量",
+        "针对发现的问题跑一次规则检查"
+      ],
+      "clause_preds": [
+        {
+          "clause": "帮我整体评估一下这块板的布局布线质量",
+          "intent": "PCB_ANALYSIS",
+          "conf": 0.9966
+        },
+        {
+          "clause": "针对发现的问题跑一次规则检查",
+          "intent": "RULE_CHECK",
+          "conf": 0.9932
+        }
+      ],
+      "split_primary_pred": "PCB_ANALYSIS",
+      "split_intents": [
+        "PCB_ANALYSIS",
+        "RULE_CHECK"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "评价一下这次设计的整体水平，再给我讲讲提升EMC性能一般有哪些手段",
+      "set": "G1_a11_stress",
+      "primary_true": "PCB_ANALYSIS",
+      "secondary_true": "TEXT_CHAT",
+      "baseline_pred": "PCB_ANALYSIS",
+      "baseline_conf": 0.6923,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "评价一下这次设计的整体水平",
+        "给我讲讲提升EMC性能一般有哪些手段"
+      ],
+      "clause_preds": [
+        {
+          "clause": "评价一下这次设计的整体水平",
+          "intent": "PCB_ANALYSIS",
+          "conf": 0.9873
+        },
+        {
+          "clause": "给我讲讲提升EMC性能一般有哪些手段",
+          "intent": "TEXT_CHAT",
+          "conf": 0.9947
+        }
+      ],
+      "split_primary_pred": "PCB_ANALYSIS",
+      "split_intents": [
+        "PCB_ANALYSIS",
+        "TEXT_CHAT"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "帮我写一个检查过孔密度的Python脚本，写好后直接用它跑一遍全板检查",
+      "set": "G1_a11_stress",
+      "primary_true": "CODE_RULE_GEN",
+      "secondary_true": "RULE_CHECK",
+      "baseline_pred": "CODE_RULE_GEN",
+      "baseline_conf": 0.994,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "帮我写一个检查过孔密度的Python脚本",
+        "用它跑一遍全板检查"
+      ],
+      "clause_preds": [
+        {
+          "clause": "帮我写一个检查过孔密度的Python脚本",
+          "intent": "CODE_RULE_GEN",
+          "conf": 0.9953
+        },
+        {
+          "clause": "用它跑一遍全板检查",
+          "intent": "RULE_CHECK",
+          "conf": 0.9968
+        }
+      ],
+      "split_primary_pred": "CODE_RULE_GEN",
+      "split_intents": [
+        "CODE_RULE_GEN",
+        "RULE_CHECK"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "写一段自动统计BOM元件数量的代码，生成后顺便用它检查一下位号有没有重复",
+      "set": "G1_a11_stress",
+      "primary_true": "CODE_RULE_GEN",
+      "secondary_true": "BOM_ANALYSIS",
+      "baseline_pred": "CODE_RULE_GEN",
+      "baseline_conf": 0.9901,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "写一段自动统计BOM元件数量的代码",
+        "用它检查一下位号有没有重复"
+      ],
+      "clause_preds": [
+        {
+          "clause": "写一段自动统计BOM元件数量的代码",
+          "intent": "CODE_RULE_GEN",
+          "conf": 0.9912
+        },
+        {
+          "clause": "用它检查一下位号有没有重复",
+          "intent": "RULE_CHECK",
+          "conf": 0.7499
+        }
+      ],
+      "split_primary_pred": "CODE_RULE_GEN",
+      "split_intents": [
+        "CODE_RULE_GEN",
+        "RULE_CHECK"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "查一下TPS5430的典型应用电路，再给我讲讲Buck拓扑的工作原理",
+      "set": "G1_a11_stress",
+      "primary_true": "COMPONENT_LOOKUP",
+      "secondary_true": "TEXT_CHAT",
+      "baseline_pred": "COMPONENT_LOOKUP",
+      "baseline_conf": 0.8208,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "查一下TPS5430的典型应用电路",
+        "给我讲讲Buck拓扑的工作原理"
+      ],
+      "clause_preds": [
+        {
+          "clause": "查一下TPS5430的典型应用电路",
+          "intent": "COMPONENT_LOOKUP",
+          "conf": 0.9741
+        },
+        {
+          "clause": "给我讲讲Buck拓扑的工作原理",
+          "intent": "PCB_ANALYSIS",
+          "conf": 0.9381
+        }
+      ],
+      "split_primary_pred": "COMPONENT_LOOKUP",
+      "split_intents": [
+        "COMPONENT_LOOKUP",
+        "PCB_ANALYSIS"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "查一下AMS1117的输出电流参数，顺便看看这颗料最近缺不缺货",
+      "set": "G1_a11_stress",
+      "primary_true": "COMPONENT_LOOKUP",
+      "secondary_true": "BOM_HEALTH",
+      "baseline_pred": "COMPONENT_LOOKUP",
+      "baseline_conf": 0.9326,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "查一下AMS1117的输出电流参数",
+        "看看这颗料最近缺不缺货"
+      ],
+      "clause_preds": [
+        {
+          "clause": "查一下AMS1117的输出电流参数",
+          "intent": "COMPONENT_LOOKUP",
+          "conf": 0.9626
+        },
+        {
+          "clause": "看看这颗料最近缺不缺货",
+          "intent": "BOM_HEALTH",
+          "conf": 0.9957
+        }
+      ],
+      "split_primary_pred": "COMPONENT_LOOKUP",
+      "split_intents": [
+        "COMPONENT_LOOKUP",
+        "BOM_HEALTH"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "看看这张示波器截图上的波形振铃严不严重，再给我解释一下振铃一般是怎么引起的",
+      "set": "G1_a11_stress",
+      "primary_true": "VISUAL",
+      "secondary_true": "TEXT_CHAT",
+      "baseline_pred": "VISUAL",
+      "baseline_conf": 0.9967,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "看看这张示波器截图上的波形振铃严不严重",
+        "给我解释一下振铃一般是怎么引起的"
+      ],
+      "clause_preds": [
+        {
+          "clause": "看看这张示波器截图上的波形振铃严不严重",
+          "intent": "VISUAL",
+          "conf": 0.9969
+        },
+        {
+          "clause": "给我解释一下振铃一般是怎么引起的",
+          "intent": "TEXT_CHAT",
+          "conf": 0.9705
+        }
+      ],
+      "split_primary_pred": "VISUAL",
+      "split_intents": [
+        "VISUAL",
+        "TEXT_CHAT"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "帮我看看这个3D渲染图里的装配效果，顺便从整体上评一评这版布局的观感",
+      "set": "G1_a11_stress",
+      "primary_true": "VISUAL",
+      "secondary_true": "PCB_ANALYSIS",
+      "baseline_pred": "VISUAL",
+      "baseline_conf": 0.9921,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "帮我看看这个3D渲染图里的装配效果",
+        "从整体上评一评这版布局的观感"
+      ],
+      "clause_preds": [
+        {
+          "clause": "帮我看看这个3D渲染图里的装配效果",
+          "intent": "VISUAL",
+          "conf": 0.9947
+        },
+        {
+          "clause": "从整体上评一评这版布局的观感",
+          "intent": "PCB_ANALYSIS",
+          "conf": 0.9826
+        }
+      ],
+      "split_primary_pred": "VISUAL",
+      "split_intents": [
+        "VISUAL",
+        "PCB_ANALYSIS"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "先把界面切到深色主题，然后告诉我当前PCB加载的状态",
+      "set": "G1_a11_stress",
+      "primary_true": "LOCAL_ONLY",
+      "secondary_true": "PCB_ANALYSIS",
+      "baseline_pred": "LOCAL_ONLY",
+      "baseline_conf": 0.963,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "把界面切到深色主题",
+        "告诉我当前PCB加载的状态"
+      ],
+      "clause_preds": [
+        {
+          "clause": "把界面切到深色主题",
+          "intent": "LOCAL_ONLY",
+          "conf": 0.9922
+        },
+        {
+          "clause": "告诉我当前PCB加载的状态",
+          "intent": "PCB_ANALYSIS",
+          "conf": 0.9972
+        }
+      ],
+      "split_primary_pred": "LOCAL_ONLY",
+      "split_intents": [
+        "LOCAL_ONLY",
+        "PCB_ANALYSIS"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "打开设置面板看看有哪些选项，然后把刚才的结果导出成一份报告存着",
+      "set": "G1_a11_stress",
+      "primary_true": "LOCAL_ONLY",
+      "secondary_true": "REPORT_GEN",
+      "baseline_pred": "LOCAL_ONLY",
+      "baseline_conf": 0.9445,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "打开设置面板看看有哪些选项",
+        "把刚才的结果导出成一份报告存着"
+      ],
+      "clause_preds": [
+        {
+          "clause": "打开设置面板看看有哪些选项",
+          "intent": "LOCAL_ONLY",
+          "conf": 0.9738
+        },
+        {
+          "clause": "把刚才的结果导出成一份报告存着",
+          "intent": "REPORT_GEN",
+          "conf": 0.9933
+        }
+      ],
+      "split_primary_pred": "LOCAL_ONLY",
+      "split_intents": [
+        "LOCAL_ONLY",
+        "REPORT_GEN"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "给我讲讲LDO和DCDC在效率上的差别，讲完推荐一颗5V转3.3V的低功耗LDO",
+      "set": "G1_a11_stress",
+      "primary_true": "TEXT_CHAT",
+      "secondary_true": "COMPONENT_LOOKUP",
+      "baseline_pred": "COMPONENT_LOOKUP",
+      "baseline_conf": 0.8399,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "给我讲讲LDO和DCDC在效率上的差别",
+        "推荐一颗5V转3.3V的低功耗LDO"
+      ],
+      "clause_preds": [
+        {
+          "clause": "给我讲讲LDO和DCDC在效率上的差别",
+          "intent": "TEXT_CHAT",
+          "conf": 0.15
+        },
+        {
+          "clause": "推荐一颗5V转3.3V的低功耗LDO",
+          "intent": "COMPONENT_LOOKUP",
+          "conf": 0.9857
+        }
+      ],
+      "split_primary_pred": "TEXT_CHAT",
+      "split_intents": [
+        "TEXT_CHAT",
+        "COMPONENT_LOOKUP"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "什么是Tg值？另外帮我看一眼这张板材截图上的标识对不对",
+      "set": "G1_a11_stress",
+      "primary_true": "TEXT_CHAT",
+      "secondary_true": "VISUAL",
+      "baseline_pred": "VISUAL",
+      "baseline_conf": 0.9848,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "什么是Tg值",
+        "帮我看一眼这张板材截图上的标识对不对"
+      ],
+      "clause_preds": [
+        {
+          "clause": "什么是Tg值",
+          "intent": "TEXT_CHAT",
+          "conf": 0.9228
+        },
+        {
+          "clause": "帮我看一眼这张板材截图上的标识对不对",
+          "intent": "VISUAL",
+          "conf": 0.9963
+        }
+      ],
+      "split_primary_pred": "TEXT_CHAT",
+      "split_intents": [
+        "TEXT_CHAT",
+        "VISUAL"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "先检查一遍整板DRC，然后把违规项按严重程度排序生成一份清单",
+      "set": "new_selfbuilt",
+      "primary_true": "RULE_CHECK",
+      "secondary_true": "REPORT_GEN",
+      "baseline_pred": "RULE_CHECK",
+      "baseline_conf": 0.9545,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "检查一遍整板DRC",
+        "把违规项按严重程度排序生成一份清单"
+      ],
+      "clause_preds": [
+        {
+          "clause": "检查一遍整板DRC",
+          "intent": "RULE_CHECK",
+          "conf": 0.9955
+        },
+        {
+          "clause": "把违规项按严重程度排序生成一份清单",
+          "intent": "REPORT_GEN",
+          "conf": 0.6988
+        }
+      ],
+      "split_primary_pred": "RULE_CHECK",
+      "split_intents": [
+        "RULE_CHECK",
+        "REPORT_GEN"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "统计一下BOM里每个封装用了多少，统计完给我一个元件总数",
+      "set": "new_selfbuilt",
+      "primary_true": "BOM_ANALYSIS",
+      "secondary_true": "LOCAL_ONLY",
+      "baseline_pred": "BOM_ANALYSIS",
+      "baseline_conf": 0.9943,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "统计一下BOM里每个封装用了多少",
+        "给我一个元件总数"
+      ],
+      "clause_preds": [
+        {
+          "clause": "统计一下BOM里每个封装用了多少",
+          "intent": "BOM_ANALYSIS",
+          "conf": 0.9963
+        },
+        {
+          "clause": "给我一个元件总数",
+          "intent": "REPORT_GEN",
+          "conf": 0.9607
+        }
+      ],
+      "split_primary_pred": "BOM_ANALYSIS",
+      "split_intents": [
+        "BOM_ANALYSIS",
+        "REPORT_GEN"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "查一下LM358的供电电压范围，顺便找找有没有更便宜的替代型号",
+      "set": "new_selfbuilt",
+      "primary_true": "COMPONENT_LOOKUP",
+      "secondary_true": "BOM_HEALTH",
+      "baseline_pred": "COMPONENT_LOOKUP",
+      "baseline_conf": 0.992,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "查一下LM358的供电电压范围",
+        "找找有没有更便宜的替代型号"
+      ],
+      "clause_preds": [
+        {
+          "clause": "查一下LM358的供电电压范围",
+          "intent": "COMPONENT_LOOKUP",
+          "conf": 0.9944
+        },
+        {
+          "clause": "找找有没有更便宜的替代型号",
+          "intent": "BOM_HEALTH",
+          "conf": 0.7056
+        }
+      ],
+      "split_primary_pred": "COMPONENT_LOOKUP",
+      "split_intents": [
+        "COMPONENT_LOOKUP",
+        "BOM_HEALTH"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "先分析一下这块板的电源树，分析完写一份评估报告",
+      "set": "new_selfbuilt",
+      "primary_true": "PCB_ANALYSIS",
+      "secondary_true": "REPORT_GEN",
+      "baseline_pred": "PCB_ANALYSIS",
+      "baseline_conf": 0.9729,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "分析一下这块板的电源树",
+        "写一份评估报告"
+      ],
+      "clause_preds": [
+        {
+          "clause": "分析一下这块板的电源树",
+          "intent": "PCB_ANALYSIS",
+          "conf": 0.9599
+        },
+        {
+          "clause": "写一份评估报告",
+          "intent": "REPORT_GEN",
+          "conf": 0.9766
+        }
+      ],
+      "split_primary_pred": "PCB_ANALYSIS",
+      "split_intents": [
+        "PCB_ANALYSIS",
+        "REPORT_GEN"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "帮我写一个检查差分对等长的脚本，写完直接跑一遍全板检查",
+      "set": "new_selfbuilt",
+      "primary_true": "CODE_RULE_GEN",
+      "secondary_true": "RULE_CHECK",
+      "baseline_pred": "CODE_RULE_GEN",
+      "baseline_conf": 0.9939,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "帮我写一个检查差分对等长的脚本",
+        "跑一遍全板检查"
+      ],
+      "clause_preds": [
+        {
+          "clause": "帮我写一个检查差分对等长的脚本",
+          "intent": "CODE_RULE_GEN",
+          "conf": 0.9953
+        },
+        {
+          "clause": "跑一遍全板检查",
+          "intent": "RULE_CHECK",
+          "conf": 0.9971
+        }
+      ],
+      "split_primary_pred": "CODE_RULE_GEN",
+      "split_intents": [
+        "CODE_RULE_GEN",
+        "RULE_CHECK"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "先看看这张PCB截图有什么问题，然后把发现的问题整理成表格",
+      "set": "new_selfbuilt",
+      "primary_true": "VISUAL",
+      "secondary_true": "REPORT_GEN",
+      "baseline_pred": "VISUAL",
+      "baseline_conf": 0.9968,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "看看这张PCB截图有什么问题",
+        "把发现的问题整理成表格"
+      ],
+      "clause_preds": [
+        {
+          "clause": "看看这张PCB截图有什么问题",
+          "intent": "VISUAL",
+          "conf": 0.9969
+        },
+        {
+          "clause": "把发现的问题整理成表格",
+          "intent": "REPORT_GEN",
+          "conf": 0.7646
+        }
+      ],
+      "split_primary_pred": "VISUAL",
+      "split_intents": [
+        "VISUAL",
+        "REPORT_GEN"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "先把面板收起来，然后查一下0603电阻的封装尺寸",
+      "set": "new_selfbuilt",
+      "primary_true": "LOCAL_ONLY",
+      "secondary_true": "COMPONENT_LOOKUP",
+      "baseline_pred": "BOM_ANALYSIS",
+      "baseline_conf": 0.9642,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "把面板收起来",
+        "查一下0603电阻的封装尺寸"
+      ],
+      "clause_preds": [
+        {
+          "clause": "把面板收起来",
+          "intent": "LOCAL_ONLY",
+          "conf": 0.9455
+        },
+        {
+          "clause": "查一下0603电阻的封装尺寸",
+          "intent": "BOM_ANALYSIS",
+          "conf": 0.9781
+        }
+      ],
+      "split_primary_pred": "LOCAL_ONLY",
+      "split_intents": [
+        "LOCAL_ONLY",
+        "BOM_ANALYSIS"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "看看BOM里哪些料快断供了，看完把缺货清单导出成CSV",
+      "set": "new_selfbuilt",
+      "primary_true": "BOM_HEALTH",
+      "secondary_true": "REPORT_GEN",
+      "baseline_pred": "BOM_HEALTH",
+      "baseline_conf": 0.9679,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "看看BOM里哪些料快断供了",
+        "把缺货清单导出成CSV"
+      ],
+      "clause_preds": [
+        {
+          "clause": "看看BOM里哪些料快断供了",
+          "intent": "BOM_HEALTH",
+          "conf": 0.9954
+        },
+        {
+          "clause": "把缺货清单导出成CSV",
+          "intent": "REPORT_GEN",
+          "conf": 0.994
+        }
+      ],
+      "split_primary_pred": "BOM_HEALTH",
+      "split_intents": [
+        "BOM_HEALTH",
+        "REPORT_GEN"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "先跑一遍DRC，然后给我讲讲什么是爬电距离",
+      "set": "new_selfbuilt",
+      "primary_true": "RULE_CHECK",
+      "secondary_true": "TEXT_CHAT",
+      "baseline_pred": "RULE_CHECK",
+      "baseline_conf": 0.8333,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "跑一遍DRC",
+        "给我讲讲什么是爬电距离"
+      ],
+      "clause_preds": [
+        {
+          "clause": "跑一遍DRC",
+          "intent": "RULE_CHECK",
+          "conf": 0.994
+        },
+        {
+          "clause": "给我讲讲什么是爬电距离",
+          "intent": "RULE_CHECK",
+          "conf": 0.509
+        }
+      ],
+      "split_primary_pred": "RULE_CHECK",
+      "split_intents": [
+        "RULE_CHECK",
+        "RULE_CHECK"
+      ],
+      "split_multi_intent": false
+    },
+    {
+      "text": "帮我合并BOM，合并完查一下STM32F103的价格",
+      "set": "new_selfbuilt",
+      "primary_true": "BOM_ANALYSIS",
+      "secondary_true": "BOM_HEALTH",
+      "baseline_pred": "BOM_ANALYSIS",
+      "baseline_conf": 0.4941,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "帮我合并BOM",
+        "查一下STM32F103的价格"
+      ],
+      "clause_preds": [
+        {
+          "clause": "帮我合并BOM",
+          "intent": "BOM_ANALYSIS",
+          "conf": 0.9942
+        },
+        {
+          "clause": "查一下STM32F103的价格",
+          "intent": "COMPONENT_LOOKUP",
+          "conf": 0.864
+        }
+      ],
+      "split_primary_pred": "BOM_ANALYSIS",
+      "split_intents": [
+        "BOM_ANALYSIS",
+        "COMPONENT_LOOKUP"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "分析一下这个PCB布局的散热，顺便讲讲热过孔一般怎么设计",
+      "set": "new_selfbuilt",
+      "primary_true": "PCB_ANALYSIS",
+      "secondary_true": "TEXT_CHAT",
+      "baseline_pred": "PCB_ANALYSIS",
+      "baseline_conf": 0.9833,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "分析一下这个PCB布局的散热",
+        "讲讲热过孔一般怎么设计"
+      ],
+      "clause_preds": [
+        {
+          "clause": "分析一下这个PCB布局的散热",
+          "intent": "PCB_ANALYSIS",
+          "conf": 0.9919
+        },
+        {
+          "clause": "讲讲热过孔一般怎么设计",
+          "intent": "TEXT_CHAT",
+          "conf": 0.9222
+        }
+      ],
+      "split_primary_pred": "PCB_ANALYSIS",
+      "split_intents": [
+        "PCB_ANALYSIS",
+        "TEXT_CHAT"
+      ],
+      "split_multi_intent": true
+    },
+    {
+      "text": "先导出一份HTML BOM，然后看看里面有没有已经EOL的料",
+      "set": "new_selfbuilt",
+      "primary_true": "REPORT_GEN",
+      "secondary_true": "BOM_HEALTH",
+      "baseline_pred": "BOM_HEALTH",
+      "baseline_conf": 0.6656,
+      "model": "local_bert_onnx",
+      "clauses": [
+        "导出一份HTML BOM",
+        "看看里面有没有已经EOL的料"
+      ],
+      "clause_preds": [
+        {
+          "clause": "导出一份HTML BOM",
+          "intent": "REPORT_GEN",
+          "conf": 0.9961
+        },
+        {
+          "clause": "看看里面有没有已经EOL的料",
+          "intent": "BOM_HEALTH",
+          "conf": 0.9906
+        }
+      ],
+      "split_primary_pred": "REPORT_GEN",
+      "split_intents": [
+        "REPORT_GEN",
+        "BOM_HEALTH"
+      ],
+      "split_multi_intent": true
+    }
+  ],
+  "eval_audit": {
+    "n": 112,
+    "split_triggered": 0,
+    "multi_intent_behavior_change": 0,
+    "behavior_change_texts": []
+  },
+  "conf09_bridge": {
+    "note": "当前生产模型在 G1+新句上的 conf≥0.9 错误，分句兜底可转化的子集",
+    "count": 3,
+    "items": [
+      {
+        "text": "看看BOM里哪些元件快要停产了，顺便把BOM中使用的封装种类也数一下",
+        "baseline_pred": "BOM_ANALYSIS",
+        "split_intents": [
+          "BOM_HEALTH",
+          "BOM_ANALYSIS"
+        ],
+        "recovered_primary": true
+      },
+      {
+        "text": "什么是Tg值？另外帮我看一眼这张板材截图上的标识对不对",
+        "baseline_pred": "VISUAL",
+        "split_intents": [
+          "TEXT_CHAT",
+          "VISUAL"
+        ],
+        "recovered_primary": true
+      },
+      {
+        "text": "先把面板收起来，然后查一下0603电阻的封装尺寸",
+        "baseline_pred": "BOM_ANALYSIS",
+        "split_intents": [
+          "LOCAL_ONLY",
+          "BOM_ANALYSIS"
+        ],
+        "recovered_primary": true
+      }
+    ]
+  }
+}

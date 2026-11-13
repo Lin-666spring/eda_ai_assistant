@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-13",
+  "batch": "a12_intent_2026_11_13/engineering",
+  "note": "a12-B 自建复合句评测集（12 句，双动作连接词骨架；primary=句首主动作，secondary=次动作）。纯自建，未与 457 模板/eval/train 逐字对齐校验（工程验证集，非训练数据；不入 data/）。",
+  "n": 12,
+  "sentences": [
+    {
+      "text": "先检查一遍整板DRC，然后把违规项按严重程度排序生成一份清单",
+      "intent": "RULE_CHECK",
+      "secondary": "REPORT_GEN"
+    },
+    {
+      "text": "统计一下BOM里每个封装用了多少，统计完给我一个元件总数",
+      "intent": "BOM_ANALYSIS",
+      "secondary": "LOCAL_ONLY"
+    },
+    {
+      "text": "查一下LM358的供电电压范围，顺便找找有没有更便宜的替代型号",
+      "intent": "COMPONENT_LOOKUP",
+      "secondary": "BOM_HEALTH"
+    },
+    {
+      "text": "先分析一下这块板的电源树，分析完写一份评估报告",
+      "intent": "PCB_ANALYSIS",
+      "secondary": "REPORT_GEN"
+    },
+    {
+      "text": "帮我写一个检查差分对等长的脚本，写完直接跑一遍全板检查",
+      "intent": "CODE_RULE_GEN",
+      "secondary": "RULE_CHECK"
+    },
+    {
+      "text": "先看看这张PCB截图有什么问题，然后把发现的问题整理成表格",
+      "intent": "VISUAL",
+      "secondary": "REPORT_GEN"
+    },
+    {
+      "text": "先把面板收起来，然后查一下0603电阻的封装尺寸",
+      "intent": "LOCAL_ONLY",
+      "secondary": "COMPONENT_LOOKUP"
+    },
+    {
+      "text": "看看BOM里哪些料快断供了，看完把缺货清单导出成CSV",
+      "intent": "BOM_HEALTH",
+      "secondary": "REPORT_GEN"
+    },
+    {
+      "text": "先跑一遍DRC，然后给我讲讲什么是爬电距离",
+      "intent": "RULE_CHECK",
+      "secondary": "TEXT_CHAT"
+    },
+    {
+      "text": "帮我合并BOM，合并完查一下STM32F103的价格",
+      "intent": "BOM_ANALYSIS",
+      "secondary": "BOM_HEALTH"
+    },
+    {
+      "text": "分析一下这个PCB布局的散热，顺便讲讲热过孔一般怎么设计",
+      "intent": "PCB_ANALYSIS",
+      "secondary": "TEXT_CHAT"
+    },
+    {
+      "text": "先导出一份HTML BOM，然后看看里面有没有已经EOL的料",
+      "intent": "REPORT_GEN",
+      "secondary": "BOM_HEALTH"
+    }
+  ]
+}

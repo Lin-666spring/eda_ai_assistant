@@ -1,25 +1,28 @@
 {
   "model": "IntentBertClassifier (hfl/rbt3)",
   "method": "Temperature Scaling (Guo et al. 2017)",
-  "n_samples": 156,
-  "temperature": 1.05,
-  "final_nll": 0.2451,
+  "n_samples": 157,
+  "temperature": 0.96,
+  "temperature_nll": 1.05,
+  "ece_at_t_nll": 0.0525,
+  "ece_at_t_selected": 0.038,
+  "final_nll": 0.3374,
   "before": {
-    "accuracy": 0.9295,
-    "ece": 0.0237,
-    "mce": 0.3217
+    "accuracy": 0.9108,
+    "ece": 0.0438,
+    "mce": 0.326
   },
   "after": {
-    "accuracy": 0.9295,
-    "ece": 0.0277,
-    "mce": 0.4322
+    "accuracy": 0.9108,
+    "ece": 0.038,
+    "mce": 0.3196
   },
-  "ece_reduction": -0.004,
+  "ece_reduction": 0.0058,
   "reliability_before": {
-    "ece": 0.0237,
-    "mce": 0.3217,
+    "ece": 0.0438,
+    "mce": 0.326,
     "n_bins": 10,
-    "n_samples": 156,
+    "n_samples": 157,
     "bins": [
       {
         "bin_start": 0.0,
@@ -48,66 +51,66 @@
       {
         "bin_start": 0.3,
         "bin_end": 0.4,
-        "count": 1,
-        "acc": 0.0,
-        "conf": 0.3217,
-        "gap": 0.3217
+        "count": 0,
+        "acc": null,
+        "conf": null,
+        "gap": null
       },
       {
         "bin_start": 0.4,
         "bin_end": 0.5,
-        "count": 4,
-        "acc": 0.25,
-        "conf": 0.4341,
-        "gap": 0.1841
+        "count": 8,
+        "acc": 0.75,
+        "conf": 0.4669,
+        "gap": 0.2831
       },
       {
         "bin_start": 0.5,
         "bin_end": 0.6,
-        "count": 3,
+        "count": 6,
         "acc": 0.3333,
-        "conf": 0.5583,
-        "gap": 0.225
+        "conf": 0.5559,
+        "gap": 0.2225
       },
       {
         "bin_start": 0.6,
         "bin_end": 0.7,
-        "count": 2,
-        "acc": 0.5,
-        "conf": 0.6409,
-        "gap": 0.1409
+        "count": 3,
+        "acc": 1.0,
+        "conf": 0.674,
+        "gap": 0.326
       },
       {
         "bin_start": 0.7,
         "bin_end": 0.8,
-        "count": 5,
-        "acc": 1.0,
-        "conf": 0.7582,
-        "gap": 0.2418
+        "count": 6,
+        "acc": 0.6667,
+        "conf": 0.7656,
+        "gap": 0.0989
       },
       {
         "bin_start": 0.8,
         "bin_end": 0.9,
-        "count": 7,
-        "acc": 0.8571,
-        "conf": 0.8471,
-        "gap": 0.0101
+        "count": 9,
+        "acc": 0.7778,
+        "conf": 0.8346,
+        "gap": 0.0568
       },
       {
         "bin_start": 0.9,
         "bin_end": 1.0,
-        "count": 134,
-        "acc": 0.9776,
-        "conf": 0.9806,
-        "gap": 0.003
+        "count": 125,
+        "acc": 0.968,
+        "conf": 0.9776,
+        "gap": 0.0096
       }
     ]
   },
   "reliability_after": {
-    "ece": 0.0277,
-    "mce": 0.4322,
+    "ece": 0.038,
+    "mce": 0.3196,
     "n_bins": 10,
-    "n_samples": 156,
+    "n_samples": 157,
     "bins": [
       {
         "bin_start": 0.0,
@@ -136,60 +139,60 @@
       {
         "bin_start": 0.3,
         "bin_end": 0.4,
-        "count": 2,
-        "acc": 0.5,
-        "conf": 0.3554,
-        "gap": 0.1446
+        "count": 0,
+        "acc": null,
+        "conf": null,
+        "gap": null
       },
       {
         "bin_start": 0.4,
         "bin_end": 0.5,
-        "count": 3,
-        "acc": 0.0,
-        "conf": 0.4322,
-        "gap": 0.4322
+        "count": 7,
+        "acc": 0.7143,
+        "conf": 0.4703,
+        "gap": 0.244
       },
       {
         "bin_start": 0.5,
         "bin_end": 0.6,
-        "count": 3,
-        "acc": 0.3333,
-        "conf": 0.5478,
-        "gap": 0.2145
+        "count": 7,
+        "acc": 0.4286,
+        "conf": 0.5582,
+        "gap": 0.1296
       },
       {
         "bin_start": 0.6,
         "bin_end": 0.7,
         "count": 2,
-        "acc": 0.5,
-        "conf": 0.6252,
-        "gap": 0.1252
+        "acc": 1.0,
+        "conf": 0.6804,
+        "gap": 0.3196
       },
       {
         "bin_start": 0.7,
         "bin_end": 0.8,
-        "count": 7,
-        "acc": 0.8571,
-        "conf": 0.752,
-        "gap": 0.1051
+        "count": 6,
+        "acc": 0.6667,
+        "conf": 0.7631,
+        "gap": 0.0964
       },
       {
         "bin_start": 0.8,
         "bin_end": 0.9,
-        "count": 8,
-        "acc": 1.0,
-        "conf": 0.8663,
-        "gap": 0.1337
+        "count": 10,
+        "acc": 0.8,
+        "conf": 0.8446,
+        "gap": 0.0446
       },
       {
         "bin_start": 0.9,
         "bin_end": 1.0,
-        "count": 131,
-        "acc": 0.9771,
-        "conf": 0.9773,
-        "gap": 0.0002
+        "count": 125,
+        "acc": 0.968,
+        "conf": 0.9815,
+        "gap": 0.0135
       }
     ]
   },
-  "timestamp": "2026-11-13T09:37:41.581605"
+  "timestamp": "2026-11-13T10:46:13.960166"
 }

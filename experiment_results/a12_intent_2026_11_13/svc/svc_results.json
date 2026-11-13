@@ -1,0 +1,584 @@
+{
+  "baseline": "tfidf_char13_linearsvc_a12",
+  "random_state": 42,
+  "config": {
+    "vectorizer": "TfidfVectorizer char 1-3gram, sublinear_tf, lowercase",
+    "clf": "LinearSVC(dual=auto, max_iter=5000)",
+    "C_grid": [
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "selection": "val accuracy",
+    "seed": 42,
+    "confidence": "softmax(decision_function), not calibrated"
+  },
+  "grid": [
+    {
+      "C": 0.25,
+      "val_acc": 0.828,
+      "train_acc": 1.0
+    },
+    {
+      "C": 0.5,
+      "val_acc": 0.8471,
+      "train_acc": 1.0
+    },
+    {
+      "C": 1.0,
+      "val_acc": 0.8471,
+      "train_acc": 1.0
+    },
+    {
+      "C": 2.0,
+      "val_acc": 0.8535,
+      "train_acc": 1.0
+    },
+    {
+      "C": 4.0,
+      "val_acc": 0.8535,
+      "train_acc": 1.0
+    },
+    {
+      "C": 8.0,
+      "val_acc": 0.8471,
+      "train_acc": 1.0
+    }
+  ],
+  "best_C": 2.0,
+  "n_features": 5863,
+  "val_accuracy": 0.8535,
+  "train_size": 1398,
+  "val_size": 157,
+  "sets": {
+    "reference_eval112": {
+      "n": 112,
+      "accuracy": 0.9196,
+      "macro_f1": 0.9215,
+      "per_class": {
+        "BOM_ANALYSIS": {
+          "precision": 0.7692,
+          "recall": 0.8333,
+          "f1": 0.8,
+          "support": 12
+        },
+        "BOM_HEALTH": {
+          "precision": 0.9091,
+          "recall": 0.9091,
+          "f1": 0.9091,
+          "support": 11
+        },
+        "CODE_RULE_GEN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "COMPONENT_LOOKUP": {
+          "precision": 0.8333,
+          "recall": 0.9091,
+          "f1": 0.8696,
+          "support": 11
+        },
+        "LOCAL_ONLY": {
+          "precision": 0.9167,
+          "recall": 1.0,
+          "f1": 0.9565,
+          "support": 11
+        },
+        "PCB_ANALYSIS": {
+          "precision": 0.8462,
+          "recall": 0.9167,
+          "f1": 0.88,
+          "support": 12
+        },
+        "REPORT_GEN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 11
+        },
+        "RULE_CHECK": {
+          "precision": 1.0,
+          "recall": 0.8182,
+          "f1": 0.9,
+          "support": 11
+        },
+        "TEXT_CHAT": {
+          "precision": 1.0,
+          "recall": 0.8182,
+          "f1": 0.9,
+          "support": 11
+        },
+        "VISUAL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 12
+        }
+      },
+      "errors": [
+        {
+          "text": "当前项目的布局有什么风险点",
+          "expected": "PCB_ANALYSIS",
+          "predicted": "LOCAL_ONLY",
+          "score": 0.2001
+        },
+        {
+          "text": "板框周围的禁布区留够了吗",
+          "expected": "RULE_CHECK",
+          "predicted": "BOM_HEALTH",
+          "score": 0.1582
+        },
+        {
+          "text": "看看电源线的载流是否达标",
+          "expected": "RULE_CHECK",
+          "predicted": "PCB_ANALYSIS",
+          "score": 0.2523
+        },
+        {
+          "text": "帮我数一下板子上用了多少颗电容",
+          "expected": "BOM_ANALYSIS",
+          "predicted": "COMPONENT_LOOKUP",
+          "score": 0.1904
+        },
+        {
+          "text": "看看这份BOM的构成合不合理",
+          "expected": "BOM_ANALYSIS",
+          "predicted": "PCB_ANALYSIS",
+          "score": 0.1967
+        },
+        {
+          "text": "BOM里有没有报价异常的元件",
+          "expected": "BOM_HEALTH",
+          "predicted": "BOM_ANALYSIS",
+          "score": 0.2892
+        },
+        {
+          "text": "LQFP-48封装的引脚间距是多少",
+          "expected": "COMPONENT_LOOKUP",
+          "predicted": "BOM_ANALYSIS",
+          "score": 0.2055
+        },
+        {
+          "text": "0402和0201封装哪个更好焊",
+          "expected": "TEXT_CHAT",
+          "predicted": "BOM_ANALYSIS",
+          "score": 0.2376
+        },
+        {
+          "text": "什么是Tg值",
+          "expected": "TEXT_CHAT",
+          "predicted": "COMPONENT_LOOKUP",
+          "score": 0.1859
+        }
+      ],
+      "latency_ms_per_sentence": 0.0017
+    },
+    "group1_compound": {
+      "n": 20,
+      "accuracy": 0.6,
+      "macro_f1": 0.5867,
+      "per_class": {
+        "BOM_ANALYSIS": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667,
+          "support": 2
+        },
+        "BOM_HEALTH": {
+          "precision": 0.3333,
+          "recall": 0.5,
+          "f1": 0.4,
+          "support": 2
+        },
+        "CODE_RULE_GEN": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "support": 2
+        },
+        "COMPONENT_LOOKUP": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "support": 2
+        },
+        "LOCAL_ONLY": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "support": 2
+        },
+        "PCB_ANALYSIS": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "support": 2
+        },
+        "REPORT_GEN": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "support": 2
+        },
+        "RULE_CHECK": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "TEXT_CHAT": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "VISUAL": {
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 2
+        }
+      },
+      "errors": [
+        {
+          "text": "帮我把这次的检查结果整理成PDF报告，顺便再看看BOM里哪些料有停产风险",
+          "expected": "REPORT_GEN",
+          "predicted": "BOM_HEALTH",
+          "score": 0.2227
+        },
+        {
+          "text": "看看BOM里哪些元件快要停产了，顺便把BOM中使用的封装种类也数一下",
+          "expected": "BOM_HEALTH",
+          "predicted": "BOM_ANALYSIS",
+          "score": 0.3244
+        },
+        {
+          "text": "评价一下这次设计的整体水平，再给我讲讲提升EMC性能一般有哪些手段",
+          "expected": "PCB_ANALYSIS",
+          "predicted": "TEXT_CHAT",
+          "score": 0.2906
+        },
+        {
+          "text": "写一段自动统计BOM元件数量的代码，生成后顺便用它检查一下位号有没有重复",
+          "expected": "CODE_RULE_GEN",
+          "predicted": "BOM_ANALYSIS",
+          "score": 0.4265
+        },
+        {
+          "text": "查一下AMS1117的输出电流参数，顺便看看这颗料最近缺不缺货",
+          "expected": "COMPONENT_LOOKUP",
+          "predicted": "BOM_HEALTH",
+          "score": 0.2276
+        },
+        {
+          "text": "打开设置面板看看有哪些选项，然后把刚才的结果导出成一份报告存着",
+          "expected": "LOCAL_ONLY",
+          "predicted": "REPORT_GEN",
+          "score": 0.176
+        },
+        {
+          "text": "给我讲讲LDO和DCDC在效率上的差别，讲完推荐一颗5V转3.3V的低功耗LDO",
+          "expected": "TEXT_CHAT",
+          "predicted": "COMPONENT_LOOKUP",
+          "score": 0.3949
+        },
+        {
+          "text": "什么是Tg值？另外帮我看一眼这张板材截图上的标识对不对",
+          "expected": "TEXT_CHAT",
+          "predicted": "VISUAL",
+          "score": 0.3263
+        }
+      ],
+      "latency_ms_per_sentence": 0.0081
+    },
+    "group2_colloquial": {
+      "n": 30,
+      "accuracy": 0.8333,
+      "macro_f1": 0.8257,
+      "per_class": {
+        "BOM_ANALYSIS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "BOM_HEALTH": {
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "support": 3
+        },
+        "CODE_RULE_GEN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "COMPONENT_LOOKUP": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1": 0.75,
+          "support": 3
+        },
+        "LOCAL_ONLY": {
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "support": 3
+        },
+        "PCB_ANALYSIS": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "support": 3
+        },
+        "REPORT_GEN": {
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "support": 3
+        },
+        "RULE_CHECK": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1": 0.75,
+          "support": 3
+        },
+        "TEXT_CHAT": {
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5,
+          "support": 3
+        },
+        "VISUAL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        }
+      },
+      "errors": [
+        {
+          "text": "邦我讲讲电组和电溶有啥区别",
+          "expected": "TEXT_CHAT",
+          "predicted": "COMPONENT_LOOKUP",
+          "score": 0.1413
+        },
+        {
+          "text": "问下PCB为啥要pu铜呢",
+          "expected": "TEXT_CHAT",
+          "predicted": "PCB_ANALYSIS",
+          "score": 0.3912
+        },
+        {
+          "text": "这个料现在交齐紧不紧哦，会不会买不到",
+          "expected": "BOM_HEALTH",
+          "predicted": "RULE_CHECK",
+          "score": 0.1778
+        },
+        {
+          "text": "帮我作一份违规项目的汇总清单",
+          "expected": "REPORT_GEN",
+          "predicted": "RULE_CHECK",
+          "score": 0.1387
+        },
+        {
+          "text": "现在ruan件开的是哪个wenjian哦",
+          "expected": "LOCAL_ONLY",
+          "predicted": "COMPONENT_LOOKUP",
+          "score": 0.1619
+        }
+      ],
+      "latency_ms_per_sentence": 0.0039
+    },
+    "group3_unseen": {
+      "n": 40,
+      "accuracy": 0.925,
+      "macro_f1": 0.9213,
+      "per_class": {
+        "BOM_ANALYSIS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "BOM_HEALTH": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "CODE_RULE_GEN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "COMPONENT_LOOKUP": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "LOCAL_ONLY": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8889,
+          "support": 4
+        },
+        "PCB_ANALYSIS": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "support": 4
+        },
+        "REPORT_GEN": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571,
+          "support": 4
+        },
+        "RULE_CHECK": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "TEXT_CHAT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "VISUAL": {
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 4
+        }
+      },
+      "errors": [
+        {
+          "text": "从整体上给我把把关，看看这版设计能打几分",
+          "expected": "PCB_ANALYSIS",
+          "predicted": "VISUAL",
+          "score": 0.1545
+        },
+        {
+          "text": "站在评审的角度给这版Layout把把脉",
+          "expected": "PCB_ANALYSIS",
+          "predicted": "VISUAL",
+          "score": 0.2021
+        },
+        {
+          "text": "把板子的评估结论汇总成一页要点文件",
+          "expected": "REPORT_GEN",
+          "predicted": "LOCAL_ONLY",
+          "score": 0.1648
+        }
+      ],
+      "latency_ms_per_sentence": 0.003
+    },
+    "group4_boundary": {
+      "n": 36,
+      "accuracy": 0.7778,
+      "macro_f1": 0.6449,
+      "per_class": {
+        "BOM_ANALYSIS": {
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 6
+        },
+        "BOM_HEALTH": {
+          "precision": 0.7143,
+          "recall": 0.8333,
+          "f1": 0.7692,
+          "support": 6
+        },
+        "COMPONENT_LOOKUP": {
+          "precision": 0.8333,
+          "recall": 0.8333,
+          "f1": 0.8333,
+          "support": 12
+        },
+        "LOCAL_ONLY": {
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "support": 6
+        },
+        "RULE_CHECK": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "support": 6
+        },
+        "VISUAL": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "errors": [
+        {
+          "text": "把元件详情窗口关掉",
+          "expected": "LOCAL_ONLY",
+          "predicted": "BOM_ANALYSIS",
+          "score": 0.1641
+        },
+        {
+          "text": "帮我放大一下原理图画布",
+          "expected": "LOCAL_ONLY",
+          "predicted": "VISUAL",
+          "score": 0.2258
+        },
+        {
+          "text": "元件库里找一颗LQFP-64的MCU给我备选",
+          "expected": "COMPONENT_LOOKUP",
+          "predicted": "BOM_ANALYSIS",
+          "score": 0.1962
+        },
+        {
+          "text": "帮我看看元件库里温漂最小的基准源是哪个型号",
+          "expected": "COMPONENT_LOOKUP",
+          "predicted": "BOM_HEALTH",
+          "score": 0.1566
+        },
+        {
+          "text": "检查一下0402电容的耐压选型是否满足电源轨要求",
+          "expected": "RULE_CHECK",
+          "predicted": "COMPONENT_LOOKUP",
+          "score": 0.193
+        },
+        {
+          "text": "核查一下这颗MOSFET的电流余量是否达标",
+          "expected": "RULE_CHECK",
+          "predicted": "COMPONENT_LOOKUP",
+          "score": 0.3699
+        },
+        {
+          "text": "排查一下有没有元件的耐压低于所在网络的电压",
+          "expected": "RULE_CHECK",
+          "predicted": "BOM_HEALTH",
+          "score": 0.1599
+        },
+        {
+          "text": "从这份清单里找出渠道最少、最难买的那几样",
+          "expected": "BOM_HEALTH",
+          "predicted": "BOM_ANALYSIS",
+          "score": 0.1507
+        }
+      ],
+      "latency_ms_per_sentence": 0.0034
+    }
+  },
+  "fit_seconds": 0.05,
+  "elapsed_s": 0.411
+}

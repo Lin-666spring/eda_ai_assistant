@@ -1,0 +1,5149 @@
+{
+  "reference_eval112": {
+    "n": 112,
+    "acc": 0.8929,
+    "mean_conf_all": 0.763,
+    "mean_conf_correct": 0.7924,
+    "mean_conf_wrong": 0.5181,
+    "per_class_f1": {
+      "TEXT_CHAT": {
+        "p": 0.8333,
+        "r": 0.9091,
+        "f1": 0.8696,
+        "support": 11
+      },
+      "BOM_ANALYSIS": {
+        "p": 0.8333,
+        "r": 0.8333,
+        "f1": 0.8333,
+        "support": 12
+      },
+      "BOM_HEALTH": {
+        "p": 1.0,
+        "r": 0.8182,
+        "f1": 0.9,
+        "support": 11
+      },
+      "RULE_CHECK": {
+        "p": 0.8333,
+        "r": 0.9091,
+        "f1": 0.8696,
+        "support": 11
+      },
+      "PCB_ANALYSIS": {
+        "p": 1.0,
+        "r": 0.8333,
+        "f1": 0.9091,
+        "support": 12
+      },
+      "CODE_RULE_GEN": {
+        "p": 1.0,
+        "r": 0.9,
+        "f1": 0.9474,
+        "support": 10
+      },
+      "REPORT_GEN": {
+        "p": 1.0,
+        "r": 0.9091,
+        "f1": 0.9524,
+        "support": 11
+      },
+      "COMPONENT_LOOKUP": {
+        "p": 0.625,
+        "r": 0.9091,
+        "f1": 0.7407,
+        "support": 11
+      },
+      "VISUAL": {
+        "p": 1.0,
+        "r": 0.9167,
+        "f1": 0.9565,
+        "support": 12
+      },
+      "LOCAL_ONLY": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "support": 11
+      }
+    },
+    "errors": [
+      {
+        "text": "这版设计的高速信号处理得怎么样",
+        "true": "PCB_ANALYSIS",
+        "pred": "TEXT_CHAT",
+        "conf": 0.5007,
+        "top2": [
+          [
+            "TEXT_CHAT",
+            0.5007
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.3767
+          ]
+        ]
+      },
+      {
+        "text": "帮我审查一下这版的叠层方案",
+        "true": "PCB_ANALYSIS",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.4438,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.4438
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.3183
+          ]
+        ]
+      },
+      {
+        "text": "板框周围的禁布区留够了吗",
+        "true": "RULE_CHECK",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.1894,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.1894
+          ],
+          [
+            "BOM_HEALTH",
+            0.182
+          ]
+        ]
+      },
+      {
+        "text": "帮我数一下板子上用了多少颗电容",
+        "true": "BOM_ANALYSIS",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.8654,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.8654
+          ],
+          [
+            "TEXT_CHAT",
+            0.0893
+          ]
+        ]
+      },
+      {
+        "text": "对比一下这两个版本的BOM有什么区别",
+        "true": "BOM_ANALYSIS",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.448,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.448
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.2282
+          ]
+        ]
+      },
+      {
+        "text": "BOM里有没有报价异常的元件",
+        "true": "BOM_HEALTH",
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.5953,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.5953
+          ],
+          [
+            "BOM_HEALTH",
+            0.3863
+          ]
+        ]
+      },
+      {
+        "text": "推荐几个性价比高的替代方案",
+        "true": "BOM_HEALTH",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.6741,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.6741
+          ],
+          [
+            "BOM_HEALTH",
+            0.1255
+          ]
+        ]
+      },
+      {
+        "text": "TPS5430的典型应用电路是什么样",
+        "true": "COMPONENT_LOOKUP",
+        "pred": "TEXT_CHAT",
+        "conf": 0.5262,
+        "top2": [
+          [
+            "TEXT_CHAT",
+            0.5262
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.4307
+          ]
+        ]
+      },
+      {
+        "text": "用脚本实现对电源网络连通性的检查",
+        "true": "CODE_RULE_GEN",
+        "pred": "RULE_CHECK",
+        "conf": 0.63,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.63
+          ],
+          [
+            "CODE_RULE_GEN",
+            0.1736
+          ]
+        ]
+      },
+      {
+        "text": "做一份违规项的汇总清单",
+        "true": "REPORT_GEN",
+        "pred": "RULE_CHECK",
+        "conf": 0.3257,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.3257
+          ],
+          [
+            "REPORT_GEN",
+            0.1431
+          ]
+        ]
+      },
+      {
+        "text": "0402和0201封装哪个更好焊",
+        "true": "TEXT_CHAT",
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.436,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.436
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.2307
+          ]
+        ]
+      },
+      {
+        "text": "看看这版Layout的3D渲染效果",
+        "true": "VISUAL",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.5822,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.5822
+          ],
+          [
+            "VISUAL",
+            0.3887
+          ]
+        ]
+      }
+    ],
+    "records": [
+      {
+        "text": "帮我评估一下这块板的布线质量",
+        "true": "PCB_ANALYSIS",
+        "secondary": null,
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.9972,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.9972
+          ],
+          [
+            "RULE_CHECK",
+            0.0011
+          ]
+        ]
+      },
+      {
+        "text": "这版设计的高速信号处理得怎么样",
+        "true": "PCB_ANALYSIS",
+        "secondary": null,
+        "pred": "TEXT_CHAT",
+        "conf": 0.5007,
+        "top2": [
+          [
+            "TEXT_CHAT",
+            0.5007
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.3767
+          ]
+        ]
+      },
+      {
+        "text": "整体来看这块PCB还有哪些可以优化的地方",
+        "true": "PCB_ANALYSIS",
+        "secondary": null,
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.6757,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.6757
+          ],
+          [
+            "TEXT_CHAT",
+            0.1338
+          ]
+        ]
+      },
+      {
+        "text": "分析一下当前板子的电源树设计",
+        "true": "PCB_ANALYSIS",
+        "secondary": null,
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.5812,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.5812
+          ],
+          [
+            "RULE_CHECK",
+            0.2457
+          ]
+        ]
+      },
+      {
+        "text": "这块板的阻抗一致性如何",
+        "true": "PCB_ANALYSIS",
+        "secondary": null,
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.9224,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.9224
+          ],
+          [
+            "TEXT_CHAT",
+            0.0275
+          ]
+        ]
+      },
+      {
+        "text": "评估一下PCB的散热设计是否充分",
+        "true": "PCB_ANALYSIS",
+        "secondary": null,
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.7838,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.7838
+          ],
+          [
+            "TEXT_CHAT",
+            0.1397
+          ]
+        ]
+      },
+      {
+        "text": "帮我审查一下这版的叠层方案",
+        "true": "PCB_ANALYSIS",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.4438,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.4438
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.3183
+          ]
+        ]
+      },
+      {
+        "text": "当前项目的布局有什么风险点",
+        "true": "PCB_ANALYSIS",
+        "secondary": null,
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.4225,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.4225
+          ],
+          [
+            "TEXT_CHAT",
+            0.354
+          ]
+        ]
+      },
+      {
+        "text": "板子上晶振电路的布局合不合适",
+        "true": "PCB_ANALYSIS",
+        "secondary": null,
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.5805,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.5805
+          ],
+          [
+            "RULE_CHECK",
+            0.2646
+          ]
+        ]
+      },
+      {
+        "text": "看看这块板子EMC方面把握大不大",
+        "true": "PCB_ANALYSIS",
+        "secondary": null,
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.8771,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.8771
+          ],
+          [
+            "RULE_CHECK",
+            0.0505
+          ]
+        ]
+      },
+      {
+        "text": "这次设计的可制造性水平怎么样",
+        "true": "PCB_ANALYSIS",
+        "secondary": null,
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.4978,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.4978
+          ],
+          [
+            "TEXT_CHAT",
+            0.2549
+          ]
+        ]
+      },
+      {
+        "text": "分析一下这块板的接地处理",
+        "true": "PCB_ANALYSIS",
+        "secondary": null,
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.9394,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.9394
+          ],
+          [
+            "VISUAL",
+            0.025
+          ]
+        ]
+      },
+      {
+        "text": "跑一遍全板的规则检查",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.8263,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.8263
+          ],
+          [
+            "CODE_RULE_GEN",
+            0.0998
+          ]
+        ]
+      },
+      {
+        "text": "3W原则满足了吗",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.349,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.349
+          ],
+          [
+            "TEXT_CHAT",
+            0.1901
+          ]
+        ]
+      },
+      {
+        "text": "检查一下晶振下面的接地是否完整",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.5546,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.5546
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.166
+          ]
+        ]
+      },
+      {
+        "text": "帮我查查有没有锐角走线的违规",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.836,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.836
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.1051
+          ]
+        ]
+      },
+      {
+        "text": "板框周围的禁布区留够了吗",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.1894,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.1894
+          ],
+          [
+            "BOM_HEALTH",
+            0.182
+          ]
+        ]
+      },
+      {
+        "text": "差分线的间距符合规范吗",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.762,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.762
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.1767
+          ]
+        ]
+      },
+      {
+        "text": "看看电源线的载流是否达标",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.6665,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.6665
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.2972
+          ]
+        ]
+      },
+      {
+        "text": "过孔到焊盘的距离够不够",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.6163,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.6163
+          ],
+          [
+            "CODE_RULE_GEN",
+            0.1259
+          ]
+        ]
+      },
+      {
+        "text": "检查复位电路的设计有没有问题",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.8354,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.8354
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.1203
+          ]
+        ]
+      },
+      {
+        "text": "帮我确认一下爬电距离是否满足安规",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.6099,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.6099
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.1528
+          ]
+        ]
+      },
+      {
+        "text": "执行一次完整的设计规则检查",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.9232,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.9232
+          ],
+          [
+            "CODE_RULE_GEN",
+            0.032
+          ]
+        ]
+      },
+      {
+        "text": "帮我校对一下BOM中元件的封装是否正确",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.8667,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.8667
+          ],
+          [
+            "BOM_HEALTH",
+            0.1084
+          ]
+        ]
+      },
+      {
+        "text": "核对一下BOM里的封装信息对不对",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.9426,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.9426
+          ],
+          [
+            "LOCAL_ONLY",
+            0.0325
+          ]
+        ]
+      },
+      {
+        "text": "把BOM里的贴片元件都挑出来",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.7438,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.7438
+          ],
+          [
+            "BOM_HEALTH",
+            0.1747
+          ]
+        ]
+      },
+      {
+        "text": "统计一下BOM里各种封装的用量",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.9214,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.9214
+          ],
+          [
+            "BOM_HEALTH",
+            0.0402
+          ]
+        ]
+      },
+      {
+        "text": "看看BOM里有没有重复的物料",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.6364,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.6364
+          ],
+          [
+            "BOM_HEALTH",
+            0.3582
+          ]
+        ]
+      },
+      {
+        "text": "帮我数一下板子上用了多少颗电容",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.8654,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.8654
+          ],
+          [
+            "TEXT_CHAT",
+            0.0893
+          ]
+        ]
+      },
+      {
+        "text": "对比一下这两个版本的BOM有什么区别",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.448,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.448
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.2282
+          ]
+        ]
+      },
+      {
+        "text": "查一下BOM中位号有没有漏标",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.8662,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.8662
+          ],
+          [
+            "BOM_HEALTH",
+            0.1174
+          ]
+        ]
+      },
+      {
+        "text": "合并BOM中参数相同的元件",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.9021,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.9021
+          ],
+          [
+            "BOM_HEALTH",
+            0.0637
+          ]
+        ]
+      },
+      {
+        "text": "帮我把BOM按元件类型分组",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.7563,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.7563
+          ],
+          [
+            "BOM_HEALTH",
+            0.1196
+          ]
+        ]
+      },
+      {
+        "text": "看看这份BOM的构成合不合理",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.4501,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.4501
+          ],
+          [
+            "BOM_HEALTH",
+            0.2052
+          ]
+        ]
+      },
+      {
+        "text": "筛选出BOM里的所有电感",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.9025,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.9025
+          ],
+          [
+            "BOM_HEALTH",
+            0.0585
+          ]
+        ]
+      },
+      {
+        "text": "查一下这些料的停产风险",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.9597,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.9597
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.0248
+          ]
+        ]
+      },
+      {
+        "text": "帮我看看哪些元件的交期比较紧张",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.8844,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.8844
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.0507
+          ]
+        ]
+      },
+      {
+        "text": "BOM里有没有报价异常的元件",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.5953,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.5953
+          ],
+          [
+            "BOM_HEALTH",
+            0.3863
+          ]
+        ]
+      },
+      {
+        "text": "这个型号还有替代货源吗",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.7381,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.7381
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.1778
+          ]
+        ]
+      },
+      {
+        "text": "评估一下这份BOM的采购成本",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.8696,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.8696
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.1022
+          ]
+        ]
+      },
+      {
+        "text": "看看有没有货期超过半年的料",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.6346,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.6346
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.2922
+          ]
+        ]
+      },
+      {
+        "text": "帮我确认这些元件是不是都还在产",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.5219,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.5219
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.3633
+          ]
+        ]
+      },
+      {
+        "text": "检查一下BOM里元件的库存状况",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.5581,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.5581
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.4289
+          ]
+        ]
+      },
+      {
+        "text": "这颗料最近价格走势怎么样",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.5679,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.5679
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.1697
+          ]
+        ]
+      },
+      {
+        "text": "推荐几个性价比高的替代方案",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.6741,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.6741
+          ],
+          [
+            "BOM_HEALTH",
+            0.1255
+          ]
+        ]
+      },
+      {
+        "text": "分析一下这份BOM的供货稳定性",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.6589,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.6589
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.2883
+          ]
+        ]
+      },
+      {
+        "text": "查一下AMS1117的输出电流",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.4693,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.4693
+          ],
+          [
+            "RULE_CHECK",
+            0.1783
+          ]
+        ]
+      },
+      {
+        "text": "STM32F407的主频是多少",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.9208,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.9208
+          ],
+          [
+            "TEXT_CHAT",
+            0.0675
+          ]
+        ]
+      },
+      {
+        "text": "ESP32的datasheet发我一份",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.7758,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.7758
+          ],
+          [
+            "TEXT_CHAT",
+            0.0707
+          ]
+        ]
+      },
+      {
+        "text": "这个MOSFET的导通电阻是多少",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.9852,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.9852
+          ],
+          [
+            "BOM_HEALTH",
+            0.0042
+          ]
+        ]
+      },
+      {
+        "text": "LQFP-48封装的引脚间距是多少",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.5607,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.5607
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.3211
+          ]
+        ]
+      },
+      {
+        "text": "帮我找一颗带EN脚的LDO",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.8017,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.8017
+          ],
+          [
+            "BOM_HEALTH",
+            0.0623
+          ]
+        ]
+      },
+      {
+        "text": "查查这颗运放的带宽和压摆率",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.5396,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.5396
+          ],
+          [
+            "RULE_CHECK",
+            0.1462
+          ]
+        ]
+      },
+      {
+        "text": "TPS5430的典型应用电路是什么样",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "TEXT_CHAT",
+        "conf": 0.5262,
+        "top2": [
+          [
+            "TEXT_CHAT",
+            0.5262
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.4307
+          ]
+        ]
+      },
+      {
+        "text": "这个型号的封装热阻是多少",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.9513,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.9513
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.0239
+          ]
+        ]
+      },
+      {
+        "text": "推荐一款低静态电流的DCDC",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.48,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.48
+          ],
+          [
+            "TEXT_CHAT",
+            0.2773
+          ]
+        ]
+      },
+      {
+        "text": "查一下这颗电容的容值和精度",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.817,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.817
+          ],
+          [
+            "RULE_CHECK",
+            0.0582
+          ]
+        ]
+      },
+      {
+        "text": "帮我写一个检查过孔密度的Python脚本",
+        "true": "CODE_RULE_GEN",
+        "secondary": null,
+        "pred": "CODE_RULE_GEN",
+        "conf": 0.9994,
+        "top2": [
+          [
+            "CODE_RULE_GEN",
+            0.9994
+          ],
+          [
+            "RULE_CHECK",
+            0.0004
+          ]
+        ]
+      },
+      {
+        "text": "生成一段校验位号连续性的代码",
+        "true": "CODE_RULE_GEN",
+        "secondary": null,
+        "pred": "CODE_RULE_GEN",
+        "conf": 0.9844,
+        "top2": [
+          [
+            "CODE_RULE_GEN",
+            0.9844
+          ],
+          [
+            "REPORT_GEN",
+            0.0122
+          ]
+        ]
+      },
+      {
+        "text": "写一个自动统计BOM元件数量的函数",
+        "true": "CODE_RULE_GEN",
+        "secondary": null,
+        "pred": "CODE_RULE_GEN",
+        "conf": 0.9891,
+        "top2": [
+          [
+            "CODE_RULE_GEN",
+            0.9891
+          ],
+          [
+            "REPORT_GEN",
+            0.0101
+          ]
+        ]
+      },
+      {
+        "text": "帮我定制一条检查差分线等长的规则",
+        "true": "CODE_RULE_GEN",
+        "secondary": null,
+        "pred": "CODE_RULE_GEN",
+        "conf": 0.957,
+        "top2": [
+          [
+            "CODE_RULE_GEN",
+            0.957
+          ],
+          [
+            "RULE_CHECK",
+            0.0412
+          ]
+        ]
+      },
+      {
+        "text": "用脚本实现对电源网络连通性的检查",
+        "true": "CODE_RULE_GEN",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.63,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.63
+          ],
+          [
+            "CODE_RULE_GEN",
+            0.1736
+          ]
+        ]
+      },
+      {
+        "text": "生成一个检测丝印上电阻值标注的规则",
+        "true": "CODE_RULE_GEN",
+        "secondary": null,
+        "pred": "CODE_RULE_GEN",
+        "conf": 0.9887,
+        "top2": [
+          [
+            "CODE_RULE_GEN",
+            0.9887
+          ],
+          [
+            "REPORT_GEN",
+            0.0061
+          ]
+        ]
+      },
+      {
+        "text": "帮我写个宏来自动标记违规过孔",
+        "true": "CODE_RULE_GEN",
+        "secondary": null,
+        "pred": "CODE_RULE_GEN",
+        "conf": 0.944,
+        "top2": [
+          [
+            "CODE_RULE_GEN",
+            0.944
+          ],
+          [
+            "RULE_CHECK",
+            0.0483
+          ]
+        ]
+      },
+      {
+        "text": "写一段代码导出所有DRC违规的坐标",
+        "true": "CODE_RULE_GEN",
+        "secondary": null,
+        "pred": "CODE_RULE_GEN",
+        "conf": 0.9541,
+        "top2": [
+          [
+            "CODE_RULE_GEN",
+            0.9541
+          ],
+          [
+            "RULE_CHECK",
+            0.0275
+          ]
+        ]
+      },
+      {
+        "text": "创建一个BOM字段完整性的校验规则",
+        "true": "CODE_RULE_GEN",
+        "secondary": null,
+        "pred": "CODE_RULE_GEN",
+        "conf": 0.9808,
+        "top2": [
+          [
+            "CODE_RULE_GEN",
+            0.9808
+          ],
+          [
+            "RULE_CHECK",
+            0.0093
+          ]
+        ]
+      },
+      {
+        "text": "帮我生成检查焊盘是否对中的脚本",
+        "true": "CODE_RULE_GEN",
+        "secondary": null,
+        "pred": "CODE_RULE_GEN",
+        "conf": 0.9241,
+        "top2": [
+          [
+            "CODE_RULE_GEN",
+            0.9241
+          ],
+          [
+            "REPORT_GEN",
+            0.0339
+          ]
+        ]
+      },
+      {
+        "text": "把这次的DRC结果整理成一份报告",
+        "true": "REPORT_GEN",
+        "secondary": null,
+        "pred": "REPORT_GEN",
+        "conf": 0.6575,
+        "top2": [
+          [
+            "REPORT_GEN",
+            0.6575
+          ],
+          [
+            "RULE_CHECK",
+            0.1277
+          ]
+        ]
+      },
+      {
+        "text": "导出一份带图片的BOM清单",
+        "true": "REPORT_GEN",
+        "secondary": null,
+        "pred": "REPORT_GEN",
+        "conf": 0.7491,
+        "top2": [
+          [
+            "REPORT_GEN",
+            0.7491
+          ],
+          [
+            "VISUAL",
+            0.1666
+          ]
+        ]
+      },
+      {
+        "text": "生成PDF格式的检查报告",
+        "true": "REPORT_GEN",
+        "secondary": null,
+        "pred": "REPORT_GEN",
+        "conf": 0.968,
+        "top2": [
+          [
+            "REPORT_GEN",
+            0.968
+          ],
+          [
+            "CODE_RULE_GEN",
+            0.019
+          ]
+        ]
+      },
+      {
+        "text": "给我出一份元件成本统计表",
+        "true": "REPORT_GEN",
+        "secondary": null,
+        "pred": "REPORT_GEN",
+        "conf": 0.8734,
+        "top2": [
+          [
+            "REPORT_GEN",
+            0.8734
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.0509
+          ]
+        ]
+      },
+      {
+        "text": "把BOM导出成Excel文件",
+        "true": "REPORT_GEN",
+        "secondary": null,
+        "pred": "REPORT_GEN",
+        "conf": 0.9612,
+        "top2": [
+          [
+            "REPORT_GEN",
+            0.9612
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.0247
+          ]
+        ]
+      },
+      {
+        "text": "生成一份完整的分析报表",
+        "true": "REPORT_GEN",
+        "secondary": null,
+        "pred": "REPORT_GEN",
+        "conf": 0.9787,
+        "top2": [
+          [
+            "REPORT_GEN",
+            0.9787
+          ],
+          [
+            "CODE_RULE_GEN",
+            0.0186
+          ]
+        ]
+      },
+      {
+        "text": "导出当前板子的检测报告",
+        "true": "REPORT_GEN",
+        "secondary": null,
+        "pred": "REPORT_GEN",
+        "conf": 0.9671,
+        "top2": [
+          [
+            "REPORT_GEN",
+            0.9671
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.0087
+          ]
+        ]
+      },
+      {
+        "text": "做一份违规项的汇总清单",
+        "true": "REPORT_GEN",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.3257,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.3257
+          ],
+          [
+            "REPORT_GEN",
+            0.1431
+          ]
+        ]
+      },
+      {
+        "text": "输出一份元件分布的统计报表",
+        "true": "REPORT_GEN",
+        "secondary": null,
+        "pred": "REPORT_GEN",
+        "conf": 0.983,
+        "top2": [
+          [
+            "REPORT_GEN",
+            0.983
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.0101
+          ]
+        ]
+      },
+      {
+        "text": "把评估结果打包成一份PDF报告",
+        "true": "REPORT_GEN",
+        "secondary": null,
+        "pred": "REPORT_GEN",
+        "conf": 0.799,
+        "top2": [
+          [
+            "REPORT_GEN",
+            0.799
+          ],
+          [
+            "BOM_HEALTH",
+            0.0761
+          ]
+        ]
+      },
+      {
+        "text": "导出一份Excel格式的BOM清单",
+        "true": "REPORT_GEN",
+        "secondary": null,
+        "pred": "REPORT_GEN",
+        "conf": 0.9869,
+        "top2": [
+          [
+            "REPORT_GEN",
+            0.9869
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.0103
+          ]
+        ]
+      },
+      {
+        "text": "什么是热焊盘？",
+        "true": "TEXT_CHAT",
+        "secondary": null,
+        "pred": "TEXT_CHAT",
+        "conf": 0.9525,
+        "top2": [
+          [
+            "TEXT_CHAT",
+            0.9525
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.0191
+          ]
+        ]
+      },
+      {
+        "text": "回流焊和选择性波峰焊有什么区别",
+        "true": "TEXT_CHAT",
+        "secondary": null,
+        "pred": "TEXT_CHAT",
+        "conf": 0.9772,
+        "top2": [
+          [
+            "TEXT_CHAT",
+            0.9772
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.0074
+          ]
+        ]
+      },
+      {
+        "text": "沉金板的镍层厚度一般是多少",
+        "true": "TEXT_CHAT",
+        "secondary": null,
+        "pred": "TEXT_CHAT",
+        "conf": 0.9095,
+        "top2": [
+          [
+            "TEXT_CHAT",
+            0.9095
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.0571
+          ]
+        ]
+      },
+      {
+        "text": "什么是安规电容",
+        "true": "TEXT_CHAT",
+        "secondary": null,
+        "pred": "TEXT_CHAT",
+        "conf": 0.7343,
+        "top2": [
+          [
+            "TEXT_CHAT",
+            0.7343
+          ],
+          [
+            "RULE_CHECK",
+            0.1977
+          ]
+        ]
+      },
+      {
+        "text": "差分线为什么要做等长处理",
+        "true": "TEXT_CHAT",
+        "secondary": null,
+        "pred": "TEXT_CHAT",
+        "conf": 0.5772,
+        "top2": [
+          [
+            "TEXT_CHAT",
+            0.5772
+          ],
+          [
+            "RULE_CHECK",
+            0.2604
+          ]
+        ]
+      },
+      {
+        "text": "EDA软件里飞线是怎么产生的",
+        "true": "TEXT_CHAT",
+        "secondary": null,
+        "pred": "TEXT_CHAT",
+        "conf": 0.4154,
+        "top2": [
+          [
+            "TEXT_CHAT",
+            0.4154
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.3898
+          ]
+        ]
+      },
+      {
+        "text": "0402和0201封装哪个更好焊",
+        "true": "TEXT_CHAT",
+        "secondary": null,
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.436,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.436
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.2307
+          ]
+        ]
+      },
+      {
+        "text": "怎么减少开关电源的纹波噪声",
+        "true": "TEXT_CHAT",
+        "secondary": null,
+        "pred": "TEXT_CHAT",
+        "conf": 0.8175,
+        "top2": [
+          [
+            "TEXT_CHAT",
+            0.8175
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.1371
+          ]
+        ]
+      },
+      {
+        "text": "什么是Tg值",
+        "true": "TEXT_CHAT",
+        "secondary": null,
+        "pred": "TEXT_CHAT",
+        "conf": 0.8689,
+        "top2": [
+          [
+            "TEXT_CHAT",
+            0.8689
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.0779
+          ]
+        ]
+      },
+      {
+        "text": "PCB为什么要铺铜",
+        "true": "TEXT_CHAT",
+        "secondary": null,
+        "pred": "TEXT_CHAT",
+        "conf": 0.9022,
+        "top2": [
+          [
+            "TEXT_CHAT",
+            0.9022
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.0913
+          ]
+        ]
+      },
+      {
+        "text": "柔性板和硬性板有什么区别",
+        "true": "TEXT_CHAT",
+        "secondary": null,
+        "pred": "TEXT_CHAT",
+        "conf": 0.9798,
+        "top2": [
+          [
+            "TEXT_CHAT",
+            0.9798
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.01
+          ]
+        ]
+      },
+      {
+        "text": "打开设置面板",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "LOCAL_ONLY",
+        "conf": 0.782,
+        "top2": [
+          [
+            "LOCAL_ONLY",
+            0.782
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.1095
+          ]
+        ]
+      },
+      {
+        "text": "看看当前加载的是哪个文件",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "LOCAL_ONLY",
+        "conf": 0.3776,
+        "top2": [
+          [
+            "LOCAL_ONLY",
+            0.3776
+          ],
+          [
+            "BOM_HEALTH",
+            0.269
+          ]
+        ]
+      },
+      {
+        "text": "显示软件的版本号",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "LOCAL_ONLY",
+        "conf": 0.968,
+        "top2": [
+          [
+            "LOCAL_ONLY",
+            0.968
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.0172
+          ]
+        ]
+      },
+      {
+        "text": "切换到深色主题",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "LOCAL_ONLY",
+        "conf": 0.9758,
+        "top2": [
+          [
+            "LOCAL_ONLY",
+            0.9758
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.015
+          ]
+        ]
+      },
+      {
+        "text": "列出系统支持的命令",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "LOCAL_ONLY",
+        "conf": 0.6037,
+        "top2": [
+          [
+            "LOCAL_ONLY",
+            0.6037
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.2377
+          ]
+        ]
+      },
+      {
+        "text": "看一下当前的项目名称",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "LOCAL_ONLY",
+        "conf": 0.4792,
+        "top2": [
+          [
+            "LOCAL_ONLY",
+            0.4792
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.172
+          ]
+        ]
+      },
+      {
+        "text": "刷新一下主界面",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "LOCAL_ONLY",
+        "conf": 0.9554,
+        "top2": [
+          [
+            "LOCAL_ONLY",
+            0.9554
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.021
+          ]
+        ]
+      },
+      {
+        "text": "现在打开的是哪个页面",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "LOCAL_ONLY",
+        "conf": 0.4024,
+        "top2": [
+          [
+            "LOCAL_ONLY",
+            0.4024
+          ],
+          [
+            "BOM_HEALTH",
+            0.2445
+          ]
+        ]
+      },
+      {
+        "text": "显示一下帮助目录",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "LOCAL_ONLY",
+        "conf": 0.9919,
+        "top2": [
+          [
+            "LOCAL_ONLY",
+            0.9919
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.0047
+          ]
+        ]
+      },
+      {
+        "text": "当前文件的保存状态是什么",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "LOCAL_ONLY",
+        "conf": 0.8525,
+        "top2": [
+          [
+            "LOCAL_ONLY",
+            0.8525
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.0444
+          ]
+        ]
+      },
+      {
+        "text": "把统计信息展示出来",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "LOCAL_ONLY",
+        "conf": 0.8413,
+        "top2": [
+          [
+            "LOCAL_ONLY",
+            0.8413
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.0755
+          ]
+        ]
+      },
+      {
+        "text": "示波器里看到的振铃该怎么分析",
+        "true": "VISUAL",
+        "secondary": null,
+        "pred": "VISUAL",
+        "conf": 0.3509,
+        "top2": [
+          [
+            "VISUAL",
+            0.3509
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.2393
+          ]
+        ]
+      },
+      {
+        "text": "为什么我测到的波形上有振铃",
+        "true": "VISUAL",
+        "secondary": null,
+        "pred": "VISUAL",
+        "conf": 0.5388,
+        "top2": [
+          [
+            "VISUAL",
+            0.5388
+          ],
+          [
+            "TEXT_CHAT",
+            0.3364
+          ]
+        ]
+      },
+      {
+        "text": "帮我看下这张截图里的走线缺陷",
+        "true": "VISUAL",
+        "secondary": null,
+        "pred": "VISUAL",
+        "conf": 0.9985,
+        "top2": [
+          [
+            "VISUAL",
+            0.9985
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.0012
+          ]
+        ]
+      },
+      {
+        "text": "这张原理图里的网络标号有没有问题",
+        "true": "VISUAL",
+        "secondary": null,
+        "pred": "VISUAL",
+        "conf": 0.9905,
+        "top2": [
+          [
+            "VISUAL",
+            0.9905
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.0073
+          ]
+        ]
+      },
+      {
+        "text": "帮我看看这个3D视图",
+        "true": "VISUAL",
+        "secondary": null,
+        "pred": "VISUAL",
+        "conf": 0.9935,
+        "top2": [
+          [
+            "VISUAL",
+            0.9935
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.0063
+          ]
+        ]
+      },
+      {
+        "text": "这张切片图里的焊点怎么样",
+        "true": "VISUAL",
+        "secondary": null,
+        "pred": "VISUAL",
+        "conf": 0.9954,
+        "top2": [
+          [
+            "VISUAL",
+            0.9954
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.0037
+          ]
+        ]
+      },
+      {
+        "text": "看看这个阻抗曲线的仿真结果",
+        "true": "VISUAL",
+        "secondary": null,
+        "pred": "VISUAL",
+        "conf": 0.5615,
+        "top2": [
+          [
+            "VISUAL",
+            0.5615
+          ],
+          [
+            "RULE_CHECK",
+            0.2261
+          ]
+        ]
+      },
+      {
+        "text": "这张热分布图上哪个区域温度最高",
+        "true": "VISUAL",
+        "secondary": null,
+        "pred": "VISUAL",
+        "conf": 0.9869,
+        "top2": [
+          [
+            "VISUAL",
+            0.9869
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.0113
+          ]
+        ]
+      },
+      {
+        "text": "帮我检查一下这个布局图的丝印方向",
+        "true": "VISUAL",
+        "secondary": null,
+        "pred": "VISUAL",
+        "conf": 0.9435,
+        "top2": [
+          [
+            "VISUAL",
+            0.9435
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.0408
+          ]
+        ]
+      },
+      {
+        "text": "这张实物图上的元件有没有装反",
+        "true": "VISUAL",
+        "secondary": null,
+        "pred": "VISUAL",
+        "conf": 0.95,
+        "top2": [
+          [
+            "VISUAL",
+            0.95
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.0462
+          ]
+        ]
+      },
+      {
+        "text": "看看这版Layout的3D渲染效果",
+        "true": "VISUAL",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.5822,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.5822
+          ],
+          [
+            "VISUAL",
+            0.3887
+          ]
+        ]
+      },
+      {
+        "text": "这个波形截图上的过冲是不是很严重",
+        "true": "VISUAL",
+        "secondary": null,
+        "pred": "VISUAL",
+        "conf": 0.9818,
+        "top2": [
+          [
+            "VISUAL",
+            0.9818
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.0177
+          ]
+        ]
+      }
+    ]
+  },
+  "group1_compound": {
+    "n": 20,
+    "acc": 0.6,
+    "mean_conf_all": 0.6939,
+    "mean_conf_correct": 0.7681,
+    "mean_conf_wrong": 0.5826,
+    "per_class_f1": {
+      "TEXT_CHAT": {
+        "p": 1.0,
+        "r": 0.5,
+        "f1": 0.6667,
+        "support": 2
+      },
+      "BOM_ANALYSIS": {
+        "p": 0.6667,
+        "r": 1.0,
+        "f1": 0.8,
+        "support": 2
+      },
+      "BOM_HEALTH": {
+        "p": 0.5,
+        "r": 0.5,
+        "f1": 0.5,
+        "support": 2
+      },
+      "RULE_CHECK": {
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "PCB_ANALYSIS": {
+        "p": 0.3333,
+        "r": 0.5,
+        "f1": 0.4,
+        "support": 2
+      },
+      "CODE_RULE_GEN": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "support": 2
+      },
+      "REPORT_GEN": {
+        "p": 0.3333,
+        "r": 0.5,
+        "f1": 0.4,
+        "support": 2
+      },
+      "COMPONENT_LOOKUP": {
+        "p": 0.6667,
+        "r": 1.0,
+        "f1": 0.8,
+        "support": 2
+      },
+      "VISUAL": {
+        "p": 0.6667,
+        "r": 1.0,
+        "f1": 0.8,
+        "support": 2
+      },
+      "LOCAL_ONLY": {
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0,
+        "support": 2
+      }
+    },
+    "errors": [
+      {
+        "text": "帮我把这次的检查结果整理成PDF报告，顺便再看看BOM里哪些料有停产风险",
+        "true": "REPORT_GEN",
+        "pred": "BOM_HEALTH",
+        "conf": 0.6199,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.6199
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.3539
+          ]
+        ]
+      },
+      {
+        "text": "先跑一遍全板的规则检查，跑完之后把违规项导出成一份清单",
+        "true": "RULE_CHECK",
+        "pred": "REPORT_GEN",
+        "conf": 0.4147,
+        "top2": [
+          [
+            "REPORT_GEN",
+            0.4147
+          ],
+          [
+            "RULE_CHECK",
+            0.3407
+          ]
+        ]
+      },
+      {
+        "text": "检查一下电源线宽够不够载流，顺便整体评价一下这块板子的电源设计",
+        "true": "RULE_CHECK",
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.5673,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.5673
+          ],
+          [
+            "RULE_CHECK",
+            0.4216
+          ]
+        ]
+      },
+      {
+        "text": "看看BOM里哪些元件快要停产了，顺便把BOM中使用的封装种类也数一下",
+        "true": "BOM_HEALTH",
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.5543,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.5543
+          ],
+          [
+            "BOM_HEALTH",
+            0.4236
+          ]
+        ]
+      },
+      {
+        "text": "评价一下这次设计的整体水平，再给我讲讲提升EMC性能一般有哪些手段",
+        "true": "PCB_ANALYSIS",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.3989,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.3989
+          ],
+          [
+            "TEXT_CHAT",
+            0.3577
+          ]
+        ]
+      },
+      {
+        "text": "先把界面切到深色主题，然后告诉我当前PCB加载的状态",
+        "true": "LOCAL_ONLY",
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.6957,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.6957
+          ],
+          [
+            "LOCAL_ONLY",
+            0.1254
+          ]
+        ]
+      },
+      {
+        "text": "打开设置面板看看有哪些选项，然后把刚才的结果导出成一份报告存着",
+        "true": "LOCAL_ONLY",
+        "pred": "REPORT_GEN",
+        "conf": 0.4247,
+        "top2": [
+          [
+            "REPORT_GEN",
+            0.4247
+          ],
+          [
+            "BOM_HEALTH",
+            0.217
+          ]
+        ]
+      },
+      {
+        "text": "什么是Tg值？另外帮我看一眼这张板材截图上的标识对不对",
+        "true": "TEXT_CHAT",
+        "pred": "VISUAL",
+        "conf": 0.985,
+        "top2": [
+          [
+            "VISUAL",
+            0.985
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.0123
+          ]
+        ]
+      }
+    ],
+    "records": [
+      {
+        "text": "帮我把这次的检查结果整理成PDF报告，顺便再看看BOM里哪些料有停产风险",
+        "true": "REPORT_GEN",
+        "secondary": "BOM_HEALTH",
+        "pred": "BOM_HEALTH",
+        "conf": 0.6199,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.6199
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.3539
+          ]
+        ]
+      },
+      {
+        "text": "把这版设计的评估结论写成一份正式报告，报告里把没过的规则也列出来",
+        "true": "REPORT_GEN",
+        "secondary": "RULE_CHECK",
+        "pred": "REPORT_GEN",
+        "conf": 0.4558,
+        "top2": [
+          [
+            "REPORT_GEN",
+            0.4558
+          ],
+          [
+            "RULE_CHECK",
+            0.1872
+          ]
+        ]
+      },
+      {
+        "text": "先跑一遍全板的规则检查，跑完之后把违规项导出成一份清单",
+        "true": "RULE_CHECK",
+        "secondary": "REPORT_GEN",
+        "pred": "REPORT_GEN",
+        "conf": 0.4147,
+        "top2": [
+          [
+            "REPORT_GEN",
+            0.4147
+          ],
+          [
+            "RULE_CHECK",
+            0.3407
+          ]
+        ]
+      },
+      {
+        "text": "检查一下电源线宽够不够载流，顺便整体评价一下这块板子的电源设计",
+        "true": "RULE_CHECK",
+        "secondary": "PCB_ANALYSIS",
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.5673,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.5673
+          ],
+          [
+            "RULE_CHECK",
+            0.4216
+          ]
+        ]
+      },
+      {
+        "text": "统计一下BOM里各种封装的用量，然后把统计结果做成一张表",
+        "true": "BOM_ANALYSIS",
+        "secondary": "REPORT_GEN",
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.5536,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.5536
+          ],
+          [
+            "REPORT_GEN",
+            0.198
+          ]
+        ]
+      },
+      {
+        "text": "把BOM里的电容按容值分组统计一下，顺便查一下其中X7R电容的规格",
+        "true": "BOM_ANALYSIS",
+        "secondary": "COMPONENT_LOOKUP",
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.7233,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.7233
+          ],
+          [
+            "BOM_HEALTH",
+            0.1237
+          ]
+        ]
+      },
+      {
+        "text": "帮我确认一下这批料现在还买不买得到，确认完把有风险的元件整理成一份表",
+        "true": "BOM_HEALTH",
+        "secondary": "REPORT_GEN",
+        "pred": "BOM_HEALTH",
+        "conf": 0.6942,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.6942
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.17
+          ]
+        ]
+      },
+      {
+        "text": "看看BOM里哪些元件快要停产了，顺便把BOM中使用的封装种类也数一下",
+        "true": "BOM_HEALTH",
+        "secondary": "BOM_ANALYSIS",
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.5543,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.5543
+          ],
+          [
+            "BOM_HEALTH",
+            0.4236
+          ]
+        ]
+      },
+      {
+        "text": "帮我整体评估一下这块板的布局布线质量，然后针对发现的问题跑一次规则检查",
+        "true": "PCB_ANALYSIS",
+        "secondary": "RULE_CHECK",
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.957,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.957
+          ],
+          [
+            "RULE_CHECK",
+            0.0371
+          ]
+        ]
+      },
+      {
+        "text": "评价一下这次设计的整体水平，再给我讲讲提升EMC性能一般有哪些手段",
+        "true": "PCB_ANALYSIS",
+        "secondary": "TEXT_CHAT",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.3989,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.3989
+          ],
+          [
+            "TEXT_CHAT",
+            0.3577
+          ]
+        ]
+      },
+      {
+        "text": "帮我写一个检查过孔密度的Python脚本，写好后直接用它跑一遍全板检查",
+        "true": "CODE_RULE_GEN",
+        "secondary": "RULE_CHECK",
+        "pred": "CODE_RULE_GEN",
+        "conf": 0.9974,
+        "top2": [
+          [
+            "CODE_RULE_GEN",
+            0.9974
+          ],
+          [
+            "RULE_CHECK",
+            0.0019
+          ]
+        ]
+      },
+      {
+        "text": "写一段自动统计BOM元件数量的代码，生成后顺便用它检查一下位号有没有重复",
+        "true": "CODE_RULE_GEN",
+        "secondary": "BOM_ANALYSIS",
+        "pred": "CODE_RULE_GEN",
+        "conf": 0.9697,
+        "top2": [
+          [
+            "CODE_RULE_GEN",
+            0.9697
+          ],
+          [
+            "REPORT_GEN",
+            0.0149
+          ]
+        ]
+      },
+      {
+        "text": "查一下TPS5430的典型应用电路，再给我讲讲Buck拓扑的工作原理",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": "TEXT_CHAT",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.8651,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.8651
+          ],
+          [
+            "TEXT_CHAT",
+            0.0578
+          ]
+        ]
+      },
+      {
+        "text": "查一下AMS1117的输出电流参数，顺便看看这颗料最近缺不缺货",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": "BOM_HEALTH",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.5518,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.5518
+          ],
+          [
+            "BOM_HEALTH",
+            0.2978
+          ]
+        ]
+      },
+      {
+        "text": "看看这张示波器截图上的波形振铃严不严重，再给我解释一下振铃一般是怎么引起的",
+        "true": "VISUAL",
+        "secondary": "TEXT_CHAT",
+        "pred": "VISUAL",
+        "conf": 0.9911,
+        "top2": [
+          [
+            "VISUAL",
+            0.9911
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.008
+          ]
+        ]
+      },
+      {
+        "text": "帮我看看这个3D渲染图里的装配效果，顺便从整体上评一评这版布局的观感",
+        "true": "VISUAL",
+        "secondary": "PCB_ANALYSIS",
+        "pred": "VISUAL",
+        "conf": 0.9839,
+        "top2": [
+          [
+            "VISUAL",
+            0.9839
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.0155
+          ]
+        ]
+      },
+      {
+        "text": "先把界面切到深色主题，然后告诉我当前PCB加载的状态",
+        "true": "LOCAL_ONLY",
+        "secondary": "PCB_ANALYSIS",
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.6957,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.6957
+          ],
+          [
+            "LOCAL_ONLY",
+            0.1254
+          ]
+        ]
+      },
+      {
+        "text": "打开设置面板看看有哪些选项，然后把刚才的结果导出成一份报告存着",
+        "true": "LOCAL_ONLY",
+        "secondary": "REPORT_GEN",
+        "pred": "REPORT_GEN",
+        "conf": 0.4247,
+        "top2": [
+          [
+            "REPORT_GEN",
+            0.4247
+          ],
+          [
+            "BOM_HEALTH",
+            0.217
+          ]
+        ]
+      },
+      {
+        "text": "给我讲讲LDO和DCDC在效率上的差别，讲完推荐一颗5V转3.3V的低功耗LDO",
+        "true": "TEXT_CHAT",
+        "secondary": "COMPONENT_LOOKUP",
+        "pred": "TEXT_CHAT",
+        "conf": 0.4741,
+        "top2": [
+          [
+            "TEXT_CHAT",
+            0.4741
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.4589
+          ]
+        ]
+      },
+      {
+        "text": "什么是Tg值？另外帮我看一眼这张板材截图上的标识对不对",
+        "true": "TEXT_CHAT",
+        "secondary": "VISUAL",
+        "pred": "VISUAL",
+        "conf": 0.985,
+        "top2": [
+          [
+            "VISUAL",
+            0.985
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.0123
+          ]
+        ]
+      }
+    ],
+    "soft": {
+      "soft_hit_rate": 0.95,
+      "n_soft_hit": 19,
+      "n_strict_hit": 12,
+      "both_miss": [
+        {
+          "text": "评价一下这次设计的整体水平，再给我讲讲提升EMC性能一般有哪些手段",
+          "primary": "PCB_ANALYSIS",
+          "secondary": "TEXT_CHAT",
+          "pred": "COMPONENT_LOOKUP",
+          "conf": 0.3989
+        }
+      ]
+    }
+  },
+  "group2_colloquial": {
+    "n": 30,
+    "acc": 0.7667,
+    "mean_conf_all": 0.6726,
+    "mean_conf_correct": 0.7354,
+    "mean_conf_wrong": 0.4662,
+    "per_class_f1": {
+      "TEXT_CHAT": {
+        "p": 1.0,
+        "r": 0.6667,
+        "f1": 0.8,
+        "support": 3
+      },
+      "BOM_ANALYSIS": {
+        "p": 0.6667,
+        "r": 0.6667,
+        "f1": 0.6667,
+        "support": 3
+      },
+      "BOM_HEALTH": {
+        "p": 0.75,
+        "r": 1.0,
+        "f1": 0.8571,
+        "support": 3
+      },
+      "RULE_CHECK": {
+        "p": 0.6667,
+        "r": 0.6667,
+        "f1": 0.6667,
+        "support": 3
+      },
+      "PCB_ANALYSIS": {
+        "p": 0.75,
+        "r": 1.0,
+        "f1": 0.8571,
+        "support": 3
+      },
+      "CODE_RULE_GEN": {
+        "p": 1.0,
+        "r": 0.6667,
+        "f1": 0.8,
+        "support": 3
+      },
+      "REPORT_GEN": {
+        "p": 1.0,
+        "r": 0.6667,
+        "f1": 0.8,
+        "support": 3
+      },
+      "COMPONENT_LOOKUP": {
+        "p": 0.5,
+        "r": 1.0,
+        "f1": 0.6667,
+        "support": 3
+      },
+      "VISUAL": {
+        "p": 1.0,
+        "r": 0.6667,
+        "f1": 0.8,
+        "support": 3
+      },
+      "LOCAL_ONLY": {
+        "p": 1.0,
+        "r": 0.6667,
+        "f1": 0.8,
+        "support": 3
+      }
+    },
+    "errors": [
+      {
+        "text": "问下PCB为啥要pu铜呢",
+        "true": "TEXT_CHAT",
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.6672,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.6672
+          ],
+          [
+            "TEXT_CHAT",
+            0.284
+          ]
+        ]
+      },
+      {
+        "text": "瞅瞅这个BOM zhong有没有chongfu的料号",
+        "true": "BOM_ANALYSIS",
+        "pred": "BOM_HEALTH",
+        "conf": 0.7397,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.7397
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.1594
+          ]
+        ]
+      },
+      {
+        "text": "捡查一下晶阵旁边的接地做没做好",
+        "true": "RULE_CHECK",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.2888,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.2888
+          ],
+          [
+            "TEXT_CHAT",
+            0.1844
+          ]
+        ]
+      },
+      {
+        "text": "搞一段代码自动统计BOM里料的shuliang",
+        "true": "CODE_RULE_GEN",
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.4701,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.4701
+          ],
+          [
+            "CODE_RULE_GEN",
+            0.3002
+          ]
+        ]
+      },
+      {
+        "text": "帮我作一份违规项目的汇总清单",
+        "true": "REPORT_GEN",
+        "pred": "RULE_CHECK",
+        "conf": 0.2189,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.2189
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.1892
+          ]
+        ]
+      },
+      {
+        "text": "这张热成像tu上哪里最烫哦",
+        "true": "VISUAL",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.4669,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.4669
+          ],
+          [
+            "VISUAL",
+            0.2864
+          ]
+        ]
+      },
+      {
+        "text": "现在ruan件开的是哪个wenjian哦",
+        "true": "LOCAL_ONLY",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.4118,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.4118
+          ],
+          [
+            "BOM_HEALTH",
+            0.3307
+          ]
+        ]
+      }
+    ],
+    "records": [
+      {
+        "text": "邦我讲讲电组和电溶有啥区别",
+        "true": "TEXT_CHAT",
+        "secondary": null,
+        "pred": "TEXT_CHAT",
+        "conf": 0.438,
+        "top2": [
+          [
+            "TEXT_CHAT",
+            0.438
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.2666
+          ]
+        ]
+      },
+      {
+        "text": "问下PCB为啥要pu铜呢",
+        "true": "TEXT_CHAT",
+        "secondary": null,
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.6672,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.6672
+          ],
+          [
+            "TEXT_CHAT",
+            0.284
+          ]
+        ]
+      },
+      {
+        "text": "啥叫过孔盖油啊，有啥子用嘛",
+        "true": "TEXT_CHAT",
+        "secondary": null,
+        "pred": "TEXT_CHAT",
+        "conf": 0.5294,
+        "top2": [
+          [
+            "TEXT_CHAT",
+            0.5294
+          ],
+          [
+            "RULE_CHECK",
+            0.205
+          ]
+        ]
+      },
+      {
+        "text": "帮我把BOM li面的原件都归哈类",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.6717,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.6717
+          ],
+          [
+            "BOM_HEALTH",
+            0.1825
+          ]
+        ]
+      },
+      {
+        "text": "瞅瞅这个BOM zhong有没有chongfu的料号",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.7397,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.7397
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.1594
+          ]
+        ]
+      },
+      {
+        "text": "数一数BOM里电组用了好多个嘛",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.6973,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.6973
+          ],
+          [
+            "BOM_HEALTH",
+            0.1677
+          ]
+        ]
+      },
+      {
+        "text": "查哈这些料有没有廷产的",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.828,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.828
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.1212
+          ]
+        ]
+      },
+      {
+        "text": "这个料现在交齐紧不紧哦，会不会买不到",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.7277,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.7277
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.076
+          ]
+        ]
+      },
+      {
+        "text": "BOM li的料有没得货源方面的风险嘛",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.6277,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.6277
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.3388
+          ]
+        ]
+      },
+      {
+        "text": "帮我把全板的DRC pao一遍",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.5374,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.5374
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.1732
+          ]
+        ]
+      },
+      {
+        "text": "捡查一下晶阵旁边的接地做没做好",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.2888,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.2888
+          ],
+          [
+            "TEXT_CHAT",
+            0.1844
+          ]
+        ]
+      },
+      {
+        "text": "瞅瞅邹线有没有zhi jiao的违规",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.6326,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.6326
+          ],
+          [
+            "TEXT_CHAT",
+            0.1344
+          ]
+        ]
+      },
+      {
+        "text": "评一下这块板子的布ju水品咋样",
+        "true": "PCB_ANALYSIS",
+        "secondary": null,
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.8774,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.8774
+          ],
+          [
+            "VISUAL",
+            0.0596
+          ]
+        ]
+      },
+      {
+        "text": "这块板的叠层sheji得咋样，有没有啥子问题",
+        "true": "PCB_ANALYSIS",
+        "secondary": null,
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.9355,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.9355
+          ],
+          [
+            "TEXT_CHAT",
+            0.0242
+          ]
+        ]
+      },
+      {
+        "text": "帮我看哈这块板的迪处理得咋样",
+        "true": "PCB_ANALYSIS",
+        "secondary": null,
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.8516,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.8516
+          ],
+          [
+            "VISUAL",
+            0.072
+          ]
+        ]
+      },
+      {
+        "text": "帮我xie一个捡查过孔密度的脚本",
+        "true": "CODE_RULE_GEN",
+        "secondary": null,
+        "pred": "CODE_RULE_GEN",
+        "conf": 0.8879,
+        "top2": [
+          [
+            "CODE_RULE_GEN",
+            0.8879
+          ],
+          [
+            "RULE_CHECK",
+            0.0589
+          ]
+        ]
+      },
+      {
+        "text": "搞一段代码自动统计BOM里料的shuliang",
+        "true": "CODE_RULE_GEN",
+        "secondary": null,
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.4701,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.4701
+          ],
+          [
+            "CODE_RULE_GEN",
+            0.3002
+          ]
+        ]
+      },
+      {
+        "text": "整一个自动标记违规未号的规则嘛",
+        "true": "CODE_RULE_GEN",
+        "secondary": null,
+        "pred": "CODE_RULE_GEN",
+        "conf": 0.9521,
+        "top2": [
+          [
+            "CODE_RULE_GEN",
+            0.9521
+          ],
+          [
+            "RULE_CHECK",
+            0.0404
+          ]
+        ]
+      },
+      {
+        "text": "把这次的检查结果导出成一份Excel的biaoge",
+        "true": "REPORT_GEN",
+        "secondary": null,
+        "pred": "REPORT_GEN",
+        "conf": 0.7793,
+        "top2": [
+          [
+            "REPORT_GEN",
+            0.7793
+          ],
+          [
+            "RULE_CHECK",
+            0.0787
+          ]
+        ]
+      },
+      {
+        "text": "生城一份PDF的检测报告",
+        "true": "REPORT_GEN",
+        "secondary": null,
+        "pred": "REPORT_GEN",
+        "conf": 0.8806,
+        "top2": [
+          [
+            "REPORT_GEN",
+            0.8806
+          ],
+          [
+            "CODE_RULE_GEN",
+            0.0329
+          ]
+        ]
+      },
+      {
+        "text": "帮我作一份违规项目的汇总清单",
+        "true": "REPORT_GEN",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.2189,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.2189
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.1892
+          ]
+        ]
+      },
+      {
+        "text": "帮偶查查AMS1117的输出电六是好多",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.4451,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.4451
+          ],
+          [
+            "RULE_CHECK",
+            0.1462
+          ]
+        ]
+      },
+      {
+        "text": "这个MOS管的导通电组是好多",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.7808,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.7808
+          ],
+          [
+            "BOM_HEALTH",
+            0.126
+          ]
+        ]
+      },
+      {
+        "text": "帮wo找一颗Dai EN脚的LDO嘛",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.6785,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.6785
+          ],
+          [
+            "TEXT_CHAT",
+            0.1446
+          ]
+        ]
+      },
+      {
+        "text": "瞅一眼这个波型截图的振玲严不严重",
+        "true": "VISUAL",
+        "secondary": null,
+        "pred": "VISUAL",
+        "conf": 0.9448,
+        "top2": [
+          [
+            "VISUAL",
+            0.9448
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.0539
+          ]
+        ]
+      },
+      {
+        "text": "帮我看哈这张3D试图里元件有没得装反",
+        "true": "VISUAL",
+        "secondary": null,
+        "pred": "VISUAL",
+        "conf": 0.9864,
+        "top2": [
+          [
+            "VISUAL",
+            0.9864
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.0131
+          ]
+        ]
+      },
+      {
+        "text": "这张热成像tu上哪里最烫哦",
+        "true": "VISUAL",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.4669,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.4669
+          ],
+          [
+            "VISUAL",
+            0.2864
+          ]
+        ]
+      },
+      {
+        "text": "大开设置页mian看看",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "LOCAL_ONLY",
+        "conf": 0.5361,
+        "top2": [
+          [
+            "LOCAL_ONLY",
+            0.5361
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.0975
+          ]
+        ]
+      },
+      {
+        "text": "现在ruan件开的是哪个wenjian哦",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.4118,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.4118
+          ],
+          [
+            "BOM_HEALTH",
+            0.3307
+          ]
+        ]
+      },
+      {
+        "text": "把当前版本号xianshi出来嘛",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "LOCAL_ONLY",
+        "conf": 0.6893,
+        "top2": [
+          [
+            "LOCAL_ONLY",
+            0.6893
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.1483
+          ]
+        ]
+      }
+    ]
+  },
+  "group3_unseen": {
+    "n": 40,
+    "acc": 0.725,
+    "mean_conf_all": 0.6228,
+    "mean_conf_correct": 0.7108,
+    "mean_conf_wrong": 0.3909,
+    "per_class_f1": {
+      "TEXT_CHAT": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "BOM_ANALYSIS": {
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0,
+        "support": 4
+      },
+      "BOM_HEALTH": {
+        "p": 0.8,
+        "r": 1.0,
+        "f1": 0.8889,
+        "support": 4
+      },
+      "RULE_CHECK": {
+        "p": 0.6667,
+        "r": 1.0,
+        "f1": 0.8,
+        "support": 4
+      },
+      "PCB_ANALYSIS": {
+        "p": 0.6667,
+        "r": 0.5,
+        "f1": 0.5714,
+        "support": 4
+      },
+      "CODE_RULE_GEN": {
+        "p": 1.0,
+        "r": 0.75,
+        "f1": 0.8571,
+        "support": 4
+      },
+      "REPORT_GEN": {
+        "p": 1.0,
+        "r": 0.5,
+        "f1": 0.6667,
+        "support": 4
+      },
+      "COMPONENT_LOOKUP": {
+        "p": 0.4444,
+        "r": 1.0,
+        "f1": 0.6154,
+        "support": 4
+      },
+      "VISUAL": {
+        "p": 0.75,
+        "r": 0.75,
+        "f1": 0.75,
+        "support": 4
+      },
+      "LOCAL_ONLY": {
+        "p": 1.0,
+        "r": 0.75,
+        "f1": 0.8571,
+        "support": 4
+      }
+    },
+    "errors": [
+      {
+        "text": "能不能帮我梳理一下手头这份物料表，把同一物料的多个行项归拢起来",
+        "true": "BOM_ANALYSIS",
+        "pred": "BOM_HEALTH",
+        "conf": 0.4474,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.4474
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.3347
+          ]
+        ]
+      },
+      {
+        "text": "手里这份元件清单想按厂商维度捋一遍，看看每家占了多少",
+        "true": "BOM_ANALYSIS",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.3792,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.3792
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.3282
+          ]
+        ]
+      },
+      {
+        "text": "帮我对一下这次改版前后的物料差异，多出来和少了的都标出来",
+        "true": "BOM_ANALYSIS",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.5263,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.5263
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.2059
+          ]
+        ]
+      },
+      {
+        "text": "想确认清单里的封装字段填得规范不规范，麻烦过一遍",
+        "true": "BOM_ANALYSIS",
+        "pred": "RULE_CHECK",
+        "conf": 0.3882,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.3882
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.1786
+          ]
+        ]
+      },
+      {
+        "text": "从整体上给我把把关，看看这版设计能打几分",
+        "true": "PCB_ANALYSIS",
+        "pred": "VISUAL",
+        "conf": 0.243,
+        "top2": [
+          [
+            "VISUAL",
+            0.243
+          ],
+          [
+            "RULE_CHECK",
+            0.2203
+          ]
+        ]
+      },
+      {
+        "text": "站在评审的角度给这版Layout把把脉",
+        "true": "PCB_ANALYSIS",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.5619,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.5619
+          ],
+          [
+            "VISUAL",
+            0.2183
+          ]
+        ]
+      },
+      {
+        "text": "帮我以脚本形式实现堆叠过孔的检测逻辑",
+        "true": "CODE_RULE_GEN",
+        "pred": "RULE_CHECK",
+        "conf": 0.335,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.335
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.2142
+          ]
+        ]
+      },
+      {
+        "text": "我想要一份能发给客户的检测结论书，帮我产出",
+        "true": "REPORT_GEN",
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.2273,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.2273
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.1414
+          ]
+        ]
+      },
+      {
+        "text": "把板子的评估结论汇总成一页要点文件",
+        "true": "REPORT_GEN",
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.1904,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.1904
+          ],
+          [
+            "REPORT_GEN",
+            0.1753
+          ]
+        ]
+      },
+      {
+        "text": "刚拍的板子照片发你了，帮我瞧瞧有没有明显问题",
+        "true": "VISUAL",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.2622,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.2622
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.162
+          ]
+        ]
+      },
+      {
+        "text": "查一下这个软件当前是什么版本",
+        "true": "LOCAL_ONLY",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.7387,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.7387
+          ],
+          [
+            "BOM_HEALTH",
+            0.1204
+          ]
+        ]
+      }
+    ],
+    "records": [
+      {
+        "text": "麻烦科普一下什么叫安规X电容和Y电容，它们的差异在哪",
+        "true": "TEXT_CHAT",
+        "secondary": null,
+        "pred": "TEXT_CHAT",
+        "conf": 0.7096,
+        "top2": [
+          [
+            "TEXT_CHAT",
+            0.7096
+          ],
+          [
+            "RULE_CHECK",
+            0.1019
+          ]
+        ]
+      },
+      {
+        "text": "想弄明白绿油和白油分别指的是什么",
+        "true": "TEXT_CHAT",
+        "secondary": null,
+        "pred": "TEXT_CHAT",
+        "conf": 0.9184,
+        "top2": [
+          [
+            "TEXT_CHAT",
+            0.9184
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.0292
+          ]
+        ]
+      },
+      {
+        "text": "请教一下，多层板的压合工艺大概是个什么流程",
+        "true": "TEXT_CHAT",
+        "secondary": null,
+        "pred": "TEXT_CHAT",
+        "conf": 0.5806,
+        "top2": [
+          [
+            "TEXT_CHAT",
+            0.5806
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.1924
+          ]
+        ]
+      },
+      {
+        "text": "为什么贴片电解电容有时候会鼓包失效",
+        "true": "TEXT_CHAT",
+        "secondary": null,
+        "pred": "TEXT_CHAT",
+        "conf": 0.8675,
+        "top2": [
+          [
+            "TEXT_CHAT",
+            0.8675
+          ],
+          [
+            "RULE_CHECK",
+            0.0833
+          ]
+        ]
+      },
+      {
+        "text": "能不能帮我梳理一下手头这份物料表，把同一物料的多个行项归拢起来",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.4474,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.4474
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.3347
+          ]
+        ]
+      },
+      {
+        "text": "手里这份元件清单想按厂商维度捋一遍，看看每家占了多少",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.3792,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.3792
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.3282
+          ]
+        ]
+      },
+      {
+        "text": "帮我对一下这次改版前后的物料差异，多出来和少了的都标出来",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.5263,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.5263
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.2059
+          ]
+        ]
+      },
+      {
+        "text": "想确认清单里的封装字段填得规范不规范，麻烦过一遍",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.3882,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.3882
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.1786
+          ]
+        ]
+      },
+      {
+        "text": "这批物料往后半年还拿不拿得到货，帮我摸个底",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.696,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.696
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.1626
+          ]
+        ]
+      },
+      {
+        "text": "帮我把价格波动比较大的几样料挑出来提醒我",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.4745,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.4745
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.286
+          ]
+        ]
+      },
+      {
+        "text": "清单上这些元件哪些快走到生命周期末尾了，帮忙排查下",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.8863,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.8863
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.0639
+          ]
+        ]
+      },
+      {
+        "text": "从采购角度看看这份清单成本上有没有能省的空间",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.4003,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.4003
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.2147
+          ]
+        ]
+      },
+      {
+        "text": "帮我核实一下这颗稳压芯片静态电流标称是多少",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.966,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.966
+          ],
+          [
+            "VISUAL",
+            0.0179
+          ]
+        ]
+      },
+      {
+        "text": "查查LM358的共模输入电压范围到多少",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.8217,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.8217
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.0694
+          ]
+        ]
+      },
+      {
+        "text": "这款MCU片上RAM到底给了多大，帮我确认下",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.8327,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.8327
+          ],
+          [
+            "BOM_HEALTH",
+            0.0406
+          ]
+        ]
+      },
+      {
+        "text": "找几颗车规级的TVS管给我备选",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.6557,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.6557
+          ],
+          [
+            "TEXT_CHAT",
+            0.1461
+          ]
+        ]
+      },
+      {
+        "text": "把全板的设计规则从头到尾校验一遍看看有没有过不了的",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.7912,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.7912
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.1674
+          ]
+        ]
+      },
+      {
+        "text": "帮我把这版的安规间距核一遍，怕有不满足的地方",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.3412,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.3412
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.309
+          ]
+        ]
+      },
+      {
+        "text": "检查一下FPGA周围的去耦电容配置是否到位",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.6743,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.6743
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.1398
+          ]
+        ]
+      },
+      {
+        "text": "排查一下当前设计里还有哪些规则红线没过",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.5262,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.5262
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.2293
+          ]
+        ]
+      },
+      {
+        "text": "从整体上给我把把关，看看这版设计能打几分",
+        "true": "PCB_ANALYSIS",
+        "secondary": null,
+        "pred": "VISUAL",
+        "conf": 0.243,
+        "top2": [
+          [
+            "VISUAL",
+            0.243
+          ],
+          [
+            "RULE_CHECK",
+            0.2203
+          ]
+        ]
+      },
+      {
+        "text": "站在评审的角度给这版Layout把把脉",
+        "true": "PCB_ANALYSIS",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.5619,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.5619
+          ],
+          [
+            "VISUAL",
+            0.2183
+          ]
+        ]
+      },
+      {
+        "text": "这块板高频部分的走线处理水平如何，帮我品评一下",
+        "true": "PCB_ANALYSIS",
+        "secondary": null,
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.9779,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.9779
+          ],
+          [
+            "RULE_CHECK",
+            0.0109
+          ]
+        ]
+      },
+      {
+        "text": "整板的设计短板都在哪，帮我系统地捋一捋",
+        "true": "PCB_ANALYSIS",
+        "secondary": null,
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.3836,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.3836
+          ],
+          [
+            "TEXT_CHAT",
+            0.2836
+          ]
+        ]
+      },
+      {
+        "text": "能不能帮我造一个自动化检查丝印方向的规则出来",
+        "true": "CODE_RULE_GEN",
+        "secondary": null,
+        "pred": "CODE_RULE_GEN",
+        "conf": 0.9885,
+        "top2": [
+          [
+            "CODE_RULE_GEN",
+            0.9885
+          ],
+          [
+            "RULE_CHECK",
+            0.0098
+          ]
+        ]
+      },
+      {
+        "text": "想要一个能够发现BOM里行项重复的校验函数，帮我整一个",
+        "true": "CODE_RULE_GEN",
+        "secondary": null,
+        "pred": "CODE_RULE_GEN",
+        "conf": 0.7989,
+        "top2": [
+          [
+            "CODE_RULE_GEN",
+            0.7989
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.1229
+          ]
+        ]
+      },
+      {
+        "text": "帮我以脚本形式实现堆叠过孔的检测逻辑",
+        "true": "CODE_RULE_GEN",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.335,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.335
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.2142
+          ]
+        ]
+      },
+      {
+        "text": "麻烦定制一个检查相距过近焊盘的检查项",
+        "true": "CODE_RULE_GEN",
+        "secondary": null,
+        "pred": "CODE_RULE_GEN",
+        "conf": 0.9965,
+        "top2": [
+          [
+            "CODE_RULE_GEN",
+            0.9965
+          ],
+          [
+            "RULE_CHECK",
+            0.0026
+          ]
+        ]
+      },
+      {
+        "text": "把这次审查的所有发现落成一份正式文档",
+        "true": "REPORT_GEN",
+        "secondary": null,
+        "pred": "REPORT_GEN",
+        "conf": 0.2545,
+        "top2": [
+          [
+            "REPORT_GEN",
+            0.2545
+          ],
+          [
+            "BOM_HEALTH",
+            0.1824
+          ]
+        ]
+      },
+      {
+        "text": "我想要一份能发给客户的检测结论书，帮我产出",
+        "true": "REPORT_GEN",
+        "secondary": null,
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.2273,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.2273
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.1414
+          ]
+        ]
+      },
+      {
+        "text": "把板子的评估结论汇总成一页要点文件",
+        "true": "REPORT_GEN",
+        "secondary": null,
+        "pred": "PCB_ANALYSIS",
+        "conf": 0.1904,
+        "top2": [
+          [
+            "PCB_ANALYSIS",
+            0.1904
+          ],
+          [
+            "REPORT_GEN",
+            0.1753
+          ]
+        ]
+      },
+      {
+        "text": "帮忙输出一份按违规等级排序的明细表",
+        "true": "REPORT_GEN",
+        "secondary": null,
+        "pred": "REPORT_GEN",
+        "conf": 0.4374,
+        "top2": [
+          [
+            "REPORT_GEN",
+            0.4374
+          ],
+          [
+            "RULE_CHECK",
+            0.322
+          ]
+        ]
+      },
+      {
+        "text": "刚拍的板子照片发你了，帮我瞧瞧有没有明显问题",
+        "true": "VISUAL",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.2622,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.2622
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.162
+          ]
+        ]
+      },
+      {
+        "text": "上传了一张波形抓图，帮忙判断一下质量",
+        "true": "VISUAL",
+        "secondary": null,
+        "pred": "VISUAL",
+        "conf": 0.9842,
+        "top2": [
+          [
+            "VISUAL",
+            0.9842
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.0131
+          ]
+        ]
+      },
+      {
+        "text": "这张原理图截图里的电源标识是不是画反了，给看看",
+        "true": "VISUAL",
+        "secondary": null,
+        "pred": "VISUAL",
+        "conf": 0.9973,
+        "top2": [
+          [
+            "VISUAL",
+            0.9973
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.0023
+          ]
+        ]
+      },
+      {
+        "text": "我把热像图放这儿了，帮忙读一下温度分布",
+        "true": "VISUAL",
+        "secondary": null,
+        "pred": "VISUAL",
+        "conf": 0.9751,
+        "top2": [
+          [
+            "VISUAL",
+            0.9751
+          ],
+          [
+            "COMPONENT_LOOKUP",
+            0.0187
+          ]
+        ]
+      },
+      {
+        "text": "帮我调一下界面配色，换成夜间模式",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "LOCAL_ONLY",
+        "conf": 0.7291,
+        "top2": [
+          [
+            "LOCAL_ONLY",
+            0.7291
+          ],
+          [
+            "BOM_HEALTH",
+            0.1026
+          ]
+        ]
+      },
+      {
+        "text": "查一下这个软件当前是什么版本",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.7387,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.7387
+          ],
+          [
+            "BOM_HEALTH",
+            0.1204
+          ]
+        ]
+      },
+      {
+        "text": "把此刻正开着的工程信息给我看下",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "LOCAL_ONLY",
+        "conf": 0.5226,
+        "top2": [
+          [
+            "LOCAL_ONLY",
+            0.5226
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.1582
+          ]
+        ]
+      },
+      {
+        "text": "帮我把左边的功能栏收起来",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "LOCAL_ONLY",
+        "conf": 0.4248,
+        "top2": [
+          [
+            "LOCAL_ONLY",
+            0.4248
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.1729
+          ]
+        ]
+      }
+    ]
+  },
+  "group4_boundary": {
+    "n": 36,
+    "acc": 0.75,
+    "mean_conf_all": 0.691,
+    "mean_conf_correct": 0.7258,
+    "mean_conf_wrong": 0.5867,
+    "per_class_f1": {
+      "BOM_ANALYSIS": {
+        "p": 0.8333,
+        "r": 0.8333,
+        "f1": 0.8333,
+        "support": 6
+      },
+      "BOM_HEALTH": {
+        "p": 0.8333,
+        "r": 0.8333,
+        "f1": 0.8333,
+        "support": 6
+      },
+      "RULE_CHECK": {
+        "p": 1.0,
+        "r": 0.3333,
+        "f1": 0.5,
+        "support": 6
+      },
+      "COMPONENT_LOOKUP": {
+        "p": 0.625,
+        "r": 0.8333,
+        "f1": 0.7143,
+        "support": 12
+      },
+      "LOCAL_ONLY": {
+        "p": 1.0,
+        "r": 0.8333,
+        "f1": 0.9091,
+        "support": 6
+      }
+    },
+    "errors": [
+      {
+        "text": "帮我放大一下原理图画布",
+        "true": "LOCAL_ONLY",
+        "pred": "VISUAL",
+        "conf": 0.9528,
+        "top2": [
+          [
+            "VISUAL",
+            0.9528
+          ],
+          [
+            "TEXT_CHAT",
+            0.0139
+          ]
+        ]
+      },
+      {
+        "text": "元件库里找一颗LQFP-64的MCU给我备选",
+        "true": "COMPONENT_LOOKUP",
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.3182,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.3182
+          ],
+          [
+            "BOM_HEALTH",
+            0.2144
+          ]
+        ]
+      },
+      {
+        "text": "帮我看看元件库里温漂最小的基准源是哪个型号",
+        "true": "COMPONENT_LOOKUP",
+        "pred": "BOM_HEALTH",
+        "conf": 0.6724,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.6724
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.1607
+          ]
+        ]
+      },
+      {
+        "text": "检查一下0402电容的耐压选型是否满足电源轨要求",
+        "true": "RULE_CHECK",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.5486,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.5486
+          ],
+          [
+            "RULE_CHECK",
+            0.2752
+          ]
+        ]
+      },
+      {
+        "text": "核查一下这颗MOSFET的电流余量是否达标",
+        "true": "RULE_CHECK",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.9419,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.9419
+          ],
+          [
+            "BOM_HEALTH",
+            0.0161
+          ]
+        ]
+      },
+      {
+        "text": "排查一下有没有元件的耐压低于所在网络的电压",
+        "true": "RULE_CHECK",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.3856,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.3856
+          ],
+          [
+            "BOM_HEALTH",
+            0.3109
+          ]
+        ]
+      },
+      {
+        "text": "检查一下这版选用的LDO压差会不会不满足输入输出条件",
+        "true": "RULE_CHECK",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.4402,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.4402
+          ],
+          [
+            "RULE_CHECK",
+            0.3655
+          ]
+        ]
+      },
+      {
+        "text": "从这份清单里找出渠道最少、最难买的那几样",
+        "true": "BOM_HEALTH",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.5268,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.5268
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.2105
+          ]
+        ]
+      },
+      {
+        "text": "数数这份清单里有多少行是同一个料号拆开的",
+        "true": "BOM_ANALYSIS",
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.4938,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.4938
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.285
+          ]
+        ]
+      }
+    ],
+    "records": [
+      {
+        "text": "把元件库面板打开",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "LOCAL_ONLY",
+        "conf": 0.8074,
+        "top2": [
+          [
+            "LOCAL_ONLY",
+            0.8074
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.1051
+          ]
+        ]
+      },
+      {
+        "text": "把搜索框里的历史记录清一下",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "LOCAL_ONLY",
+        "conf": 0.4747,
+        "top2": [
+          [
+            "LOCAL_ONLY",
+            0.4747
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.1856
+          ]
+        ]
+      },
+      {
+        "text": "把元件搜索栏切到高级模式",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "LOCAL_ONLY",
+        "conf": 0.9275,
+        "top2": [
+          [
+            "LOCAL_ONLY",
+            0.9275
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.0361
+          ]
+        ]
+      },
+      {
+        "text": "打开最近文件列表里的那个工程",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "LOCAL_ONLY",
+        "conf": 0.5127,
+        "top2": [
+          [
+            "LOCAL_ONLY",
+            0.5127
+          ],
+          [
+            "BOM_HEALTH",
+            0.1886
+          ]
+        ]
+      },
+      {
+        "text": "把元件详情窗口关掉",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "LOCAL_ONLY",
+        "conf": 0.338,
+        "top2": [
+          [
+            "LOCAL_ONLY",
+            0.338
+          ],
+          [
+            "BOM_HEALTH",
+            0.2648
+          ]
+        ]
+      },
+      {
+        "text": "帮我放大一下原理图画布",
+        "true": "LOCAL_ONLY",
+        "secondary": null,
+        "pred": "VISUAL",
+        "conf": 0.9528,
+        "top2": [
+          [
+            "VISUAL",
+            0.9528
+          ],
+          [
+            "TEXT_CHAT",
+            0.0139
+          ]
+        ]
+      },
+      {
+        "text": "帮我搜一下带CAN的收发器芯片有哪些型号",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.7146,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.7146
+          ],
+          [
+            "BOM_HEALTH",
+            0.1075
+          ]
+        ]
+      },
+      {
+        "text": "元件库里找一颗LQFP-64的MCU给我备选",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.3182,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.3182
+          ],
+          [
+            "BOM_HEALTH",
+            0.2144
+          ]
+        ]
+      },
+      {
+        "text": "查查TJA1050这个收发器的供电电压范围",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.8983,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.8983
+          ],
+          [
+            "VISUAL",
+            0.032
+          ]
+        ]
+      },
+      {
+        "text": "有没有带硬件SPI接口的Flash芯片，推荐一个型号",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.6267,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.6267
+          ],
+          [
+            "BOM_HEALTH",
+            0.1298
+          ]
+        ]
+      },
+      {
+        "text": "找找看这颗LDO在500mA输出时的压差典型值",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.6353,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.6353
+          ],
+          [
+            "VISUAL",
+            0.1738
+          ]
+        ]
+      },
+      {
+        "text": "帮我看看元件库里温漂最小的基准源是哪个型号",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.6724,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.6724
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.1607
+          ]
+        ]
+      },
+      {
+        "text": "查一下0402电容的额定电压是多少",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.9644,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.9644
+          ],
+          [
+            "TEXT_CHAT",
+            0.0189
+          ]
+        ]
+      },
+      {
+        "text": "这颗MOSFET的连续电流规格是多少，帮我查查",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.9765,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.9765
+          ],
+          [
+            "TEXT_CHAT",
+            0.0119
+          ]
+        ]
+      },
+      {
+        "text": "LQFP-64的引脚间距规格书里写的多少",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.5272,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.5272
+          ],
+          [
+            "CODE_RULE_GEN",
+            0.1613
+          ]
+        ]
+      },
+      {
+        "text": "帮我查这个型号存储器的工作温度上限",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.9144,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.9144
+          ],
+          [
+            "BOM_HEALTH",
+            0.0653
+          ]
+        ]
+      },
+      {
+        "text": "查查这颗DCDC芯片最大占空比能到多少",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.8115,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.8115
+          ],
+          [
+            "TEXT_CHAT",
+            0.1313
+          ]
+        ]
+      },
+      {
+        "text": "这种电容的ESR规格范围查一下给我",
+        "true": "COMPONENT_LOOKUP",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.8424,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.8424
+          ],
+          [
+            "RULE_CHECK",
+            0.0757
+          ]
+        ]
+      },
+      {
+        "text": "检查一下0402电容的耐压选型是否满足电源轨要求",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.5486,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.5486
+          ],
+          [
+            "RULE_CHECK",
+            0.2752
+          ]
+        ]
+      },
+      {
+        "text": "核查一下这颗MOSFET的电流余量是否达标",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.9419,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.9419
+          ],
+          [
+            "BOM_HEALTH",
+            0.0161
+          ]
+        ]
+      },
+      {
+        "text": "帮我把全板IC的去耦电容配置核对一遍看有没有漏",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.7766,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.7766
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.134
+          ]
+        ]
+      },
+      {
+        "text": "排查一下有没有元件的耐压低于所在网络的电压",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.3856,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.3856
+          ],
+          [
+            "BOM_HEALTH",
+            0.3109
+          ]
+        ]
+      },
+      {
+        "text": "核对一下晶振负载电容的取值跟计算值对不对得上",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "RULE_CHECK",
+        "conf": 0.5174,
+        "top2": [
+          [
+            "RULE_CHECK",
+            0.5174
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.3035
+          ]
+        ]
+      },
+      {
+        "text": "检查一下这版选用的LDO压差会不会不满足输入输出条件",
+        "true": "RULE_CHECK",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.4402,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.4402
+          ],
+          [
+            "RULE_CHECK",
+            0.3655
+          ]
+        ]
+      },
+      {
+        "text": "BOM里这些物料有哪几个是马上要断供的",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.8812,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.8812
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.103
+          ]
+        ]
+      },
+      {
+        "text": "帮我看看清单里哪些料的备货周期超过十二周了",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.8004,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.8004
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.17
+          ]
+        ]
+      },
+      {
+        "text": "查查这份BOM里面有没有已经EOL的器件还在用",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.6204,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.6204
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.3559
+          ]
+        ]
+      },
+      {
+        "text": "从这份清单里找出渠道最少、最难买的那几样",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.5268,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.5268
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.2105
+          ]
+        ]
+      },
+      {
+        "text": "这版BOM的物料哪些有涨价苗头，帮我盯一下",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.8294,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.8294
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.1333
+          ]
+        ]
+      },
+      {
+        "text": "帮我把风险等级最高的几种料排在前面给我看",
+        "true": "BOM_HEALTH",
+        "secondary": null,
+        "pred": "BOM_HEALTH",
+        "conf": 0.6094,
+        "top2": [
+          [
+            "BOM_HEALTH",
+            0.6094
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.2504
+          ]
+        ]
+      },
+      {
+        "text": "统计一下BOM里每家厂商的元件数量占比",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.829,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.829
+          ],
+          [
+            "BOM_HEALTH",
+            0.1289
+          ]
+        ]
+      },
+      {
+        "text": "把BOM按封装种类分个组，看看每组的行数",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.7954,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.7954
+          ],
+          [
+            "BOM_HEALTH",
+            0.1144
+          ]
+        ]
+      },
+      {
+        "text": "帮我把清单里物料描述一栏为空的行都找出来",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.5152,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.5152
+          ],
+          [
+            "BOM_HEALTH",
+            0.3321
+          ]
+        ]
+      },
+      {
+        "text": "数数这份清单里有多少行是同一个料号拆开的",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "COMPONENT_LOOKUP",
+        "conf": 0.4938,
+        "top2": [
+          [
+            "COMPONENT_LOOKUP",
+            0.4938
+          ],
+          [
+            "BOM_ANALYSIS",
+            0.285
+          ]
+        ]
+      },
+      {
+        "text": "把BOM里的元件按值大小排个序展示出来",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.7899,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.7899
+          ],
+          [
+            "BOM_HEALTH",
+            0.1403
+          ]
+        ]
+      },
+      {
+        "text": "帮我核对一下清单里行号有没有断号的情况",
+        "true": "BOM_ANALYSIS",
+        "secondary": null,
+        "pred": "BOM_ANALYSIS",
+        "conf": 0.6595,
+        "top2": [
+          [
+            "BOM_ANALYSIS",
+            0.6595
+          ],
+          [
+            "PCB_ANALYSIS",
+            0.0855
+          ]
+        ]
+      }
+    ]
+  }
+}

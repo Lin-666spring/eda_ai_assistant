@@ -1,22 +1,26 @@
 {
-  "timestamp": "2026-11-13T09:40:12.041917",
+  "timestamp": "2026-11-13T10:46:29.721373",
   "method": "Temperature Scaling (Guo et al. 2017)",
   "results": [
     {
       "model": "IntentClassifier",
-      "n_samples": 156,
-      "temperature": 1.0721,
+      "n_samples": 157,
+      "temperature": 0.4965,
+      "temperature_nll": 0.5965,
+      "ece_at_t_nll": 0.0446,
+      "ece_at_t_selected": 0.016,
+      "t_selection": "A-12: NLL 最优 T ±0.1（步长 0.01）邻域内按 val ECE 最小二次选择",
       "before": {
-        "accuracy": 0.9295,
-        "ece": 0.0347,
-        "mce": 0.8081
+        "accuracy": 0.8599,
+        "ece": 0.1298,
+        "mce": 0.3371
       },
       "after": {
-        "accuracy": 0.9295,
-        "ece": 0.0488,
-        "mce": 0.8141
+        "accuracy": 0.8599,
+        "ece": 0.016,
+        "mce": 0.0749
       },
-      "ece_reduction": -0.0141,
+      "ece_reduction": 0.1138,
       "reliability_before": {
         "perfect": [
           [
@@ -30,37 +34,41 @@
         ],
         "calibrated": [
           [
-            0.1919,
+            0.2867,
+            0.0
+          ],
+          [
+            0.3634,
+            0.5
+          ],
+          [
+            0.4531,
+            0.5556
+          ],
+          [
+            0.5393,
+            0.7273
+          ],
+          [
+            0.6629,
             1.0
           ],
           [
-            0.3569,
-            0.5
+            0.7562,
+            1.0
           ],
           [
-            0.5624,
-            0.7143
+            0.8585,
+            0.9333
           ],
           [
-            0.6828,
-            0.5
-          ],
-          [
-            0.7499,
-            0.7778
-          ],
-          [
-            0.864,
-            0.5
-          ],
-          [
-            0.9809,
-            0.9845
+            0.959,
+            1.0
           ]
         ],
-        "ece": 0.0347,
-        "mce": 0.8081,
-        "n_samples": 156
+        "ece": 0.1298,
+        "mce": 0.3371,
+        "n_samples": 157
       },
       "reliability_after": {
         "perfect": [
@@ -75,51 +83,43 @@
         ],
         "calibrated": [
           [
-            0.1859,
-            1.0
+            0.4499,
+            0.375
           ],
           [
-            0.2999,
-            0.0
+            0.5505,
+            0.5714
           ],
           [
-            0.3841,
-            1.0
+            0.6509,
+            0.5833
           ],
           [
-            0.4985,
-            1.0
+            0.7568,
+            0.7
           ],
           [
-            0.5497,
-            0.6667
+            0.841,
+            0.8
           ],
           [
-            0.6675,
-            0.75
-          ],
-          [
-            0.7367,
-            0.7143
-          ],
-          [
-            0.8625,
-            0.6364
-          ],
-          [
-            0.9782,
-            0.9919
+            0.9812,
+            0.9815
           ]
         ],
-        "ece": 0.0488,
-        "mce": 0.8141,
-        "n_samples": 156
+        "ece": 0.016,
+        "mce": 0.0749,
+        "n_samples": 157
       }
     },
     {
       "model": "ComponentClassifier",
       "n_samples": 100,
-      "temperature": 0.6687,
+      "temperature": 0.5987,
+      "temperature_nll": 0.6687,
+      "ece_at_t_nll": 0.0208,
+      "ece_at_t_selected": 0.0193,
+      "t_selection": "A-12: NLL 最优 T ±0.1（步长 0.01）邻域内按 val ECE 最小二次选择",
       "before": {
         "accuracy": 0.98,
         "ece": 0.0467,
@@ -127,10 +127,10 @@
       },
       "after": {
         "accuracy": 0.98,
-        "ece": 0.0208,
-        "mce": 0.2526
+        "ece": 0.0193,
+        "mce": 0.2183
       },
-      "ece_reduction": 0.0259,
+      "ece_reduction": 0.0274,
       "reliability_before": {
         "perfect": [
           [
@@ -185,32 +185,32 @@
         ],
         "calibrated": [
           [
-            0.5584,
+            0.5717,
             0.75
           ],
           [
-            0.7474,
+            0.7817,
             1.0
           ],
           [
-            0.8631,
+            0.874,
             1.0
           ],
           [
-            0.9921,
-            0.989
+            0.9939,
+            0.9891
           ]
         ],
-        "ece": 0.0208,
-        "mce": 0.2526,
+        "ece": 0.0193,
+        "mce": 0.2183,
         "n_samples": 100
       }
     }
   ],
   "summary": {
     "total_models": 2,
-    "avg_ece_before": 0.0407,
-    "avg_ece_after": 0.0348,
-    "total_ece_reduction": 0.0118
+    "avg_ece_before": 0.0882,
+    "avg_ece_after": 0.0176,
+    "total_ece_reduction": 0.1412
   }
 }

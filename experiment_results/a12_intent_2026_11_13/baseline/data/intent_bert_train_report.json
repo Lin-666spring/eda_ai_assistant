@@ -1,0 +1,213 @@
+{
+  "model": "IntentBertClassifier (hfl/rbt3 ONNX)",
+  "timestamp": "2026-11-13T09:37:41.582218",
+  "config": {
+    "epochs": 20,
+    "batch_size": 16,
+    "lr": 2e-05,
+    "weight_decay": 0.01,
+    "llrd_decay": 0.7,
+    "patience": 6,
+    "max_len": 32,
+    "seed": 42,
+    "device": "cpu",
+    "precision": "fp16",
+    "skipped_training": false
+  },
+  "training": {
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 2.3651,
+        "val_loss": 2.2029,
+        "val_acc": 0.2692
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.9842,
+        "val_loss": 1.6833,
+        "val_acc": 0.5705
+      },
+      {
+        "epoch": 3,
+        "train_loss": 1.2448,
+        "val_loss": 0.9865,
+        "val_acc": 0.7244
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.6514,
+        "val_loss": 0.6318,
+        "val_acc": 0.8205
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.3145,
+        "val_loss": 0.4308,
+        "val_acc": 0.8718
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.1498,
+        "val_loss": 0.3017,
+        "val_acc": 0.8974
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.0639,
+        "val_loss": 0.3217,
+        "val_acc": 0.9038
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.0316,
+        "val_loss": 0.2453,
+        "val_acc": 0.9295
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.0179,
+        "val_loss": 0.2573,
+        "val_acc": 0.9167
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.0105,
+        "val_loss": 0.2464,
+        "val_acc": 0.9231
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.0086,
+        "val_loss": 0.262,
+        "val_acc": 0.9231
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.0072,
+        "val_loss": 0.2701,
+        "val_acc": 0.9231
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.0057,
+        "val_loss": 0.2621,
+        "val_acc": 0.9231
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.0053,
+        "val_loss": 0.2657,
+        "val_acc": 0.9231
+      }
+    ],
+    "best_epoch": 8,
+    "best_val_acc": 0.9295,
+    "stopped_early": true
+  },
+  "calibration": {
+    "temperature": 1.05,
+    "ece_before": 0.0237,
+    "ece_after": 0.0277
+  },
+  "results": {
+    "val_acc": 0.9295,
+    "eval_acc": 0.9375,
+    "eval_total": 112,
+    "per_class": {
+      "BOM_ANALYSIS": {
+        "correct": 11,
+        "total": 12
+      },
+      "BOM_HEALTH": {
+        "correct": 11,
+        "total": 11
+      },
+      "CODE_RULE_GEN": {
+        "correct": 10,
+        "total": 10
+      },
+      "COMPONENT_LOOKUP": {
+        "correct": 10,
+        "total": 11
+      },
+      "LOCAL_ONLY": {
+        "correct": 8,
+        "total": 11
+      },
+      "PCB_ANALYSIS": {
+        "correct": 12,
+        "total": 12
+      },
+      "REPORT_GEN": {
+        "correct": 11,
+        "total": 11
+      },
+      "RULE_CHECK": {
+        "correct": 10,
+        "total": 11
+      },
+      "TEXT_CHAT": {
+        "correct": 10,
+        "total": 11
+      },
+      "VISUAL": {
+        "correct": 12,
+        "total": 12
+      }
+    },
+    "errors": [
+      {
+        "text": "看看电源线的载流是否达标",
+        "expected": "RULE_CHECK",
+        "predicted": "PCB_ANALYSIS",
+        "confidence": 0.5835
+      },
+      {
+        "text": "看看这份BOM的构成合不合理",
+        "expected": "BOM_ANALYSIS",
+        "predicted": "PCB_ANALYSIS",
+        "confidence": 0.7798
+      },
+      {
+        "text": "查查这颗运放的带宽和压摆率",
+        "expected": "COMPONENT_LOOKUP",
+        "predicted": "RULE_CHECK",
+        "confidence": 0.6588
+      },
+      {
+        "text": "差分线为什么要做等长处理",
+        "expected": "TEXT_CHAT",
+        "predicted": "PCB_ANALYSIS",
+        "confidence": 0.9011
+      },
+      {
+        "text": "看一下当前的项目名称",
+        "expected": "LOCAL_ONLY",
+        "predicted": "COMPONENT_LOOKUP",
+        "confidence": 0.4736
+      },
+      {
+        "text": "当前文件的保存状态是什么",
+        "expected": "LOCAL_ONLY",
+        "predicted": "COMPONENT_LOOKUP",
+        "confidence": 0.9162
+      },
+      {
+        "text": "把统计信息展示出来",
+        "expected": "LOCAL_ONLY",
+        "predicted": "REPORT_GEN",
+        "confidence": 0.5888
+      }
+    ]
+  },
+  "artifacts": {
+    "model": "C:\\Users\\ASUS\\Desktop\\eda_ai_assistant\\data\\models\\intent_bert\\model.onnx",
+    "parity": {
+      "n_samples": 268,
+      "argmax_agreement": 1.0,
+      "max_prob_diff": 0.001699,
+      "precision": "fp16"
+    }
+  }
+}
