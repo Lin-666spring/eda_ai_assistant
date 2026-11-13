@@ -45,7 +45,7 @@ pyinstaller --noconfirm --clean eda_ai_assistant.spec
 
 ### Entry point → Eel bridge
 
-`main.py` is the Eel application entry. It exposes 51 `@eel.expose` functions that the JS frontend calls (批3 2026-10-10 清退了 14 个被 `run_tool` 取代的重复入口；数量变化时同步改这里)。These thin wrappers delegate to `AppController` — never put business logic in `main.py`.
+`main.py` is the Eel application entry. It exposes 53 `@eel.expose` functions that the JS frontend calls (批3 2026-10-10 清退了 14 个被 `run_tool` 取代的重复入口；数量变化时同步改这里)。These thin wrappers delegate to `AppController` — never put business logic in `main.py`.
 
 ### Controller (the brain)
 

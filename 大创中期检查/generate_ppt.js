@@ -50,7 +50,7 @@ const bu = () => ({ code: "25B8", indent: 12, color: C.accent });
 /* ============ S1 封面 ============ */
 {
   const s = newSlide(true);
-  s.addText("大学生创新创业训练计划项目 · 中期检查汇报", { x: 0.9, y: 1.35, w: 11.5, h: 0.4, fontSize: 16, fontFace: F, color: C.onDark, charSpacing: 2, margin: 0 });
+  s.addText("校级大学生创新创业训练计划项目 · 中期检查汇报", { x: 0.9, y: 1.35, w: 11.5, h: 0.4, fontSize: 16, fontFace: F, color: C.onDark, charSpacing: 2, margin: 0 });
   s.addText("智绘PCB——AI智能PCB设计助手", { x: 0.9, y: 1.9, w: 11.5, h: 0.95, fontSize: 40, fontFace: F, color: "FFFFFF", bold: true, margin: 0 });
   s.addText("面向 PCB 设计的闭环验证式智能设计助手", { x: 0.9, y: 2.95, w: 11.5, h: 0.5, fontSize: 18, fontFace: F, color: C.onDark2, margin: 0 });
   s.addShape(pres.shapes.RECTANGLE, { x: 0.9, y: 4.35, w: 2.0, h: 0.045, fill: { color: C.accent }, line: { color: C.accent } });
@@ -70,7 +70,7 @@ const bu = () => ({ code: "25B8", indent: 12, color: C.accent });
   const items = [
     ["01", "项目执行情况", "是否按立项计划进行"],
     ["02", "阶段性成果", "系统建成 · 闭环实验 · 数据工程 · 本地智能 · 产出物"],
-    ["03", "主要问题及解决方式", "五个问题的定位、解法与验证效果"],
+    ["03", "主要问题及解决方式", "六个问题的定位、解法与验证效果"],
     ["04", "下阶段工作计划", "两条主线与核心问题工作方案"],
     ["05", "经费使用情况", "支出科目与执行特点"],
   ];
@@ -87,12 +87,12 @@ const bu = () => ({ code: "25B8", indent: 12, color: C.accent });
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 8.15, y: 1.5, w: 4.68, h: 4.9, fill: { color: C.tint }, line: { color: C.tint }, rectRadius: 0.08 });
   s.addText("项目速览（截至 2026-10）", { x: 8.45, y: 1.75, w: 4.1, h: 0.35, fontSize: 15, fontFace: F, color: C.primary, bold: true, margin: 0 });
   const facts = [
-    ["技术核心", "LLM 闭环验证引擎（建议 → 规则复检 → 修正收敛）"],
+    ["技术核心", "LLM 闭环验证引擎（建议→复检→收敛）"],
     ["系统版本", "v0.8.0（运行时品牌 TraceWise）"],
     ["真实设计数据集", "155 个（立创开源平台）"],
-    ["自动化测试", "1289 项全部通过"],
+    ["自动化测试", "1487 项全部通过"],
     ["设计规则 / 工具", "71 条 DRC 规则 / 24 项工具"],
-    ["开源", "GitHub · MIT 协议 · 101 次提交"],
+    ["开源", "GitHub · MIT 协议 · 110 次提交"],
   ];
   const fa = facts.map(([k, v], i) => [
     { text: k, options: { fontSize: 12.5, bold: true, color: C.accent, breakLine: true } },
@@ -118,7 +118,7 @@ const bu = () => ({ code: "25B8", indent: 12, color: C.accent });
   const steps = [
     "① LLM 生成 BOM 变更建议",
     "② DRC 规则引擎对设计副本复检",
-    "③ 新增违规 → 结构化修正反馈（违规清单 + 修法指引 + 撤销语义）",
+    "③ 新增违规 → 结构化修正反馈（清单 + 指引 + 撤销语义）",
     "④ 迭代直至收敛（六状态收敛状态机，危险建议整体撤销）",
   ];
   let sy = 1.98;
@@ -151,7 +151,7 @@ const bu = () => ({ code: "25B8", indent: 12, color: C.accent });
     [{ text: "立项计划事项", options: hdr }, { text: "计划节点", options: hdr }, { text: "当前进展（2026-10）", options: hdr }, { text: "判定", options: { ...hdr, align: "center" } }],
     ["闭环验证引擎与规则体系", "2026-08", "71 条规则引擎建成，并通过全量真实实验（79 设计 × 395 条建议）", "✔ 达成"],
     ["真实数据集扩充至 20+ 块", "2026 下半年", "155 个真实设计（79 thing_designs + 76 个 .epro2 工程），约为目标 7.8 倍", "✔ 超前"],
-    ["EI / 期刊论文投稿", "2026-09", "18 页中文期刊口径初稿完成（10-19），待导师审阅后投稿", "◐ 滞后已补齐"],
+    ["EI / 期刊论文投稿", "2026-09", "初稿 18 页 + 两轮五席内部评审（Major→Minor）修回全落地 + 22 页补充材料；待导师审定投稿", "◐ 滞后已补齐"],
     ["软件著作权申请", "2026-08", "材料完备：用户手册 19 页、源程序文档 685 页，具备提交条件", "✔ 达成"],
     ["软件打包发布", "2027 上半年", "Windows 安装包 v0.8.0 已产出，安装 / 卸载全流程验证完毕", "✔ 提前"],
   ].map((r, i) => i === 0 ? r : r.map((c, j) => ({
@@ -169,7 +169,7 @@ const bu = () => ({ code: "25B8", indent: 12, color: C.accent });
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M, y: 6.25, w: CW, h: 0.62, fill: { color: C.highlight }, line: { color: "E6C800", pt: 0.75 }, rectRadius: 0.06 });
   s.addText([
     { text: "总体判断：", options: { bold: true, color: C.amber } },
-    { text: "技术路线未偏离立项计划，结项所需核心节点均已就绪；唯一滞后的论文节点已于 10 月补齐初稿。", options: { color: C.body } },
+    { text: "技术路线未偏离立项计划，结项所需核心节点均已就绪；唯一滞后的论文节点已于 10 月补齐初稿并完成两轮评审修回。", options: { color: C.body } },
   ], { x: 0.8, y: 6.25, w: 11.7, h: 0.62, fontSize: 14, fontFace: F, valign: "middle", margin: 0 });
   footer(s);
   s.addNotes("主动说明论文滞后约一个月的原因：9 月先把实验数据做实（覆盖率与指标口径），10 月集中产出初稿——先数据后写作，避免返工。");
@@ -181,7 +181,7 @@ const bu = () => ({ code: "25B8", indent: 12, color: C.accent });
   crumb(s, "02 · 阶段性成果");
   title(s, "成果一：建成完整可用的闭环验证式智能设计助手系统（v0.8）");
   const layers = [
-    ["交互层", "Eel Web 界面 · 对话优先工作区 · 系统托盘 / 伴生模式"],
+    ["交互层", "Eel Web 界面 · 对话优先工作区 · three.js 3D 板视图 · 系统托盘 / 伴生模式"],
     ["智能层", "本地 BERT 意图识别 · 10 家 LLM 智能路由 · Function Calling Agent"],
     ["业务层", "BOM 管理 · 71 条 DRC 规则 · 5 类审查 Agent · 电路计算引擎 · RAG 知识库"],
     ["验证层", "闭环验证引擎 · 六状态迭代收敛状态机 · DRC 守门"],
@@ -203,7 +203,7 @@ const bu = () => ({ code: "25B8", indent: 12, color: C.accent });
     { text: "24 项工具 · 12 套电路模板 · 10 家 AI 厂商 · 11 类中文 PCB 知识库", options: { color: C.body } },
   ], { x: 7.45, y: 5.62, w: 5.38, h: 0.75, fontSize: 13, fontFace: F, valign: "top", margin: 0 });
   footer(s, "截图：智绘PCB v0.8 运行界面（软件著作权《用户操作手册》配图）");
-  s.addNotes("强调“可用”：不是演示原型，是有 1289 项测试、可打包安装、按工作区管理会话的完整软件。右图为软著手册同款真实截图。");
+  s.addNotes("强调“可用”：不是演示原型，是有 1487 项测试、可打包安装、按工作区管理会话的完整软件。右图为软著手册同款真实截图。");
 }
 
 /* ============ S6 成果二 闭环实验（核心） ============ */
@@ -262,7 +262,7 @@ const bu = () => ({ code: "25B8", indent: 12, color: C.accent });
   s.addText([
     { text: "立创 .epro2 为未公开格式：自研解析器 78/78 工程解析成功，与官方导出交叉验证 100% 一致", options: { bullet: bu(), breakLine: true } },
     { text: "元件 947/947 · 网络 667/667 · BOM 位号 885=885，坐标中位误差 0.0003 mm", options: { bullet: bu(), breakLine: true } },
-    { text: "以真实铜箔数据重标定走线阈值：全量误报 8394 → 4000（−52%），检出覆盖口径不变", options: { bullet: bu(), breakLine: true } },
+    { text: "以真实铜箔数据重标定走线阈值：全量误报 8394 → 4000、降幅 52%，检出覆盖口径不变", options: { bullet: bu(), breakLine: true } },
     { text: "激活长期失效的锐角 / 直角规则：110231 个真实拐角中检出锐角 862 处、直角 2146 处", options: { bullet: bu() } },
   ], { x: 6.75, y: 1.75, w: 6.08, h: 4.3, fontSize: 14.5, fontFace: F, color: C.body, paraSpaceAfter: 13, valign: "top", margin: 0 });
   footer(s, "复现：python scripts/epro2_rule_coverage.py（零 LLM、零网络，45 秒）；数据集合计 155 个真实设计");
@@ -273,21 +273,24 @@ const bu = () => ({ code: "25B8", indent: 12, color: C.accent });
 {
   const s = newSlide(false);
   crumb(s, "02 · 阶段性成果");
-  title(s, "成果四：意图识别升级为本地 BERT（95.2%），DRC 稳态 12.6 毫秒", { size: 23 });
+  title(s, "成果四：意图识别本地推理 98.8%（零重叠评估），DRC 稳态 12.6 毫秒", { size: 23 });
   const cards = [
-    ["本地智能 · 离线可用", "95.2%", "引擎意图识别准确率", [
-      "自研 TextCNN 升级为 rbt3 BERT（ONNX fp16），裸模型 96.4%",
-      "59 项路由语义探针全部通过",
-      "本地 CPU 推理，摆脱云端 API 依赖",
+    ["本地智能 · 离线可用", "98.8%", "意图识别准确率（84 句零重叠评估集）", [
+      "TextCNN 98.8% / rbt3 BERT 97.6%，ONNX fp16 本地 CPU 推理",
+      "自查发现评估集与训练集逐字重叠 37 句 → 碰撞回避 + 无泄漏重训，干净口径创新高",
+      "元件分类器料号家族增强：val 89.1% → 98.0%，ic_power 召回 20% → 100%",
+      "59 项路由语义探针全部通过，摆脱云端 API 依赖",
     ]],
     ["性能优化", "12.6 ms", "稳态 DRC 全量检查（原 520 ms，41×）", [
       "根因剖析：耗时来自重复 ML 前向，而非算法复杂度",
-      "双检锁预热 + BootStep 常驻缓存",
+      "双检锁预热 + BootStep 常驻缓存，冷启动仅一次",
+      "本地 CPU 即可达成，无需 GPU 与高配工作站",
     ]],
-    ["工程质量", "1289 项", "pytest 自动化测试全部通过", [
+    ["工程质量", "1487 项", "pytest 自动化测试全部通过", [
+      "五批子代理修复 25 项 P1 缺陷，新增 151 项回归测试",
+      "金样快照锁定 78 板 × 57 规则触发计数，口径漂移即时拦截",
       "UI 冒烟 57 项全过（含深色 / 伴生模式）",
-      "金样快照锁定 2048 项断言，指标口径防漂移",
-      "规则抽查常态化（9-18 / 10-06 两轮报告）",
+      "规则抽查常态化：9-18 / 10-06 两轮报告",
     ]],
   ];
   const cw2 = 4.01, gap2 = 0.15;
@@ -300,8 +303,8 @@ const bu = () => ({ code: "25B8", indent: 12, color: C.accent });
     s.addText(bullets.map((b, j) => ({ text: b, options: { bullet: bu(), breakLine: j < bullets.length - 1 } })),
       { x: x + 0.25, y: 3.75, w: cw2 - 0.5, h: 2.6, fontSize: 12.5, fontFace: F, color: C.body, paraSpaceAfter: 9, valign: "top", margin: 0 });
   });
-  footer(s, "口径：测试规模为 2026-10-14 提交（3121bdd）时点；意图识别为 data/nlu_eval.json 评估集");
-  s.addNotes("三个数字对应三类同学的工作：成员B的模型线、性能专项、以及全员的质量底线。BERT 升级同时保留了关键词与云端兜底，短命令由模板覆盖。");
+  footer(s, "口径：1487 项测试为 2026-10-24 全量实测（P1 验收批）；意图 / 元件指标取自 a9 / a10 无泄漏重训报告，评估集与训练集零重叠");
+  s.addNotes("三个数字对应三条线：成员B的模型线、性能专项、全员质量底线。可展开讲评估泄漏自查：发现 37 句逐字重叠后主动挤水分，干净口径反而创新高——科研诚信加分点。关键词与云端兜底保留，短命令由模板覆盖。");
 }
 
 /* ============ S9 成果五 产出物 ============ */
@@ -310,10 +313,10 @@ const bu = () => ({ code: "25B8", indent: 12, color: C.accent });
   crumb(s, "02 · 阶段性成果");
   title(s, "成果五：论文初稿、软著材料、安装包、开源仓库四类产出全部落地");
   const cards = [
-    ["01 学术论文", "《面向 PCB 设计的 LLM 闭环验证引擎》初稿 18 页（2026-10-19）：中文期刊口径，6 图 5 表 4 公式 16 篇文献；指标全部取自全量实测，逐页排版校验通过"],
-    ["02 软件著作权", "《智绘PCB—AI智能PCB设计助手软件 V1.0》：用户操作手册 19 页（嵌 5 图）、源程序文档 34138 行 / 685 页、36 条静态目录——申请材料完备，待提交"],
+    ["01 学术论文", "《面向 PCB 设计的 LLM 闭环验证引擎》修订稿就绪：两轮五席内部评审（首轮 Major 27 项 → 二轮 Minor 18 项）意见全部修回落地；22 页补充材料包（五项随稿材料）齐备，待导师审定投稿"],
+    ["02 软件著作权", "《智绘PCB—AI智能PCB设计助手软件 V1.0》：用户操作手册 19 页、嵌 5 图；源程序文档 34138 行 / 685 页、36 条静态目录——申请材料完备，待提交"],
     ["03 软件交付", "Inno Setup 安装包 + onedir 发行版 v0.8.0；运行时品牌定名 TraceWise；安装、卸载、升级全流程在真机验证"],
-    ["04 开源与过程资产", "GitHub 开源（MIT 协议）· 101 次提交全程留痕；实验数据、脚本与报告全部可复现，分工报告 / 代码示例文档齐备"],
+    ["04 开源与过程资产", "GitHub 开源（MIT 协议）· 110 次提交全程留痕；实验数据、脚本与报告全部可复现，验收 / 训练批次报告与分工文档齐备"],
   ];
   const cw3 = 6.06, ch = 2.32;
   cards.forEach(([head, body], i) => {
@@ -324,14 +327,14 @@ const bu = () => ({ code: "25B8", indent: 12, color: C.accent });
     s.addText(body, { x: x + 0.28, y: y + 0.68, w: cw3 - 0.56, h: ch - 0.9, fontSize: 12.5, fontFace: F, color: C.body, valign: "top", paraSpaceAfter: 6, margin: 0 });
   });
   footer(s, "论文与软著材料位于仓库 论文/ 与 软著材料/ 目录，可现场查验");
-  s.addNotes("论文今天刚出初稿、尚未提交 git；软著按学校流程走完提交即可。若评委问论文进度：已进入导师审阅阶段。");
+  s.addNotes("论文已完成两轮内部评审修回，处于导师审定阶段；软著按学校流程提交即可。若评委问论文进度：45 项评审意见全部有据可查地落地。");
 }
 
 /* ============ S10 问题与解决 ============ */
 {
   const s = newSlide(false);
   crumb(s, "03 · 主要问题及解决方式");
-  title(s, "五个主要问题均已定位并解决，解法全部经真实数据验证", { size: 23 });
+  title(s, "六个主要问题均已定位并解决，解法全部经真实数据验证", { size: 23 });
   const hdr = { fill: { color: C.primary }, color: "FFFFFF", bold: true, fontSize: 13, valign: "middle" };
   const rows = [
     [{ text: "遇到的问题", options: hdr }, { text: "解决方式", options: hdr }, { text: "验证效果", options: hdr }],
@@ -339,21 +342,22 @@ const bu = () => ({ code: "25B8", indent: 12, color: C.accent });
     ["立创 .epro2 格式无公开文档，真实数据进不来", "自研解析器，并与官方导出做交叉验证", "78/78 解析成功；元件 / 网络 / BOM 100% 一致"],
     ["规则误报多，个别规则「静默失效」（死代码、漏 import）", "真实铜箔数据重标定阈值；专项审计暴露隐藏缺陷", "误报 −52%；修复 5 处隐藏缺陷，锐角规则重新激活"],
     ["早期指标区分度不足（消除率恒为 100%）", "评审误报族判据修正，指标口径重新定义并冻结", "误报 1761 → 1691；金样快照锁定，结果可复现"],
-    ["依赖云端 API，离线场景不可用", "自研轻量模型本地化，并升级为 BERT", "意图识别本地推理，准确率 95.2%，无需联网"],
+    ["依赖云端 API，离线场景不可用", "自研轻量模型本地化，并升级为 BERT", "意图识别本地推理 98.8%，无需联网"],
+    ["训练 / 评估数据逐字泄漏，旧指标含「记忆水分」", "模板级数据切分 + 评估碰撞回避（重叠 37→0）+ 无泄漏重训与料号家族增强", "干净口径下意图 eval 98.8% 创新高；元件 val 89.1% → 98.0%"],
   ].map((r, i) => i === 0 ? r : r.map((c, j) => ({
     text: c,
-    options: { fontSize: 12.5, color: C.body, bold: j === 0, valign: "middle", fill: { color: i % 2 === 1 ? "FFFFFF" : "F5F8FC" } },
+    options: { fontSize: 12, color: C.body, bold: j === 0, valign: "middle", fill: { color: i % 2 === 1 ? "FFFFFF" : "F5F8FC" } },
   })));
   s.addTable(rows, {
     x: M, y: 1.45, w: CW, colW: [3.9, 4.3, 4.13],
-    border: { pt: 0.75, color: "D9E2EC" }, rowH: [0.42, 0.82, 0.82, 0.82, 0.82, 0.82], fontFace: F, margin: 0.08,
+    border: { pt: 0.75, color: "D9E2EC" }, rowH: [0.4, 0.72, 0.72, 0.72, 0.72, 0.72, 0.72], fontFace: F, margin: 0.08,
   });
   s.addText([
     { text: "遗留事项：", options: { bold: true, color: C.amber } },
     { text: "安装包未做代码签名（未签名 exe 会被杀软拦截）→ 已列入下阶段，申请代码签名证书解决。", options: { color: C.body } },
   ], { x: M, y: 6.4, w: CW, h: 0.45, fontSize: 13, fontFace: F, valign: "middle", margin: 0 });
   footer(s);
-  s.addNotes("讲问题的原则：每个问题都给出“定位—解法—验证”三段式，避免只列问题不给方案。指标区分度一条最能体现科研严谨性，可展开讲。");
+  s.addNotes("讲问题的原则：每个问题都给出“定位—解法—验证”三段式，避免只列问题不给方案。评估泄漏一条是自查发现、主动修正的样本，最能体现科研严谨性，可展开讲。");
 }
 
 /* ============ S11 下阶段计划 ============ */
@@ -434,9 +438,9 @@ const bu = () => ({ code: "25B8", indent: 12, color: C.accent });
   s.addText("中期检查结论", { x: M, y: 0.55, w: 6, h: 0.45, fontSize: 20, fontFace: F, color: C.onDark, margin: 0 });
   s.addShape(pres.shapes.RECTANGLE, { x: M, y: 1.08, w: 9.0, h: 0.045, fill: { color: C.accent }, line: { color: C.accent } });
   const points = [
-    ["1. 执行情况：", "总体按立项计划推进，技术路线未偏离；唯一滞后的论文节点已于 10 月补齐 18 页初稿"],
-    ["2. 阶段性成果：", "系统 v0.8 建成可用；闭环实验收敛率 94.2%、危险建议消除率 100%、缺陷检出 95.7%，五项指标全面超越立项目标"],
-    ["3. 问题与解决：", "幻觉、数据、误报、指标口径、离线化五大问题全部闭环，解法均经 155 个真实设计数据验证"],
+    ["1. 执行情况：", "总体按立项计划推进，技术路线未偏离；唯一滞后的论文节点已补齐初稿，并完成两轮内部评审修回（含 22 页补充材料）"],
+    ["2. 阶段性成果：", "系统 v0.8 建成可用；闭环实验收敛率 94.2%、危险建议消除率 100%、缺陷检出 95.7%，五项指标全面超越立项目标；本地意图识别 98.8%（零重叠评估口径）"],
+    ["3. 问题与解决：", "幻觉、数据、误报、指标口径、评估泄漏、离线化六大问题全部闭环，解法均经 155 个真实设计数据验证"],
     ["4. 下阶段：", "论文投稿与软著提交两条主线，配套明确工作方案，2027 上半年具备结题条件"],
   ];
   const runs = points.flatMap(([b, rest], i) => [

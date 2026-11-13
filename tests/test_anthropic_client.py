@@ -12,7 +12,7 @@ class TestAnthropicClient:
     def test_init(self):
         c = AnthropicClient(api_key="sk-ant-test")
         assert c.api_key == "sk-ant-test"
-        assert c.model == "claude-opus-4-8"
+        assert c.model == "claude-opus-5-5"
         assert c.base_url.endswith("/messages")
 
     def test_custom_model(self):
@@ -126,3 +126,43 @@ class TestDesignTemplates:
         report = engine.get_suggestions_report(items)
         assert "STM32" in report
         assert len(report) > 50
+
+
+class TestThinkingPolicy:
+    """思考策略（2026-10-25）：不限 token、只限思考强度。
+
+    生成类请求（未显式给 max_tokens）→ 注入宽裕输出上限 + 扩展思考
+    预算 + 去掉 temperature（思考只支持 1）；显式小 max_tokens（连接
+    测试的轻量 ping）→ 原样尊重。
+    """
+
+    def test_generation_payload_gets_thinking(self):
+        c = AnthropicClient(api_key="k")
+        payload = c._finalize_payload(
+            {"model": "m", "temperature": 0.7, "messages": []})
+        assert payload["max_tokens"] == 16384
+        assert payload["thinking"]["type"] == "enabled"
+        assert payload["thinking"]["budget_tokens"] == 4096
+        assert "temperature" not in payload
+
+    def test_explicit_max_tokens_respected(self):
+        c = AnthropicClient(api_key="k")
+        original = {"model": "m", "max_tokens": 5, "temperature": 0, "messages": []}
+        assert c._finalize_payload(original) is original  # 原样返回不加工
+
+    def test_budget_below_output_ceiling(self):
+        """协议要求 max_tokens > budget_tokens —— 钉住这对常量的关系。"""
+        from src.agent.anthropic_client import _MAX_OUTPUT_TOKENS, _THINKING_BUDGET_TOKENS
+        assert _MAX_OUTPUT_TOKENS > _THINKING_BUDGET_TOKENS
+        assert _THINKING_BUDGET_TOKENS >= 1024  # 协议最小思考预算
+
+    def test_chat_sends_finalized_payload(self, monkeypatch):
+        c = AnthropicClient(api_key="k")
+        captured = {}
+        monkeypatch.setattr(
+            c, "_api_call",
+            lambda p: captured.update(p) or {"content": [{"type": "text", "text": "ok"}]})
+        c.chat("hi")
+        assert captured["thinking"]["type"] == "enabled"
+        assert captured["max_tokens"] == 16384
+        assert "temperature" not in captured

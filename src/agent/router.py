@@ -79,7 +79,7 @@ class RouterConfig:
         name="deepseek", model="deepseek-flash",
     ))
     visual: ProviderBinding = field(default_factory=lambda: ProviderBinding(
-        name="moonshot", model="kimi-k2.6",
+        name="moonshot", model="kimi-k3",
     ))
 
     def set_all(self, name: str, model: str):

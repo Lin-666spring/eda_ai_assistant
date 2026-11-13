@@ -441,3 +441,98 @@ class TestReconfigureSyncsGlobalConfig:
         # AnthropicClient 会补 /messages 后缀；预设本身就是该 URL，两边必须相等
         assert config.llm.base_url == "https://api.anthropic.com/v1/messages"
         assert config.llm.provider == "claude"
+
+    def test_custom_provider_without_url_degrades_to_unconfigured(self, controller):
+        """2026-10-25 回归：custom 缺地址时工厂返回 None，reconfigure
+        曾在 None 上解引用 provider_name 直接崩 —— 必须按未配置降级。"""
+        from src.config import config
+
+        controller.reconfigure_llm("custom", "sk-usable-key", "", "some-model")
+        assert controller.agent is None
+        assert controller.router is None
+        assert config.llm.provider == "custom"
+        assert config.llm.is_configured is False or config.llm.api_key == "sk-usable-key"
+
+    def test_custom_provider_with_url_builds_client(self, controller):
+        from src.agent.llm_client import LLMClient
+
+        controller.reconfigure_llm(
+            "custom", "sk-usable-key", "https://relay.example.com/v1", "my-model")
+        assert isinstance(controller.agent, LLMClient)
+        assert controller.agent.base_url == "https://relay.example.com/v1"
+        assert controller.agent.model == "my-model"
+
+
+# ——— 通用导入 import_auto（输入栏「+」，2026-10-25）——
+#  扩展名分发 + 表头特征识别：坐标文件与 BOM 都可能带 位号/封装 列，
+#  必须靠 X/Y 坐标列 + 旋转/层 特征区分，不能靠文件名猜。
+
+TEST_DATA = PROJECT_ROOT / "test_data"
+_BOARD = TEST_DATA / "pcb_designs" / "board_schematic"
+
+
+class TestSniffTableKind:
+    def test_positions_csv_by_signature(self, tmp_path):
+        p = tmp_path / "pos.csv"
+        p.write_text(
+            "Designator,Footprint,Mid X,Mid Y,Layer,Rotation\n"
+            "U1,SOT23,1.0,2.0,T,0\n", encoding="utf-8")
+        assert AppController._sniff_table_kind(str(p)) == "positions"
+
+    def test_bom_csv_by_signature(self, tmp_path):
+        p = tmp_path / "bom.csv"
+        p.write_text("位号,参数,封装,数量\nR1,10k,R0402,1\n",
+                     encoding="utf-8-sig")
+        assert AppController._sniff_table_kind(str(p)) == "bom"
+
+    def test_real_fixtures_positions_vs_bom(self):
+        assert AppController._sniff_table_kind(
+            str(_BOARD / "PickAndPlace_PCB_2026_08_17.csv")) == "positions"
+        assert AppController._sniff_table_kind(
+            str(_BOARD / "BOM_Board_schematic_2026-08-17.xlsx")) == "bom"
+
+    def test_unrecognized_header_is_unknown(self, tmp_path):
+        p = tmp_path / "weird.csv"
+        p.write_text("随便,一些,列\n1,2,3\n", encoding="utf-8")
+        assert AppController._sniff_table_kind(str(p)) == "unknown"
+
+
+class TestImportAuto:
+    def test_epro2_routes_to_project(self, controller):
+        resp = controller.import_auto(
+            str(TEST_DATA / "_incoming_epro2" / "78"
+                / "ProPrj_ 基于ESP32的超级大杂烩_2026-09-14.epro2"))
+        assert resp["ok"] and resp["kind"] == "project"
+        assert resp["items"], "工程导入应带回 BOM 载荷"
+        assert resp["pcb"]["format"] == "lceda_epro2"
+
+    def test_positions_csv_routes_to_pos(self, controller):
+        resp = controller.import_auto(
+            str(_BOARD / "PickAndPlace_PCB_2026_08_17.csv"))
+        assert resp["ok"] and resp["kind"] == "pos"
+        assert resp["count"] > 0
+
+    def test_bom_xlsx_routes_to_bom(self, controller):
+        resp = controller.import_auto(
+            str(_BOARD / "BOM_Board_schematic_2026-08-17.xlsx"))
+        assert resp["ok"] and resp["kind"] == "bom"
+        assert resp["items"] and resp["count"] == len(resp["items"])
+
+    def test_pcb_json_routes_to_pcb(self, controller):
+        resp = controller.import_auto(str(PROJECT_ROOT / "tests" / "sample_pcb.json"))
+        assert resp["ok"] and resp["kind"] == "pcb"
+        assert resp["pcb"]["format"]
+
+    def test_unsupported_suffix_rejected_with_guidance(self, controller, tmp_path):
+        p = tmp_path / "readme.txt"
+        p.write_text("hello", encoding="utf-8")
+        resp = controller.import_auto(str(p))
+        assert resp["ok"] is False
+        assert "不支持" in resp["msg"] and ".epro2" in resp["msg"]
+
+    def test_unrecognized_table_rejected_with_guidance(self, controller, tmp_path):
+        p = tmp_path / "weird.csv"
+        p.write_text("随便,一些,列\n1,2,3\n", encoding="utf-8")
+        resp = controller.import_auto(str(p))
+        assert resp["ok"] is False
+        assert "无法识别" in resp["msg"]

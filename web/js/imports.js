@@ -29,6 +29,59 @@ function onImageFileSelected(input) {
 
 // ═══════════ File Imports ═══════════
 
+/** 通用导入（输入栏「+」）：图片本地进预览，其余交后端识别分发。
+ *  2026-10-25：原来加号只能选图片；现在 BOM / 坐标 / PCB / 立创工程
+ *  全走这一个入口，类型识别在 AppController.import_auto（扩展名 +
+ *  表头特征），前端只按返回的 kind 决定展示方式。 */
+function onAnyFileSelected(input) {
+  const file = input.files[0];
+  if (!file) return;
+  // 图片不需要后端 —— 直接挂到输入框，随下一条消息走视觉分析
+  if (file.type && file.type.startsWith('image/')) {
+    const imgReader = new FileReader();
+    imgReader.onload = e => {
+      currentImage = e.target.result;
+      showImagePreview(currentImage);
+      appendTip('图片已附加 — 发送消息时将一并进行视觉分析', 'info');
+    };
+    imgReader.readAsDataURL(file);
+    input.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = async function(e) {
+    const bytes = new Uint8Array(e.target.result);
+    // 分块转二进制串：.epro2 工程动辄几 MB，逐字节 `binary +=` 是 O(n²)，
+    // 导入时会把整个界面卡住（与 onFileSelected 同款分块）
+    let binary = '';
+    const CHUNK = 0x8000;
+    for (let i = 0; i < bytes.length; i += CHUNK) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+    }
+    const b64 = btoa(binary);
+    setStatus('正在识别文件类型...');
+    const kindLabel = { project: '工程', pcb: 'PCB', bom: 'BOM', pos: '坐标' };
+    try {
+      const resp = await eel.import_any_file(file.name, b64)();
+      if (resp.ok) {
+        appendSystem(resp.msg);
+        if (resp.items && resp.items.length) renderBOMTable(resp.items);
+        const unit = resp.kind === 'bom' ? ' 条' : '';
+        const countPart = resp.count != null ? ` (${resp.count}${unit})` : '';
+        setStatus(`已加载${kindLabel[resp.kind] || '文件'}${countPart}`);
+        if (resp.kind === 'bom') showDesignSuggestions();
+      } else {
+        appendTip(resp.msg, 'error');
+        setStatus('导入失败');
+      }
+    } catch (err) { appendTip('导入失败: ' + err, 'error'); setStatus('导入失败'); }
+    // 数据到位 → 工具箱里「需先导入 BOM」的徽标要立刻变成可用
+    await refreshToolCatalog();
+    input.value = '';
+  };
+  reader.readAsArrayBuffer(file);
+}
+
 function onFileSelected(type, input) {
   const file = input.files[0];
   if (!file) return;

@@ -99,6 +99,7 @@ const _BUSY_LABELS = {
   import_project_file: '解析工程文件…',
   import_pcb_file: '解析 PCB 文件…',
   import_pos_file: '解析坐标文件…',
+  import_any_file: '识别并导入文件…',
   query_knowledge_base: '检索知识库…',
   get_drc_heatmap: '统计违规热力图…',
   load_demo_data: '加载示例数据…',

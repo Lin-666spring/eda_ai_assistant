@@ -214,6 +214,27 @@ class TestGetReport:
         assert "WARNING" in report
         assert "INFO" in report
 
+    def test_markdown_protocol(self, checker):
+        """2026-10-25：报告改为真 Markdown（聊天气泡按 Markdown 渲染，
+        右侧面板 formatReport 解析同一协议）—— # 标题 / ## 章节 /
+        - 条目 / “  -”子行，不再用 ==== 横幅和 • 纯文本美学。"""
+        violations = [
+            RuleViolation(
+                rule_name="去耦电容检查", description="描述文本",
+                severity=RuleSeverity.WARNING, location="U1",
+                coords=[(1.0, 2.0)], suggestion="建议文本", theory="理论文本"),
+        ]
+        report = checker.get_report(violations)
+        assert report.startswith("# PCB 设计规则检查报告")
+        assert "## 【WARNING】警告 · 1 项" in report
+        assert "- **[去耦电容检查]** 描述文本" in report
+        assert "  - 位置: U1 · 坐标: (1.00, 2.00) mm" in report
+        assert "  - 建议: 建议文本" in report
+        assert "  - 理论: 理论文本" in report
+        # 旧格式残留不允许再出现
+        assert "=" * 10 not in report
+        assert "•" not in report
+
 
 class TestCheckAllContract:
     """check_all 的输入契约与错误记账（2026-10-02 口径统一）。"""

@@ -1,6 +1,6 @@
 # EDA AI 智能助手 v0.8.0
 
-> 基于多智能体协同的 PCB 设计辅助工具 — 71条设计规则 · 24项工具 · 10家AI厂商 · 5个专业审查Agent
+> 基于多智能体协同的 PCB 设计辅助工具 — 71条设计规则 · 24项工具 · 15家AI厂商+自定义 · 5个专业审查Agent
 
 面向立创EDA用户的 AI 辅助设计软件。支持自然语言交互、多智能体协同审查、BOM智能管理、设计规则检查、供应链健康评估、VLM 视觉分析。
 
@@ -85,7 +85,7 @@ src/
 ├── ml/                       # NLU/元件分类模型训练脚本
 └── interfaces/               # EDA 适配器
 
-tests/                        # 1248 条测试（pytest 收集）
+tests/                        # 1527 条测试（pytest 收集）
 ```
 
 ## 配置
@@ -95,25 +95,34 @@ tests/                        # 1248 条测试（pytest 收集）
 | 厂商 | 默认模型 | API 协议 |
 |------|---------|---------|
 | DeepSeek | deepseek-flash | OpenAI 兼容 |
-| OpenAI | gpt-5.6-sol | OpenAI 兼容 |
-| Gemini | gemini-3.8-flash | OpenAI 兼容 |
-| Claude | claude-opus-5 | **原生 Messages API** |
-| 通义千问 | qwen3.7-max | OpenAI 兼容 |
+| OpenAI | gpt-6.1-sol | OpenAI 兼容 |
+| Gemini | gemini-4-argon | OpenAI 兼容 |
+| Claude | claude-opus-5-5 | **原生 Messages API** |
+| 通义千问 | qwen3.8-max | OpenAI 兼容 |
 | 智谱 | glm-5.3 | OpenAI 兼容 |
-| Kimi | kimi-k3 | OpenAI 兼容 |
-| 豆包 | doubao-1.5-pro-256k | OpenAI 兼容 |
-| MiniMax | MiniMax-M3 | OpenAI 兼容 |
-| 硅基流动 | deepseek-ai/DeepSeek-V4-Flash | OpenAI 兼容 (聚合) |
-| 腾讯混元 | hunyuan-5 | OpenAI 兼容 |
-| 讯飞星火 | spark-x2 | OpenAI 兼容 |
-| 百度千帆 | ernie-5.0 | OpenAI 兼容 |
-| 阶跃星辰 | step-3.5 | OpenAI 兼容 |
-| OpenRouter | openai/gpt-5.6-sol | OpenAI 兼容 (聚合) |
+| Kimi | kimi-k3.1-pro | OpenAI 兼容 |
+| 豆包 | doubao-seed-2-1-pro-260628 | OpenAI 兼容 |
+| MiniMax | MiniMax-M3.1-Flash | OpenAI 兼容 |
+| 硅基流动 | deepseek-ai/DeepSeek-V4.1-Flash | OpenAI 兼容 (聚合) |
+| 腾讯 TokenHub | hy4-preview | OpenAI 兼容 |
+| 讯飞星火 | spark-x（/x2 端点） | OpenAI 兼容 |
+| 百度千帆 | ernie-5.1 | OpenAI 兼容 |
+| 阶跃星辰 | step-5-preview | OpenAI 兼容 |
+| OpenRouter | openai/gpt-6.1-sol | OpenAI 兼容 (聚合) |
+| **自定义** | 用户填写 | OpenAI 兼容 — 任意中转/vLLM/LiteLLM/Ollama 端点 |
+| **自定义(Claude)** | 用户填写 | **原生 Messages API** — Anthropic 协议中转 |
+
+模型目录核对日期：2026-10-26（旧混元平台已于 2026-09-30 停服，迁移至
+腾讯 TokenHub，需重建 API Key）。
+
+LLM 调用策略（2026-10-25 起）：不限制输出 token（请求不带 `max_tokens`），
+只限制思考强度（`reasoning_effort=medium` / Claude 扩展思考 `budget_tokens=4096`），
+思考型模型不会再出现「思考烧光预算、正文为空」。
 
 ## 测试
 
 ```bash
-python -m pytest tests/ -q     # 1248 条测试
+python -m pytest tests/ -q     # 1527 条测试
 python -m pytest tests/ -v     # 详细输出
 ```
 

@@ -93,132 +93,170 @@ class ProviderPreset:
     brand: str = ""                             # 展示用品牌名（卡片标题）
 
 
-# 主流厂商预设 — 2026-10-13 核对（15 家）
-# 说明：模型名核对于 2026-10-13，来源为各厂商官方文档/发布记录。
+# 主流厂商预设 — 2026-10-26 核对（15 家）
+# 说明：模型名核对于 2026-10-26，来源为各厂商官方文档/发布记录/下线公告。
 #       过时与否不再靠这份表兜着：设置面板的「拉取最新模型」会直接问厂商。
 LLM_PROVIDER_PRESETS: dict[str, ProviderPreset] = {
     "deepseek": ProviderPreset(
         "deepseek", "https://api.deepseek.com/v1", "deepseek-flash",
-        "DeepSeek V4.1-Flash — 1M 上下文 / 384K 输出，V4-Pro 已并入 Flash 计费",
+        "DeepSeek V4.1-Flash — 1M 上下文 / 384K 输出（deepseek-flash 即 V4.1-Flash-1017）",
         icon="DS", brand="DeepSeek",
-        # deepseek-v4-pro 自 2026-09-14 起全部路由到 V4.1-Flash（官方公告），
-        # deepseek-v4-flash / deepseek-v4-flash-vision-exp 已退役但仍被接受。
+        # 2026-09-14「v4-pro 全部路由到 Flash」的计划因用户反弹已于约 45 小时后
+        # 撤回：v4-pro 仍独立计费在售。v4-flash 模型已退役但 id 仍被接受
+        # （由 V4.1-Flash 按 Flash 价服务）。
         models=("deepseek-flash", "deepseek-v4-pro"),
         key_url="https://platform.deepseek.com/api_keys",
     ),
     "openai": ProviderPreset(
-        "openai", "https://api.openai.com/v1", "gpt-5.6-sol",
-        "OpenAI GPT-5.6 Sol — 通用旗舰；GPT-6 Astra 更强但工具调用需 Responses API",
+        "openai", "https://api.openai.com/v1", "gpt-6.1-sol",
+        "OpenAI GPT-6.1 Sol — 主力旗舰；GPT-6 Astra 更强但工具调用需 Responses API",
         icon="OA", brand="OpenAI",
         # 默认给 Sol 而不是 Astra：Astra 走 Chat Completions 时**已移除
         # temperature/top_p/logprobs**，且 function calling 只在 Responses API 上。
-        models=("gpt-6-astra", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna"),
+        models=("gpt-6.1-sol", "gpt-6-astra", "gpt-6-sol", "gpt-6-luna"),
         key_url="https://platform.openai.com/api-keys",
         notes="gpt-6-astra 不接受 temperature，且工具调用需 Responses API",
     ),
     "qwen": ProviderPreset(
-        "qwen", "https://dashscope.aliyuncs.com/compatible-mode/v1", "qwen3.7-max",
-        "通义千问 3.7-Max — 1M 上下文，Coding Agent",
+        "qwen", "https://dashscope.aliyuncs.com/compatible-mode/v1", "qwen3.8-max",
+        "通义千问 3.8-Max — 1M 上下文，原生多模态",
         icon="QW", brand="通义千问",
-        models=("qwen3.7-max", "qwen3.7-plus"),
+        models=("qwen3.8-max", "qwen3.8-flash", "qwen3.7-plus"),
         key_url="https://bailian.console.aliyun.com/?apiKey=1",
     ),
     "glm": ProviderPreset(
         "glm", "https://open.bigmodel.cn/api/paas/v4", "glm-5.3",
         "智谱 GLM-5.3 — 编程旗舰；Flash 为多模态轻量版",
         icon="GL", brand="智谱 GLM",
-        models=("glm-5.3", "glm-5.3-flash", "glm-5.2", "glm-5.1"),
+        models=("glm-5.3", "glm-5.3-flash"),
         key_url="https://open.bigmodel.cn/usercenter/apikeys",
     ),
     "moonshot": ProviderPreset(
-        "moonshot", "https://api.moonshot.cn/v1", "kimi-k3",
-        "月之暗面 Kimi K3 — 1M 上下文 / 131K 输出",
+        "moonshot", "https://api.moonshot.cn/v1", "kimi-k3.1-pro",
+        "月之暗面 Kimi K3.1 Pro — 1M 上下文",
         icon="KM", brand="Kimi",
-        models=("kimi-k3", "kimi-k2.6"),
+        # K2 全系 2026-10-31 停新用户、12-31 全下线，不再入兜底清单。
+        models=("kimi-k3.1-pro", "kimi-k3.1-pro-highspeed", "kimi-k3"),
         key_url="https://platform.moonshot.cn/console/api-keys",
     ),
     "siliconflow": ProviderPreset(
-        "siliconflow", "https://api.siliconflow.cn/v1", "deepseek-ai/DeepSeek-V4-Flash",
+        "siliconflow", "https://api.siliconflow.cn/v1", "deepseek-ai/DeepSeek-V4.1-Flash",
         "硅基流动 — 第三方聚合，一个 Key 路由多家模型",
         icon="SF", brand="硅基流动",
-        models=("deepseek-ai/DeepSeek-V4-Flash",
-                "Qwen/Qwen3.7-Plus",
-                "Pro/Claude-Opus-4.8"),
+        models=("deepseek-ai/DeepSeek-V4.1-Flash",
+                "Qwen/Qwen3.8-27B",
+                "deepseek-ai/DeepSeek-V4-Pro"),
         key_url="https://cloud.siliconflow.cn/account/ak",
     ),
     "gemini": ProviderPreset(
-        "gemini", "https://generativelanguage.googleapis.com/v1beta/openai", "gemini-3.8-flash",
-        "Google Gemini 3.8 Flash — 2026-09 最新，走 OpenAI 兼容端点",
+        "gemini", "https://generativelanguage.googleapis.com/v1beta/openai", "gemini-4-argon",
+        "Google Gemini 4 Argon — 旗舰（1M 上下文，2026-10-13 GA）；3.8 Flash 为轻量档",
         icon="GM", brand="Gemini",
-        models=("gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"),
+        models=("gemini-4-argon", "gemini-3.8-flash"),
         key_url="https://aistudio.google.com/app/apikey",
     ),
     "claude": ProviderPreset(
-        "claude", "https://api.anthropic.com/v1/messages", "claude-opus-5",
-        "Anthropic Claude Opus 5 — 原生 Messages API（非 OpenAI 兼容）",
+        "claude", "https://api.anthropic.com/v1/messages", "claude-opus-5-5",
+        "Anthropic Claude Opus 5.5 — 原生 Messages API（非 OpenAI 兼容）",
         icon="CL", brand="Claude", protocol="anthropic",
-        # 4.x 仍可调用但已归入 Legacy；Opus 4.8 只是兜底保留。
-        models=("claude-opus-5", "claude-sonnet-5", "claude-fable-5-1",
-                "claude-haiku-4-5", "claude-opus-4-8"),
+        # Opus 5.5（2026-09-22）为当前旗舰；Fable 5.1 能力上限；
+        # Sonnet 5.5 / Haiku 5.5 为次旗舰与轻量档；Opus 5 兜底保留。
+        models=("claude-opus-5-5", "claude-fable-5-1", "claude-sonnet-5-5",
+                "claude-haiku-5-5", "claude-opus-5"),
         key_url="https://console.anthropic.com/settings/keys",
     ),
     "doubao": ProviderPreset(
-        "doubao", "https://ark.cn-beijing.volces.com/api/v3", "doubao-1.5-pro-256k",
-        "豆包 1.5 Pro — 字节跳动，256K 上下文",
+        "doubao", "https://ark.cn-beijing.volces.com/api/v3", "doubao-seed-2-1-pro-260628",
+        "豆包 Seed 2.1 Pro — 字节跳动旗舰（日期后缀为版本快照）",
         icon="DB", brand="豆包",
-        models=("doubao-1.5-pro-256k", "doubao-1.5-lite-32k"),
+        # 旧式点分 id（doubao-1.5-pro-256k 等）已失效：现行命名是
+        # 连字符 + 日期快照后缀（1.5 系列已归入「往期」）。
+        models=("doubao-seed-2-1-pro-260628", "doubao-seed-2-1-turbo-260628",
+                "doubao-seed-2-0-pro-260215"),
         key_url="https://console.volcengine.com/ark",
         notes="方舟要求用「接入点 ID (ep-xxx)」或开通后的模型名",
     ),
     "minimax": ProviderPreset(
-        "minimax", "https://api.minimax.io/v1", "MiniMax-M3",
-        "MiniMax M3 — 1M 上下文 / 128K 输出",
+        "minimax", "https://api.minimax.io/v1", "MiniMax-M3.1-Flash",
+        "MiniMax M3.1 Flash — 1M 上下文 / 128K 输出",
         icon="MM", brand="MiniMax",
-        models=("MiniMax-M3", "MiniMax-M2.7", "MiniMax-M2.5"),
+        # M2.7 / M2.5 已于 2026-10-19 停新用户、11-18 全退役（自动路由 M3.1-Flash）。
+        models=("MiniMax-M3.1-Flash", "MiniMax-M3"),
         key_url="https://platform.minimaxi.com/user-center/basic-information/interface-key",
     ),
     "hunyuan": ProviderPreset(
-        "hunyuan", "https://api.hunyuan.cloud.tencent.com/v1", "hunyuan-5",
-        "腾讯混元 5 — 混元旗舰，深度推理与长文本一体",
-        icon="HY", brand="腾讯混元",
-        models=("hunyuan-5", "hunyuan-turbo-5", "hunyuan-4.5-turbo"),
-        key_url="https://console.cloud.tencent.com/hunyuan/api-key",
+        "hunyuan", "https://tokenhub.tencentmaas.com/v1", "hy4-preview",
+        "腾讯 TokenHub — 混元旧平台 2026-09-30 停服后的新家（hy4-preview 旗舰 / hy3 正式版）",
+        icon="HY", brand="腾讯 TokenHub",
+        # 官方迁移公告：旧 api.hunyuan.cloud.tencent.com 于 2026-09-30 全面停服，
+        # 旧 hunyuan-turbo/large 等 id 全部下线（多数对应迁移到 hy3）。
+        models=("hy4-preview", "hy3"),
+        key_url="https://cloud.tencent.com/document/product/1729/131925",
+        notes="需在 TokenHub 控制台重新创建 API Key（旧混元 Key 不通用）",
     ),
     "spark": ProviderPreset(
-        "spark", "https://spark-api-open.xf-yun.com/v1", "spark-x2",
-        "讯飞星火 X2 — 中文认知旗舰，长文本与多模态",
+        "spark", "https://spark-api-open.xf-yun.com/x2", "spark-x",
+        "讯飞星火 X2 — model 参数为 spark-x，走 /x2/ 专用路径",
         icon="XF", brand="讯飞星火",
-        models=("spark-x2", "spark-x", "spark-4.0-ultra"),
+        # 官方文档：X2 的 OpenAI 兼容端点是 /x2/（非 /v1/），
+        # model 传 spark-x；历史 "x1" 传参指向 X1.5（走 /v2/）。
+        models=("spark-x",),
         key_url="https://console.xfyun.cn/services/bm3",
         notes="星火 HTTP 接口用 APIPassword 鉴权（Bearer 方式）",
     ),
     "ernie": ProviderPreset(
-        "ernie", "https://qianfan.baidubce.com/v2", "ernie-5.0",
-        "百度千帆 ERNIE 5.0 — 文心旗舰，走千帆 v2 OpenAI 兼容端点",
+        "ernie", "https://qianfan.baidubce.com/v2", "ernie-5.1",
+        "百度千帆 ERNIE 5.1 — 文心旗舰，走千帆 v2 OpenAI 兼容端点",
         icon="BD", brand="百度千帆",
-        models=("ernie-5.0", "ernie-4.5-turbo-128k", "ernie-4.5"),
+        # 4.5 系已落后两代（裸名 ernie-4.5 更是不在模型列表），不再入兜底。
+        models=("ernie-5.1", "ernie-5.0"),
         key_url="https://console.bce.baidu.com/iam/#/iam/apikey/list",
         notes="需先在千帆平台开通对应模型后方可调用",
     ),
     "step": ProviderPreset(
-        "step", "https://api.stepfun.com/v1", "step-3.5",
-        "阶跃星辰 Step 3.5 — 多模态推理旗舰",
+        "step", "https://api.stepfun.com/v1", "step-5-preview",
+        "阶跃星辰 Step 5 Preview — 1M 上下文旗舰；3.7 Flash 为稳定档",
         icon="ST", brand="阶跃星辰",
-        models=("step-3.5", "step-3", "step-2-16k"),
+        # step-3 / step-2-16k 已于 2026-07-08 下线；step-3.5 官方 id 是
+        # step-3.5-flash，已由 step-3.7-flash 取代，不再入兜底。
+        models=("step-5-preview", "step-3.7-flash"),
         key_url="https://platform.stepfun.com/interface-key",
     ),
     "openrouter": ProviderPreset(
-        "openrouter", "https://openrouter.ai/api/v1", "openai/gpt-5.6-sol",
+        "openrouter", "https://openrouter.ai/api/v1", "openai/gpt-6.1-sol",
         "OpenRouter — 海外聚合，一个 Key 路由多家旗舰模型",
         icon="OR", brand="OpenRouter",
-        models=("openai/gpt-5.6-sol", "anthropic/claude-opus-5",
-                "google/gemini-3.8-flash", "deepseek/deepseek-flash"),
+        models=("openai/gpt-6.1-sol", "anthropic/claude-opus-5-5",
+                "google/gemini-4-argon", "deepseek/deepseek-v4.1-flash-1017",
+                "openai/gpt-6-astra"),
         key_url="https://openrouter.ai/keys",
-        notes="模型名带厂商前缀，如 deepseek/deepseek-flash",
+        notes="模型名带厂商前缀，如 deepseek/deepseek-v4.1-flash-1017",
+    ),
+    # 自定义供应商（ccswitch 式，2026-10-25）：地址 / Key / 模型全部由
+    # 用户在设置面板填写，预设只声明协议。OpenAI 兼容款覆盖几乎所有
+    # 中转与自建网关（OneAPI / NewAPI / vLLM / LiteLLM / Ollama…）；
+    # Claude 原生款服务 Anthropic 协议中转（ccswitch 的主场景）。
+    # 字段留空是有意的 —— 完整性校验豁免见 tests/test_provider_catalog.py。
+    "custom": ProviderPreset(
+        "custom", "", "",
+        "自定义供应商 — 任意 OpenAI 兼容端点（中转 / vLLM / LiteLLM / Ollama…）",
+        icon="C+", brand="自定义 OpenAI 兼容",
+        notes="API 地址填到 /v1；模型名可手填，或填好地址和 Key 后点「拉取最新模型」",
+    ),
+    "custom_anthropic": ProviderPreset(
+        "custom_anthropic", "", "",
+        "自定义供应商 — Claude 原生 Messages 协议（Anthropic 中转）",
+        icon="CA", brand="自定义 Claude 原生", protocol="anthropic",
+        notes="API 地址填到 /v1 或 /v1/messages 均可；模型名手填",
     ),
 }
 
 DEFAULT_PROVIDER = "deepseek"
+
+# 自定义供应商 key 集合 —— 预设字段故意留空（地址/模型由用户填），
+# 各处「预设兜底」逻辑（config 的默认厂商回落、测试的预设完整性
+# 校验）都要识别并豁免，别把空字段回填成 deepseek 预设。
+CUSTOM_PROVIDER_KEYS = frozenset({"custom", "custom_anthropic"})
 
 
 def get_provider_preset(provider: str | None) -> ProviderPreset:

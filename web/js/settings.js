@@ -131,7 +131,10 @@ function selectProvider(key, card) {
   document.querySelectorAll('.provider-card').forEach(function(c) { c.classList.remove('selected'); });
   if (card) card.classList.add('selected');
   var p = PROVIDERS[key] || {};
-  document.getElementById('setBaseUrl').placeholder = p.base_url || '';
+  // 自定义供应商没有预设地址 —— 给个示例占位提示往哪填
+  var urlHint = (key === 'custom') ? 'https://your-api.com/v1'
+    : (key === 'custom_anthropic') ? 'https://your-relay.com/v1' : '';
+  document.getElementById('setBaseUrl').placeholder = p.base_url || urlHint;
   var link = document.getElementById('providerKeyLink');
   if (link) {
     if (p.key_url) { link.href = p.key_url; link.style.display = ''; }
@@ -159,7 +162,14 @@ function fillModelOptions(key, preferred) {
   var custom = document.createElement('option');
   custom.value = '__custom__'; custom.textContent = '自定义模型...';
   sel.appendChild(custom);
-  document.getElementById('setModelCustom').style.display = 'none';
+  // 没有可选模型的厂商（自定义供应商 / 预设无兜底清单）直接切到自由
+  // 输入，别让用户面对一个空下拉还要多点一步。
+  if (!models.length) {
+    sel.value = '__custom__';
+    document.getElementById('setModelCustom').style.display = 'block';
+  } else {
+    document.getElementById('setModelCustom').style.display = 'none';
+  }
   _syncModelSourceBadge(key);
 }
 

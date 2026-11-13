@@ -16,6 +16,7 @@ from src.agent.llm_client import (
     _extract_reply_text,
     _parse_tool_call_from_response,
     _parse_stream_line,
+    _downgrade_unsupported_params,
 )
 
 
@@ -60,13 +61,19 @@ class TestResolveProvider:
 
 class TestChatRequestBuildPayload:
     def test_basic_payload(self):
+        """默认不限制输出 token（思考型模型的预算不在本地设限）。"""
         req = ChatRequest(messages=[{"role": "user", "content": "hello"}])
         payload = req.build_payload("test-model")
         assert payload["model"] == "test-model"
         assert payload["messages"] == [{"role": "user", "content": "hello"}]
         assert payload["temperature"] == 0.7
-        assert payload["max_tokens"] == 4096
+        assert "max_tokens" not in payload
         assert payload["stream"] is False
+
+    def test_explicit_max_tokens_still_sent(self):
+        """显式传值（如连接测试的 5）仍要带上。"""
+        req = ChatRequest(messages=[], max_tokens=512)
+        assert req.build_payload("m")["max_tokens"] == 512
 
     def test_stream_payload(self):
         req = ChatRequest(messages=[], stream=True)
@@ -78,6 +85,101 @@ class TestChatRequestBuildPayload:
         payload = req.build_payload("m", tools=[{"type": "function", "function": {}}], tool_choice="auto")
         assert "tools" in payload
         assert payload["tool_choice"] == "auto"
+
+
+# ——— 思考强度注入（只限强度，不限 token）———
+
+class TestReasoningEffort:
+    def test_glm_gets_reasoning_effort(self):
+        client = LLMClient("sk-test", provider="glm", model="glm-5.3-flash")
+        payload = client._finalize_payload({"model": "m", "messages": []})
+        assert payload["reasoning_effort"] == "medium"
+
+    def test_other_providers_untouched(self):
+        client = LLMClient("sk-test", provider="deepseek", model="deepseek-flash")
+        payload = client._finalize_payload({"model": "m", "messages": []})
+        assert "reasoning_effort" not in payload
+
+    def test_finalize_does_not_mutate_caller_payload(self):
+        client = LLMClient("sk-test", provider="glm", model="glm-5.3-flash")
+        original = {"model": "m", "messages": []}
+        client._finalize_payload(original)
+        assert "reasoning_effort" not in original
+
+
+class TestReasoningEffortRejected:
+    """glm 非思考模型若拒绝 reasoning_effort，应自动去掉重试一次。"""
+
+    def _patch(self, monkeypatch, fail_first_with: str):
+        import requests
+        import src.agent.llm_client as lc
+
+        seen: list[dict] = []
+
+        class _Resp:
+            status_code = 200
+
+            def __init__(self, data):
+                self._data = data
+                self.text = ""
+
+            def json(self):
+                return self._data
+
+            def raise_for_status(self):
+                return None
+
+        class _Err(_Resp):
+            status_code = 400
+
+            def __init__(self, data, text):
+                super().__init__(data)
+                self.text = text
+
+            def raise_for_status(self):
+                err = requests.HTTPError("400 Client Error")
+                err.response = self
+                raise err
+
+        def fake_post(url, headers=None, json=None, timeout=None, stream=False):
+            seen.append(dict(json or {}))
+            if len(seen) == 1:
+                err = _Err({}, fail_first_with)
+                return err
+            return _Resp({"choices": [{"message": {"content": "ok"}}]})
+
+        monkeypatch.setattr(lc.requests, "post", fake_post)
+        return lc, seen
+
+    def test_retries_without_reasoning_effort(self, monkeypatch):
+        lc, seen = self._patch(
+            monkeypatch,
+            "Invalid request: unrecognized parameter reasoning_effort")
+        client = lc.LLMClient("sk-test", provider="glm", model="glm-old-chat")
+        assert client.chat("hi") == "ok"
+        assert len(seen) == 2
+        assert seen[0]["reasoning_effort"] == "medium"
+        assert "reasoning_effort" not in seen[1]
+        # 无关参数不被顺带删除
+        assert seen[1]["temperature"] == 0.7
+
+
+class TestDowngradeUnsupportedParams:
+    def test_strips_only_named_param(self):
+        payload = {"model": "m", "temperature": 0.7, "reasoning_effort": "medium"}
+        out = _downgrade_unsupported_params(
+            payload, "unknown parameter: reasoning_effort")
+        assert out is not None
+        assert "reasoning_effort" not in out
+        assert out["temperature"] == 0.7
+
+    def test_returns_none_when_nothing_to_drop(self):
+        payload = {"model": "m", "messages": []}
+        assert _downgrade_unsupported_params(payload, "unknown parameter: foo") is None
+
+    def test_returns_none_for_unrelated_error(self):
+        payload = {"model": "m", "temperature": 0.7}
+        assert _downgrade_unsupported_params(payload, "Incorrect API key") is None
 
 
 # ——— _extract_reply_text ———

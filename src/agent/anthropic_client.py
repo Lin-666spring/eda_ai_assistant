@@ -34,6 +34,13 @@ ANTHROPIC_VERSION = "2023-06-01"
 _RETRYABLE_STATUS = {429, 500, 502, 503, 504}
 _RETRY_DELAYS = (1.5, 4.0)
 
+# ── 思考策略（2026-10-25，对齐 llm_client「不限 token、只限思考强度」）──
+# Anthropic 协议 max_tokens 必填，不能像 OpenAI 兼容端那样整个去掉 ——
+# 「不限制」取宽裕上限即可。思考强度用扩展思考的 budget_tokens 表达；
+# 开启思考后 temperature 必须为 1（协议约束），故思考请求不带 temperature。
+_THINKING_BUDGET_TOKENS = 4096   # 思考预算 = 强度上限（协议最小值 1024）
+_MAX_OUTPUT_TOKENS = 16384       # 输出上限（协议必填；须 > 思考预算）
+
 
 class AnthropicClient:
     """Claude Messages API 客户端 — 与 LLMClient 保持统一接口"""
@@ -52,7 +59,7 @@ class AnthropicClient:
         self.base_url = (base_url or "https://api.anthropic.com/v1").rstrip("/")
         if not self.base_url.endswith("/messages"):
             self.base_url += "/messages"
-        self.model = model or "claude-opus-4-8"
+        self.model = model or "claude-opus-5-5"
         self.provider_name = provider or "claude"
         self.tool_executor = tool_executor
         self._history: list[dict] = []
@@ -82,22 +89,23 @@ class AnthropicClient:
         user_message: str,
         system_prompt: Optional[str] = None,
         temperature: float = 0.7,
-        max_tokens: int = 4096,
+        max_tokens: Optional[int] = None,
         stream: bool = False,
         use_history: bool = False,
     ) -> str:
         messages = self._build_messages(user_message, use_history)
         payload = {
             "model": self.model,
-            "max_tokens": max_tokens,
             "temperature": temperature,
             "messages": messages,
             "stream": False,
         }
+        if max_tokens is not None:
+            payload["max_tokens"] = max_tokens
         if system_prompt:
             payload["system"] = system_prompt
 
-        resp = self._api_call(payload)
+        resp = self._api_call(self._finalize_payload(payload))
         reply = self._extract_text(resp)
         self._record_turn(user_message, reply)
         return reply
@@ -106,13 +114,12 @@ class AnthropicClient:
         self,
         user_message: str,
         system_prompt: Optional[str] = None,
-        on_token: Optional[Callable[[str], None]] = None,
+        on_token: Optional[Callable[[str, None], None]] = None,
         use_history: bool = False,
     ) -> str:
         messages = self._build_messages(user_message, use_history)
         payload = {
             "model": self.model,
-            "max_tokens": 4096,
             "temperature": 0.7,
             "messages": messages,
             "stream": True,
@@ -120,7 +127,7 @@ class AnthropicClient:
         if system_prompt:
             payload["system"] = system_prompt
 
-        reply = self._api_stream(payload, on_token)
+        reply = self._api_stream(self._finalize_payload(payload), on_token)
         self._record_turn(user_message, reply)
         return reply
 
@@ -130,7 +137,7 @@ class AnthropicClient:
         image_b64: str,
         system_prompt: Optional[str] = None,
         temperature: float = 0.7,
-        max_tokens: int = 4096,
+        max_tokens: Optional[int] = None,
     ) -> str:
         # Claude 的图片格式
         if not image_b64.startswith("data:"):
@@ -159,15 +166,16 @@ class AnthropicClient:
         messages = [{"role": "user", "content": content}]
         payload = {
             "model": self.model,
-            "max_tokens": max_tokens,
             "temperature": temperature,
             "messages": messages,
             "stream": False,
         }
+        if max_tokens is not None:
+            payload["max_tokens"] = max_tokens
         if system_prompt:
             payload["system"] = system_prompt
 
-        resp = self._api_call(payload)
+        resp = self._api_call(self._finalize_payload(payload))
         reply = self._extract_text(resp)
         self._record_turn(user_message, reply)
         return reply
@@ -197,7 +205,6 @@ class AnthropicClient:
         for _ in range(max_iterations):
             payload = {
                 "model": self.model,
-                "max_tokens": 4096,
                 "temperature": 0.7,
                 "messages": messages,
                 "stream": False,
@@ -207,7 +214,7 @@ class AnthropicClient:
             if tools:
                 payload["tools"] = tools
 
-            resp = self._api_call(payload)
+            resp = self._api_call(self._finalize_payload(payload))
             stop_reason = resp.get("stop_reason", "")
 
             # 检查是否需要调用工具
@@ -329,6 +336,23 @@ class AnthropicClient:
     # ══════════════════════════════════════════
     #  内部方法
     # ══════════════════════════════════════════
+
+    def _finalize_payload(self, payload: dict) -> dict:
+        """发送前统一加工：开思考、限强度、抬输出上限。
+
+        语义：调用方**未显式给 max_tokens**（生成类请求）→ 应用完整策略
+        （thinking 预算 + 宽裕输出上限 + 去掉 temperature）；**显式给了**
+        （如连接测试的 max_tokens=5 轻量 ping）→ 原样尊重，不加强制思考。
+        function_call 不经过这里，保持轻量结构化调用的定位。
+        """
+        if payload.get("max_tokens") is not None:
+            return payload
+        payload = dict(payload)
+        payload["max_tokens"] = _MAX_OUTPUT_TOKENS
+        payload["thinking"] = {"type": "enabled", "budget_tokens": _THINKING_BUDGET_TOKENS}
+        # 扩展思考只支持 temperature=1，省略字段即默认 1（协议约束）。
+        payload.pop("temperature", None)
+        return payload
 
     def _build_messages(self, user_message: str, use_history: bool = False) -> list[dict]:
         messages = []

@@ -254,21 +254,37 @@ class DesignRuleChecker(BomRulesMixin, GeometryRulesMixin, LayoutRulesMixin):
 
 
     def get_report(self, violations):
+        """生成 Markdown 格式的检查报告。
+
+        2026-10-25：旧格式是「==== 横幅 + 2空格缩进 + •」的纯文本美学，
+        但聊天气泡按 Markdown 渲染 —— 单换行全部黏成一大段、横幅原样
+        露出，根本没法看。改为真 Markdown（标题/列表/加粗），右侧报告
+        面板 formatReport 解析同一份文本协议（`#`/`##`/`-`/`  -`）。
+        """
         if not violations:
             return "设计规则检查通过，未发现违规项。"
-        lines = ["=" * 55, "          PCB 设计规则检查报告", "=" * 55]
+        lines = ["# PCB 设计规则检查报告", ""]
         for sev in (RuleSeverity.ERROR, RuleSeverity.WARNING, RuleSeverity.INFO):
             items = [v for v in violations if v.severity == sev]
-            if not items: continue
-            mark = {"error": "[错误]", "warning": "[警告]", "info": "[提示]"}[sev.value]
-            lines.append(f"\n【{sev.value.upper()}】{mark} {len(items)} 项")
+            if not items:
+                continue
+            mark = {"error": "错误", "warning": "警告", "info": "提示"}[sev.value]
+            lines.append(f"## 【{sev.value.upper()}】{mark} · {len(items)} 项")
+            lines.append("")
             for v in items:
-                lines.append(f"  • [{v.rule_name}] {v.description}")
-                if v.location: lines.append(f"    位置: {v.location}")
+                lines.append(f"- **[{v.rule_name}]** {v.description}")
+                # 位置与坐标并成一行 —— 面板/气泡里都少占一行
+                loc_parts = []
+                if v.location:
+                    loc_parts.append(f"位置: {v.location}")
                 if v.coords:
                     pts = ", ".join(f"({x:.2f}, {y:.2f})" for x, y in v.coords)
-                    lines.append(f"    坐标: {pts} mm")
-                if v.suggestion: lines.append(f"    建议: {v.suggestion}")
-                if v.theory: lines.append(f"    理论: {v.theory}")
-        lines.append("\n" + "=" * 55)
-        return "\n".join(lines)
+                    loc_parts.append(f"坐标: {pts} mm")
+                if loc_parts:
+                    lines.append("  - " + " · ".join(loc_parts))
+                if v.suggestion:
+                    lines.append(f"  - 建议: {v.suggestion}")
+                if v.theory:
+                    lines.append(f"  - 理论: {v.theory}")
+            lines.append("")
+        return "\n".join(lines).rstrip() + "\n"

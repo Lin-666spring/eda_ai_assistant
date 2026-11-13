@@ -204,7 +204,8 @@
     <!-- 输入行 -->
     <div class="input-row">
       <input type="file" id="imageFileInput" accept="image/*" style="display:none" onchange="onImageFileSelected(this)">
-      <button class="img-btn" onclick="document.getElementById('imageFileInput').click()" title="添加图片 (可 Ctrl+V 粘贴)">
+      <input type="file" id="anyFileInput" accept=".csv,.xlsx,.xls,.json,.epro,.epro2,image/*" style="display:none" onchange="onAnyFileSelected(this)">
+      <button class="img-btn" onclick="document.getElementById('anyFileInput').click()" title="导入文件 — 自动识别 BOM / 坐标 / PCB 工程 / 图片">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
       </button>
       <textarea id="chatInput" placeholder="输入审查指令或问题... (Enter 发送, Shift+Enter 换行)" rows="1" autofocus></textarea>

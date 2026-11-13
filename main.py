@@ -198,6 +198,22 @@ def import_project_file(name: str, b64: str) -> dict:
 
 
 @eel.expose
+def import_any_file(name: str, b64: str) -> dict:
+    """通用文件导入（输入栏「+」）—— 后端识别类型并分发。
+
+    图片在前端按 MIME 本地拦截（视觉分析流程），走到这里的都是
+    BOM / 坐标 / PCB / 立创工程；识别与分发逻辑在
+    AppController.import_auto（扩展名 + 表头特征）。
+    """
+    try:
+        path = _write_temp(name, b64)
+        return get_controller().import_auto(path)
+    except Exception as e:
+        logger.exception("import_any_file failed")
+        return {"ok": False, "kind": "unknown", "msg": str(e), "items": []}
+
+
+@eel.expose
 def import_pcb_file(name: str, b64: str) -> dict:
     """导入 PCB 文件（.json / .epro / .epro2）"""
     try:

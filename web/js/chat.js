@@ -288,7 +288,12 @@ function appendBubble(type, text) {
 function renderMarkdown(text) {
   if (!text) return '';
   // Strip raw HTML to prevent XSS, then parse markdown
-  const safe = String(text).replace(/<[^>]*>/g, '');
+  let safe = String(text).replace(/<[^>]*>/g, '');
+  // 2026-10-25：marked 的删除线扩展接受单个 ~ —— 报告里的数值范围
+  // （0.3~0.5V、±2~15kV）和 AI 回复的中文语气符会被成对匹配渲染成
+  // <del> 删除线，看起来像保留了删改痕迹。先保护成对 ~~，再转义落单
+  // 的 ~；成对 ~~ 是刻意的删除线语义，保留。
+  safe = safe.replace(/~~/g, '\u0000').replace(/~/g, '\\~').replace(/\u0000/g, '~~');
   let html;
   try {
     html = marked.parse(safe);
@@ -533,10 +538,54 @@ function formatReport(text) {
   const lines = text.split('\n');
   let html = '';
   let inSection = false;
+  let mdMode = false;  // 见过 #/## 后进入 Markdown 协议，其余行按旧纯文本解析
   const sevClass = { 'ERROR': 'rp-error', 'WARNING': 'rp-warning', 'INFO': 'rp-info' };
+  // 子行（位置/坐标/建议/理论）→ 展示类名。旧版曾把「坐标:」落在三个
+  // 分支之外被静默丢弃（2026-10-25 修复）；新格式后端已把位置与坐标
+  // 并成一行，坐标兜底分支保留。
+  const subClass = (sub) => {
+    if (sub.startsWith('位置:') || sub.startsWith('坐标:')) return 'rp-sub rp-loc';
+    if (sub.startsWith('建议:')) return 'rp-sub rp-sug';
+    if (sub.startsWith('理论:')) return 'rp-sub rp-theory';
+    return 'rp-sub';
+  };
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
+
+    // ── Markdown 报告协议（2026-10-25 起，DRC 报告）：# 标题 / ## 章节 /
+    //    - 条目 / “  -” 子行，与聊天气泡的 marked 渲染共用同一份文本。
+    //    结构只由 ## 开闭，空行不参与分节。
+    if (/^#\s+/.test(line) && !/^##/.test(line)) {
+      mdMode = true;
+      html += `<div class="rp-title">${escapeHtml(line.replace(/^#\s+/, ''))}</div>`;
+      continue;
+    }
+    if (/^##\s+/.test(line)) {
+      mdMode = true;
+      if (inSection) html += '</div>';
+      const secMatch = line.match(/【(\w+)】/);
+      const sev = secMatch ? (sevClass[secMatch[1].toUpperCase()] || '') : '';
+      html += `<div class="rp-section ${sev}"><div class="rp-section-head">${escapeHtml(line.replace(/^##\s+/, ''))}</div>`;
+      inSection = true;
+      continue;
+    }
+    if (mdMode) {
+      if (/^- /.test(line)) {
+        html += `<div class="rp-item">${escapeHtml(line.replace(/^- /, '').replace(/\*\*/g, ''))}</div>`;
+        continue;
+      }
+      if (/^ {2}- /.test(line)) {
+        const sub = line.replace(/^ {2}- /, '');
+        html += `<div class="${subClass(sub)}">${escapeHtml(sub)}</div>`;
+        continue;
+      }
+      if (line.trim() === '') continue;
+      html += `<div class="rp-line">${escapeHtml(line)}</div>`;
+      continue;
+    }
+
+    // ── 旧纯文本协议（BOM 校验 / BOM 健康 / 位号查重等，兼容保留）──
     if (/^={10,}/.test(line) && i < 2) continue;
     if (line.includes('设计规则检查报告') || line.includes('BOM 健康检查报告') ||
         line.includes('BOM 合并报告') || line.includes('封装校验') ||
@@ -549,18 +598,17 @@ function formatReport(text) {
     const secMatch = line.match(/【(\w+)】(.+)/);
     if (secMatch) {
       const sev = sevClass[secMatch[1].toUpperCase()] || '';
+      if (inSection) html += '</div>';
       html += `<div class="rp-section ${sev}"><div class="rp-section-head">${escapeHtml(line.trim())}</div>`;
-      inSection = true; continue;
+      inSection = true;
+      continue;
     }
     if (inSection && line.startsWith('  •')) {
       html += `<div class="rp-item">${escapeHtml(line.replace(/^  •\s*/, ''))}</div>`;
       continue;
     }
     if (inSection && /^\s{4,}/.test(line)) {
-      const sub = line.trim();
-      if (sub.startsWith('位置:')) html += `<div class="rp-sub rp-loc">${escapeHtml(sub)}</div>`;
-      else if (sub.startsWith('建议:')) html += `<div class="rp-sub rp-sug">${escapeHtml(sub)}</div>`;
-      else if (sub.startsWith('理论:')) html += `<div class="rp-sub rp-theory">${escapeHtml(sub)}</div>`;
+      html += `<div class="${subClass(line.trim())}">${escapeHtml(line.trim())}</div>`;
       continue;
     }
     if (line.trim() === '' && inSection) { html += '</div>'; inSection = false; continue; }

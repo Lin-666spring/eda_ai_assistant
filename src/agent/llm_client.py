@@ -61,7 +61,13 @@ class ChatRequest:
     """一次对话请求的参数对象"""
     messages: list[dict]
     temperature: float = 0.7
-    max_tokens: int = 4096
+    # None = 不限制输出 token（不传该字段，由服务端按模型上限放开）。
+    # 思考型模型的 reasoning 与正文共享输出预算：本地再设小上限会出现
+    # 「思考烧光预算、正文为空」（2026-10-25 pcb_analysis 空回复根因：
+    # glm-5.3-flash 对 8000 字符 PCB repr 思考 4095 token 顶格，
+    # finish_reason=length 且 content=""，全程无异常）。思考时长改由
+    # reasoning_effort 限制，见 _REASONING_EFFORT。
+    max_tokens: Optional[int] = None
     stream: bool = False
 
     def build_payload(self, model: str, **extra_fields) -> dict:
@@ -70,9 +76,10 @@ class ChatRequest:
             "model": model,
             "messages": self.messages,
             "temperature": self.temperature,
-            "max_tokens": self.max_tokens,
             "stream": self.stream,
         }
+        if self.max_tokens is not None:
+            base["max_tokens"] = self.max_tokens
         base.update(extra_fields)
         return base
 
@@ -133,10 +140,26 @@ def _strip_sampling_params(payload: dict) -> dict:
     return {k: v for k, v in payload.items() if k not in _SAMPLING_KEYS}
 
 
+# ── 思考强度（reasoning effort）──
+# 策略（2026-10-25）：不对 token 数做限制（payload 不带 max_tokens），
+# 只限制思考强度。实测智谱 glm-5.3-flash 接受 OpenAI 风格 reasoning_effort：
+#   low    → 思考几乎归零（近似关思考，违背「保留思考」的意图）
+#   medium → 思考照常但封顶（真实 PCB 分析：1241 思考 token + 3453 字
+#            正文，finish=stop），故取 medium。
+# 白名单口径（2026-10-25 实测）：glm 生效；openai / openrouter 是
+# 官方文档明确支持的同名参数；custom（自定义 OpenAI 兼容供应商）一并
+# 注入，端点不认识时由 _open 的 400 降级重试自动去掉。
+# 实测排除：qwen 接受该参数但完全无视（low 档思考量 2100 vs 无参数
+# 1964，没有压低）；deepseek Key 失效无法验证，均不加入。
+_REASONING_EFFORT = "medium"
+_REASONING_EFFORT_PROVIDERS = {"glm", "openai", "openrouter", "custom"}
+
+
 def _looks_like_unsupported_param(error_text: str) -> bool:
-    """判断 400 报错是不是「不支持采样参数」引起的。"""
+    """判断 400 报错是不是「不支持采样/思考强度参数」引起的。"""
     text = (error_text or "").lower()
-    if not any(k in text for k in ("temperature", "top_p", "sampling", "logprobs")):
+    if not any(k in text for k in (
+            "temperature", "top_p", "sampling", "logprobs", "reasoning_effort")):
         return False
     return any(
         marker in text
@@ -144,6 +167,23 @@ def _looks_like_unsupported_param(error_text: str) -> bool:
                        "unrecognized", "unknown parameter", "extra fields",
                        "invalid", "removed")
     )
+
+
+def _downgrade_unsupported_params(payload: dict, error_text: str) -> Optional[dict]:
+    """按 400 报错指向去掉可降级参数（采样参数 / reasoning_effort）。
+
+    返回去除后的 payload；报错与可降级参数无关、或报错提到的参数本就
+    不在 payload 里时返回 None（不重试）。只删报错点名的参数，避免
+    「因 temperature 400 却顺带丢掉 reasoning_effort」。
+    """
+    if not _looks_like_unsupported_param(error_text):
+        return None
+    text = (error_text or "").lower()
+    drop = [k for k in (*_SAMPLING_KEYS, "reasoning_effort")
+            if k in payload and k in text]
+    if not drop:
+        return None
+    return {k: v for k, v in payload.items() if k not in drop}
 
 
 def _safe_response_text(error: Exception) -> str:
@@ -215,7 +255,7 @@ class LLMClient:
         user_message: str,
         system_prompt: Optional[str] = None,
         temperature: float = 0.7,
-        max_tokens: int = 4096,
+        max_tokens: Optional[int] = None,
         stream: bool = False,
         use_history: bool = False,
     ) -> str:
@@ -233,7 +273,7 @@ class LLMClient:
         user_message: str,
         system_prompt: Optional[str] = None,
         temperature: float = 0.7,
-        max_tokens: int = 4096,
+        max_tokens: Optional[int] = None,
     ) -> str:
         """带历史的多轮对话"""
         request = self._prepare_request(
@@ -265,7 +305,7 @@ class LLMClient:
         image_b64: str,
         system_prompt: Optional[str] = None,
         temperature: float = 0.7,
-        max_tokens: int = 4096,
+        max_tokens: Optional[int] = None,
     ) -> str:
         """多模态对话 — 发送文本 + 图片给视觉 LLM
 
@@ -287,7 +327,7 @@ class LLMClient:
         image_b64: str,
         system_prompt: Optional[str] = None,
         temperature: float = 0.7,
-        max_tokens: int = 4096,
+        max_tokens: Optional[int] = None,
     ) -> ChatRequest:
         """构建多模态请求 — content 数组格式"""
         # 确保 image 是完整的 data URI
@@ -443,7 +483,6 @@ class LLMClient:
             "model": self.model,
             "messages": messages,
             "temperature": 0.7,
-            "max_tokens": 4096,
             "stream": False,
             "tools": tools,
             "tool_choice": "auto",
@@ -474,7 +513,7 @@ class LLMClient:
         user_message: str,
         system_prompt: Optional[str] = None,
         temperature: float = 0.7,
-        max_tokens: int = 4096,
+        max_tokens: Optional[int] = None,
         stream: bool = False,
         use_history: bool = False,
     ) -> ChatRequest:
@@ -520,9 +559,21 @@ class LLMClient:
 
     # ── 内部：HTTP ──
 
+    def _finalize_payload(self, payload: dict) -> dict:
+        """发送前最后一道加工：注入思考强度限制（只限强度，不限 token）。
+
+        所有请求（chat / stream / Agent Loop / function_call / 多模态）
+        都经过 _post / _post_stream_lines，在这里统一注入即可全覆盖。
+        未验证支持的厂商原样返回，避免无谓 400。
+        """
+        if self.provider_name.lower() in _REASONING_EFFORT_PROVIDERS:
+            payload = dict(payload)
+            payload.setdefault("reasoning_effort", _REASONING_EFFORT)
+        return payload
+
     def _post(self, payload: dict) -> dict:
         """发送 POST 请求，返回解析后的 JSON"""
-        data = self._open(payload).json()
+        data = self._open(self._finalize_payload(payload)).json()
         _record_usage(data.get("usage"))
         return data
 
@@ -551,14 +602,14 @@ class LLMClient:
                     time.sleep(_RETRY_DELAYS[attempt])
                     continue
                 detail = _safe_response_text(error)
-                if _looks_like_unsupported_param(detail) and any(
-                        k in payload for k in _SAMPLING_KEYS):
+                retry_payload = _downgrade_unsupported_params(payload, detail)
+                if retry_payload is not None:
                     logger.warning(
-                        "模型 %s 拒绝采样参数，去掉 %s 后重试一次",
-                        self.model, list(_SAMPLING_KEYS),
+                        "模型 %s 拒绝参数（%s…），去掉后重试一次",
+                        self.model, detail[:80],
                     )
                     retry = requests.post(
-                        url, headers=headers, json=_strip_sampling_params(payload),
+                        url, headers=headers, json=retry_payload,
                         timeout=120, stream=stream,
                     )
                     retry.raise_for_status()
@@ -571,7 +622,7 @@ class LLMClient:
 
     def _post_stream_lines(self, request: ChatRequest) -> Generator[str, None, None]:
         """发送流式 POST 请求，逐行 yield"""
-        payload = request.build_payload(self.model)
+        payload = self._finalize_payload(request.build_payload(self.model))
         resp = self._open(payload, stream=True)
         for raw_line in resp.iter_lines():
             if raw_line:

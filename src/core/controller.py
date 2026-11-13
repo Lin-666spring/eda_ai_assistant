@@ -19,6 +19,7 @@ from typing import Callable, Optional
 from src.agent.llm_client import LLMClient, DEFAULT_PROVIDER, resolve_provider
 from src.agent.prompt_templates import PromptTemplates
 from src.agent.router import LLMRouter, TaskIntent
+from src.constants import CUSTOM_PROVIDER_KEYS, get_provider_preset
 from src.bom.checker import BOMDuplicateChecker
 from src.bom.merger import BOMMerger
 from src.bom.parser import BOMItem, BOMParser
@@ -38,6 +39,27 @@ logger = logging.getLogger(__name__)
 
 def _is_key_usable(key: Optional[str]) -> bool:
     return bool(key and key not in ("", "your_api_key_here", "sk-"))
+
+
+def _bom_items_payload(ctrl) -> list[dict]:
+    """BOM 表格载荷 —— 与 Eel import_bom_file / import_project_file 同形，
+    供 import_auto 统一返回（序列化实现复用 settings_facade）。"""
+    from src.settings_facade import bom_items
+    return bom_items(ctrl)
+
+
+def _pcb_info_payload(pcb) -> dict:
+    """PCB 概要载荷 —— 与 Eel import_pcb_file / import_project_file 同形。"""
+    if not pcb:
+        return {}
+    return {
+        "format": pcb.format,
+        "net_count": pcb.net_count,
+        "trace_count": pcb.trace_count,
+        "via_count": pcb.via_count,
+        "pour_count": len(pcb.copper_pours),
+        "layers": pcb.layers,
+    }
 
 
 def default_output_dir() -> Path:
@@ -94,12 +116,19 @@ class AppController:
     @staticmethod
     def _create_llm_client(api_key: str, base_url: str, model: str, provider: str,
                             tool_executor=None) -> Optional[LLMClient]:
-        """工厂方法：根据 provider 创建对应的客户端
+        """工厂方法：按预设协议创建客户端，自定义供应商校验必填项。
 
-        Claude 使用 Anthropic 原生 Messages API（非 OpenAI 兼容），
-        其余厂商使用 OpenAI 兼容的 LLMClient。
+        协议分支由 ProviderPreset.protocol 驱动 —— claude 与 custom_anthropic
+        （ccswitch 式自定义中转，2026-10-25）都走 Anthropic 原生 Messages
+        API，其余走 OpenAI 兼容 LLMClient，不再硬编码厂商名。
+        自定义供应商没填 API 地址时返回 None：空 URL 的客户端只会在请求期
+        炸 MissingSchema，提前拦下保持 agent=None，用户能得到
+        「需要 AI 支持」的明确引导而不是玄学报错。
         """
-        if provider == "claude":
+        if provider in CUSTOM_PROVIDER_KEYS and not (base_url or "").strip():
+            logger.warning("自定义供应商 %s 未填写 API 地址，LLM 客户端未创建", provider)
+            return None
+        if get_provider_preset(provider).protocol == "anthropic":
             from src.agent.anthropic_client import AnthropicClient
             return AnthropicClient(
                 api_key=api_key,
@@ -108,14 +137,13 @@ class AppController:
                 provider=provider,
                 tool_executor=tool_executor,
             )
-        else:
-            return LLMClient(
-                api_key=api_key,
-                base_url=base_url or None,
-                model=model or None,
-                provider=provider,
-                tool_executor=tool_executor,
-            )
+        return LLMClient(
+            api_key=api_key,
+            base_url=base_url or None,
+            model=model or None,
+            provider=provider,
+            tool_executor=tool_executor,
+        )
 
     def __init__(self, api_key: Optional[str] = None):
         effective_key = api_key or config.llm.api_key
@@ -148,6 +176,9 @@ class AppController:
                 api_key, base_url or "", model or "", provider,
                 self._dispatch_operation,
             )
+        else:
+            self.agent = None
+        if self.agent is not None:
             self.router = LLMRouter.from_config(api_key)
             # config.llm 是 src.config 导入时读一次 settings.json 的缓存，
             # 此后永不更新 —— get_llm_config（Eel）/ GET /llm/config（REST）
@@ -158,7 +189,8 @@ class AppController:
             config.llm.base_url = self.agent.base_url
             config.llm.model = self.agent.model
         else:
-            self.agent = None
+            # Key 不可用，或自定义供应商缺 API 地址被工厂拦下 —— 都按
+            # 未配置处理，避免在 None 上解引用（2026-10-25 custom 守卫引入）。
             self.router = None
             # 没建客户端也回写：按厂商预设解析空缺，口径与 LLMClient 一致
             resolved_url, resolved_model = resolve_provider(provider, base_url, model)
@@ -291,6 +323,108 @@ class AppController:
         n = len(self.context.positions)
         logger.info("Positions loaded: %s (%d entries)", name, n)
         return n, f" 已加载坐标: {name}\n共 {n} 个位号坐标"
+
+    # ── 通用导入：扩展名分发 + 表格内容识别（2026-10-25）──
+
+    def import_auto(self, file_path: str) -> dict:
+        """通用文件导入：内部识别类型，分发到对应加载器。
+
+        输入栏「+」的统一入口（Eel `import_any_file` 薄委托）。识别规则：
+        - .epro2 → 立创 V3 工程（BOM + PCB 一次到位）
+        - .json / .epro → PCB 布局
+        - .csv / .xlsx / .xls → 表头特征识别坐标文件 vs BOM
+        - 图片由前端按 MIME 本地拦截（视觉分析流程），不会走到这里
+
+        Returns:
+            ``{ok, kind, count, msg, items?, pcb?}``，
+            kind ∈ ``project | pcb | bom | pos | unknown``。
+        """
+        suffix = Path(file_path).suffix.lower()
+        try:
+            if suffix == ".epro2":
+                count, msg = self.load_project(file_path)
+                return {
+                    "ok": True, "kind": "project", "count": count, "msg": msg,
+                    "items": _bom_items_payload(self),
+                    "pcb": _pcb_info_payload(self.context.pcb_data),
+                }
+            if suffix in (".json", ".epro"):
+                count, msg = self.load_pcb(file_path)
+                return {
+                    "ok": True, "kind": "pcb", "count": count, "msg": msg,
+                    "pcb": _pcb_info_payload(self.context.pcb_data),
+                }
+            if suffix in (".csv", ".xlsx", ".xls"):
+                kind = self._sniff_table_kind(file_path)
+                if kind == "positions":
+                    count, msg = self.load_positions(file_path)
+                    return {"ok": True, "kind": "pos", "count": count, "msg": msg}
+                if kind == "bom":
+                    count, msg = self.load_bom(file_path)
+                    return {
+                        "ok": True, "kind": "bom", "count": count, "msg": msg,
+                        "items": _bom_items_payload(self),
+                    }
+                return {
+                    "ok": False, "kind": "unknown",
+                    "msg": (
+                        f" 无法识别「{Path(file_path).name}」的表格类型。\n\n"
+                        "坐标文件需含 X/Y 坐标列（Mid X/Mid Y）及 旋转/层 列；"
+                        "BOM 需含 位号（Designator）及 参数/数量 等物料列。"
+                    ),
+                }
+            return {
+                "ok": False, "kind": "unknown",
+                "msg": (
+                    f" 不支持导入「.{suffix.lstrip('.')}」格式的文件。\n\n"
+                    "支持的类型：BOM（.csv/.xlsx/.xls）· 坐标文件（.csv）· "
+                    "PCB（.json/.epro）· 立创工程（.epro2）· 图片（png/jpg…）"
+                ),
+            }
+        except Exception as exc:
+            logger.exception("import_auto failed: %s", file_path)
+            return {"ok": False, "kind": "unknown", "msg": f" 导入失败: {exc}"}
+
+    @staticmethod
+    def _sniff_table_kind(path: str) -> str:
+        """识别 csv/xlsx 表格是坐标文件（Pick & Place）还是 BOM。
+
+        两类文件都可能带 位号/Designator/封装 列，不能靠它们区分；
+        判别特征（与 LCEDAAdapter.get_positions 的列名口径一致）：
+        - 坐标文件：同时出现 X 列与 Y 列，且带 旋转(Rotation) 或 层(Layer)
+        - BOM：有位号列，且带 参数/数量/封装/型号 等物料列
+        """
+        suffix = Path(path).suffix.lower()
+        header: list[str] = []
+        try:
+            if suffix == ".csv":
+                import csv as _csv
+                with open(path, "r", encoding="utf-8-sig", errors="replace") as f:
+                    for row in _csv.reader(f):
+                        header = [str(c).strip() for c in row]
+                        break
+            else:
+                import pandas as pd
+                df = pd.read_excel(path, header=None, nrows=1)
+                if len(df):
+                    header = [str(c).strip() for c in df.iloc[0].tolist()]
+        except Exception:
+            return "unknown"
+        if not any(header):
+            return "unknown"
+        cols = [c.lower() for c in header if c]
+
+        def _any(*keywords: str) -> bool:
+            return any(kw in c for c in cols for kw in keywords)
+
+        if (_any("x") and _any("y")
+                and (_any("rotation", "旋转") or _any("layer", "层"))):
+            return "positions"
+        if _any("位号", "designator", "reference", "编号") and _any(
+                "参数", "value", "数量", "quantity", "qty",
+                "封装", "package", "footprint", "型号", "描述", "comment"):
+            return "bom"
+        return "unknown"
 
     def load_pcb(self, file_path: str) -> tuple[int, str]:
         """Parse a PCB layout file, populate context, return (net_count, message)."""

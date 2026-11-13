@@ -16,7 +16,8 @@ from pathlib import Path
 from typing import Optional
 
 from .constants import (
-    AGENT, GUI, LLM_PROVIDER_PRESETS, DEFAULT_PROVIDER, app_home,
+    AGENT, GUI, LLM_PROVIDER_PRESETS, DEFAULT_PROVIDER, CUSTOM_PROVIDER_KEYS,
+    app_home,
 )
 
 # 尝试加载 .env 文件
@@ -119,10 +120,12 @@ class LLMConfig:
                 object.__setattr__(self, "base_url", preset.base_url)
             if not self.model:
                 object.__setattr__(self, "model", preset.default_model)
-        # 最终兜底
-        if not self.base_url:
+        # 最终兜底 —— 自定义供应商（ccswitch 式）例外：地址/模型由用户
+        # 填写、预设故意留空，回落成 deepseek 预设会把请求发去错误端点；
+        # 保持空串，由 _create_llm_client 拦下未填地址的配置。
+        if not self.base_url and self.provider not in CUSTOM_PROVIDER_KEYS:
             object.__setattr__(self, "base_url", AGENT.DEFAULT_BASE_URL)
-        if not self.model:
+        if not self.model and self.provider not in CUSTOM_PROVIDER_KEYS:
             object.__setattr__(self, "model", AGENT.DEFAULT_MODEL)
 
     @property
