@@ -1,0 +1,45 @@
+{
+  "model_type": "rbt3-onnx",
+  "base": "hfl/rbt3",
+  "precision": "fp16",
+  "export_info": {
+    "precision": "fp16",
+    "fused": true,
+    "size_mb": 77.0
+  },
+  "labels": [
+    "TEXT_CHAT",
+    "BOM_ANALYSIS",
+    "BOM_HEALTH",
+    "RULE_CHECK",
+    "PCB_ANALYSIS",
+    "CODE_RULE_GEN",
+    "REPORT_GEN",
+    "COMPONENT_LOOKUP",
+    "VISUAL",
+    "LOCAL_ONLY"
+  ],
+  "max_len": 32,
+  "temperature": 0.96,
+  "tokenizer": {
+    "type": "bert-wordpiece",
+    "lowercase": true,
+    "pad_token": "[PAD]",
+    "pad_id": 0
+  },
+  "inputs": [
+    "input_ids",
+    "attention_mask",
+    "token_type_ids"
+  ],
+  "output": "logits",
+  "exported_at": "2026-11-13T10:46:13.959751",
+  "val_acc": 0.9108,
+  "eval_acc": 0.9464,
+  "onnx_parity": {
+    "n_samples": 269,
+    "argmax_agreement": 1.0,
+    "max_prob_diff": 0.002002,
+    "precision": "fp16"
+  }
+}

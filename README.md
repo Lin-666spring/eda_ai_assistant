@@ -56,7 +56,9 @@ web/                          # Eel 前端（Cherry Studio 设计系统）
 
 src/
 ├── agent/                    # AI 引擎
-│   ├── nlu_engine.py         # 10 意图语义分类 (embedding + 关键词)
+│   ├── nlu_engine.py         # 10 意图语义分类；本地降级链 BERT ONNX 主 →
+│   │                         #   char-SVC 后备(torch-free) → embedding+关键词
+│   │                         #   （a13 批起 TextCNN 退役不加载，产物留档 data/intent_model.pt）
 │   ├── router.py             # 多 LLM 路由 (10 类意图)
 │   ├── llm_client.py         # OpenAI 兼容 LLM 客户端
 │   ├── anthropic_client.py   # Claude 原生 Messages API 客户端
@@ -82,10 +84,12 @@ src/
 ├── rag/                      # ChromaDB 知识库
 ├── html_bom/                 # HTML BOM 生成
 ├── api/                      # FastAPI 服务（Eel 之外的 REST 通道）
-├── ml/                       # NLU/元件分类模型训练脚本
+├── ml/                       # NLU/元件分类模型训练脚本 + 运行时推理封装
+│   │                         #   （intent_bert.py=ONNX 运行时 / svc_predictor.py=
+│   │                         #   char-SVC 运行时，均 torch-free，按文件路径载入）
 └── interfaces/               # EDA 适配器
 
-tests/                        # 1527 条测试（pytest 收集）
+tests/                        # 1596 条测试（pytest 收集）
 ```
 
 ## 配置

@@ -197,6 +197,16 @@ class NLUConfig:
       同时满足两目标的阈值，默认保持 True。
     - compound_split_enabled: 复合句分句兜底开关（先…然后/再/接着/之后 等
       双动作连接词输入先分句逐句分类，多意图按序返回子任务识别结果）。
+    - intent_confidence_gate_svc: char-SVC 后备路径专用置信门阈值（a13-B 批
+      2026-11-14，BERT 主路径 0.98 不动）。SVC decision_function 非概率，
+      NLUEngine 侧按 margin 归一 conf=sigmoid(margin/tau=0.4)（尺度依据见
+      nlu_engine.SVC_MARGIN_SCALE_TAU 注）后 0.98 语义不可沿用——真实管线
+      量化（experiment_results/a13_intent_2026_11_14/engineering/
+      svc_gate_curve.json，eval112+压力四组）：T=0.98 误拦 7/96=7.29% 违约
+      <3% 约束，且压力集带内错误 0 被拦（4 条全部带关键词佐证或 conf>=0.9
+      直通，门窗口 [0.9,T) 内无错误可拦）；T 每升一档只净增误拦（0.93 起
+      2/96=2.08%），故取 0.90=引擎 OOD 压回边界：控制器层门对 SVC 路径
+      不再加拦（eval 误拦 0/96），风险控制由引擎 OOD 压回 + 佐证规则承担。
     """
 
     intent_confidence_gate_enabled: bool = field(
@@ -210,6 +220,10 @@ class NLUConfig:
     )
     compound_split_enabled: bool = field(
         default_factory=lambda: _env("NLU_COMPOUND_SPLIT", "1") == "1"
+    )
+    intent_confidence_gate_svc: float = field(
+        default_factory=lambda: float(
+            _env("NLU_CONFIDENCE_GATE_THRESHOLD_SVC", "0.90"))
     )
 
 

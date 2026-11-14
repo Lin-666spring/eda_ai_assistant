@@ -287,13 +287,15 @@ HIGH_CONFIDENCE = 0.70
 MEDIUM_CONFIDENCE = 0.40
 LOW_CONFIDENCE_FLOOR = 0.15
 
-# ── 本地模型路径（相对于项目根目录）──
-# 2026-10-14 BERT 批：意图底座优先 rbt3 ONNX（data/models/intent_bert/），
-# 产物缺失或运行时依赖（onnxruntime/tokenizers）不可用时回退 TextCNN
-# （data/intent_model.pt，保留作兜底），都没有才走 embedding+关键词。
-_BERT_MODEL_DIR = "data/models/intent_bert"
-_LOCAL_MODEL_PATH = "data/intent_model.pt"
-_LOCAL_VOCAB_PATH = "data/vocab.json"
+# ── 本地模型路径（相对 data 目录，frozen-aware 见 _ml_data_dir）──
+# 2026-10-14 BERT 批：意图底座优先 rbt3 ONNX（data/models/intent_bert/）。
+# 2026-11-14 a13 批：降级链改为「BERT ONNX 主 → char-SVC 后备(torch-free)
+# → embedding+关键词」。TextCNN（data/intent_model.pt，torch）正式退役、
+# 代码不再加载（a12 五集判定淘汰：char-SVC 0胜1平4负且 TextCNN 依赖 torch
+# 触碰「torch 不进 exe」红线 + a13 工程落地；产物三件留档不删可回滚，
+# 退役口径与延迟数字见 docs/意图模型链_a13_2026-11-14.md、README）。
+_BERT_MODEL_DIR = os.path.join("models", "intent_bert")
+_SVC_MODEL_DIR = os.path.join("models", "intent_svc")
 
 
 def _ml_data_dir() -> str:
@@ -319,6 +321,101 @@ def _ml_data_dir() -> str:
 _LOCAL_MODEL_LOCK = threading.Lock()
 
 
+def _ml_module_dir():
+    """src/ml 源码模块目录（frozen-aware，与 _ml_data_dir 同款口径）。
+
+    打包版 src 整树随包（eda_ai_assistant.spec datas ('src', 'src')），
+    _MEIPASS/src/ml/<mod>.py 以源文件形态在场，可被 importlib 按路径载入。
+    """
+    import sys
+    from pathlib import Path
+
+    root = getattr(sys, "_MEIPASS", None)
+    if root:
+        return Path(root) / "src" / "ml"
+    return Path(__file__).resolve().parents[1] / "ml"
+
+
+def _load_ml_module_by_path(module_name: str):
+    """按文件路径 importlib 载入 src/ml/<module_name>.py（torch 隔离纪律）。
+
+    a13 A 路实测：经 ``import src.ml.xxx`` 包路径导入会先执行
+    src/ml/__init__.py，其 ``from .intent_classifier import ...`` 在模块顶层
+    拉 torch——torch-less 运行时（exe，torch 不进包）里连 BERT 都会被连带
+    拖死（a13 前的既存缺陷，本批收口）。运行时加载一律走本 helper：
+    spec_from_file_location 不触发父包 __init__。回归测试
+    tests/test_nlu_fallback_chain.py 以纯净子进程断言 sys.modules 无 torch。
+    """
+    import importlib.util
+    import sys
+
+    path = _ml_module_dir() / f"{module_name}.py"
+    name = f"_eda_runtime_ml.{module_name}"
+    existing = sys.modules.get(name)
+    if existing is not None:
+        return existing
+    spec = importlib.util.spec_from_file_location(name, str(path))
+    if spec is None or spec.loader is None:
+        raise ImportError(f"cannot create import spec for {path}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    try:
+        spec.loader.exec_module(module)
+    except Exception:
+        sys.modules.pop(name, None)
+        raise
+    return module
+
+
+# ── char-SVC margin 归一口径（a13-B 工程落地）──
+# SVC decision_function 非概率：softmax(dec) 原始值整体偏低（a13 A 路实测
+# eval112+压力四组全部 <0.70，落 MEDIUM_CONFIDENCE 关键词回退之下，SVC 路径
+# 形同虚设）。nlu_engine 侧按 margin = dec_top1 - dec_top2 归一：
+#     conf = sigmoid(margin / SVC_MARGIN_SCALE_TAU)
+# margin >= 0（top1 即 argmax）⇒ conf ∈ [0.5, 1.0)。尺度 tau=0.4 与 SVC 门
+# 独立阈值 0.90 的量化依据（eval112 + 压力四组、真实 NLUEngine 管线的
+# τ×T 门曲线：tau=0.4 执行精度 70/74=94.6% 各 τ 最优、conf>=0.9 直通错 1 条；
+# T=0.98 误拦 7/96=7.29% 违约且拦 0 错、T 每升一档只净增误拦）见
+# experiment_results/a13_intent_2026_11_14/engineering/
+# {svc_margin_explore,svc_gate_curve}.json 与 engineering_subagent_summary.md。
+SVC_MARGIN_SCALE_TAU = 0.4
+
+
+def _svc_margin_conf(margin: float) -> float:
+    """SVC decision margin → [0.5, 1.0) 归一置信（依据见 SVC_MARGIN_SCALE_TAU 注）。"""
+    return 1.0 / (1.0 + math.exp(-margin / SVC_MARGIN_SCALE_TAU))
+
+
+def confidence_gate_intercept_svc(
+    user_input: str, intent_name: str, confidence: float,
+) -> bool:
+    """char-SVC 后备路径专用置信门判定（a13-B）。
+
+    与 LLMRouter.confidence_gate_intercept 同构（evidence-only 口径、执行带
+    0.70、TEXT_CHAT 豁免），差异仅在阈值来源：SVC margin 归一后 0.98 语义
+    不可沿用（量化见 SVC_MARGIN_SCALE_TAU 注），独立默认 0.90 = 引擎 OOD
+    压回边界——SVC 路径的控制器层门不再加拦（eval 误拦 0/96），风险控制由
+    引擎 OOD 压回 + 关键词佐证承担。src/agent/router.py 本批禁改，故与 BERT
+    主路径门实现分置两处；evidence 判定直接复用
+    LLMRouter.keyword_has_evidence（与门实现同源口径）。
+    """
+    from .router import LLMRouter
+    from ..config import config as app_config
+
+    cfg = app_config.nlu
+    if not cfg.intent_confidence_gate_enabled:
+        return False
+    if intent_name == "TEXT_CHAT":
+        return False  # TEXT_CHAT 本身是兜底意图，无执行风险
+    if confidence < LLMRouter.INTENT_GATE_EXECUTE_BAND:
+        return False  # 执行带以下由既有分层（legacy/澄清）接管
+    if confidence >= cfg.intent_confidence_gate_svc:
+        return False
+    if cfg.intent_confidence_gate_evidence_only and LLMRouter.keyword_has_evidence(user_input):
+        return False
+    return True
+
+
 # ══════════════════════════════════════════════════════
 #  NLUEngine
 # ══════════════════════════════════════════════════════
@@ -342,7 +439,7 @@ class NLUEngine:
         self._api_key: Optional[str] = api_key
         self._intent_embeddings: dict[str, list[float]] = {}
 
-        # 本地意图模型（rbt3 ONNX 优先，TextCNN 兜底）
+        # 本地意图模型（rbt3 ONNX 主，char-SVC 后备；a13 起 TextCNN 退役）
         self._local_predictor = None
         self._local_model_attempted: bool = False
 
@@ -386,15 +483,22 @@ class NLUEngine:
     # ── 本地模型 ──
 
     def _init_local_model(self) -> bool:
-        """lazy init 本地意图分类器：优先 rbt3 ONNX（BERT），回退 TextCNN。
+        """lazy init 本地意图分类器：BERT ONNX 主 → char-SVC 后备 → 无。
 
-        模型路径（相对项目根，frozen-aware 见 _ml_data_dir）：
-          BERT    : data/models/intent_bert/（onnxruntime+tokenizers 运行时）
-          TextCNN : data/intent_model.pt + data/vocab.json（torch 兜底）
+        模型路径（相对 data 目录，frozen-aware 见 _ml_data_dir）：
+          BERT : data/models/intent_bert/（onnxruntime+tokenizers 运行时）
+          SVC  : data/models/intent_svc/（joblib+sklearn 运行时，torch-free）
 
-        2026-10-13 预热批：旧实现先置 attempted 再加载且无锁——boot 预热
-        期间用户发消息，用户线程看到 attempted=True 但模型未就绪，会永久
-        静默走 embedding+关键词。改双检锁；attempted 在加载结论（成功或
+        2026-11-14 a13 批：TextCNN（torch）兜底正式退役，不再加载（a12 五集
+        判定淘汰 + a13 工程落地；data/intent_model.pt 等产物留档不删）。
+
+        两段加载都经 _load_ml_module_by_path 按文件路径载入——经 src.ml 包
+        路径导入会被 src/ml/__init__.py 连带拉 torch（intent_classifier 顶层
+        import torch），torch-less 运行时（exe）里连 BERT 都起不来，a13 前
+        的既存缺陷本批一并收口。任一段失败降级下一段；全部失败返回 False
+        走 embedding+关键词。
+
+        2026-10-13 预热批：双检锁语义保留——attempted 在加载结论（成功或
         确认失败）出来后才置位。
 
         Returns:
@@ -412,50 +516,46 @@ class NLUEngine:
                 return False
             data_dir = _ml_data_dir()
 
-            # 1) rbt3 ONNX（2026-10-14 BERT 批）：依赖缺失/产物缺失 → None 降级
+            # 1) rbt3 ONNX（主路径）：依赖缺失/产物缺失 → 降级 char-SVC
             try:
-                from ..ml.intent_bert import BertIntentPredictor
-
-                predictor = BertIntentPredictor.from_path(
-                    os.path.join(data_dir, "models", "intent_bert"))
+                predictor = _load_ml_module_by_path("intent_bert") \
+                    .BertIntentPredictor.from_path(
+                        os.path.join(data_dir, _BERT_MODEL_DIR))
                 if predictor is not None:
                     self._local_predictor = predictor
                     self._local_model_attempted = True
                     logger.info("NLU local model loaded: rbt3 ONNX (BERT)")
                     return True
+                logger.info("NLU BERT artifacts not found, trying char-SVC")
             except Exception as e:
-                logger.warning("NLU BERT model init failed, trying TextCNN: %s", e)
+                logger.warning("NLU BERT model init failed, trying char-SVC: %s", e)
 
-            # 2) TextCNN 兜底（torch 路径，模型文件随仓不在时返回 None；
-            #    校准产物在场则优先，P1-24 2026-10-24）
+            # 2) char-SVC 后备（torch-free；产物缺失/依赖缺失返回 None）
             try:
-                from ..ml.intent_classifier import IntentPredictor
-                from ..ml.model_paths import calibrated_first
-
-                predictor = IntentPredictor.from_path(
-                    calibrated_first(os.path.join(data_dir, "intent_model.pt")),
-                    os.path.join(data_dir, "vocab.json"))
+                predictor = _load_ml_module_by_path("svc_predictor") \
+                    .SvcIntentPredictor.from_path(
+                        os.path.join(data_dir, _SVC_MODEL_DIR))
                 self._local_model_attempted = True
                 if predictor is not None:
                     self._local_predictor = predictor
-                    logger.info("NLU local model loaded: TextCNN (BERT fallback)")
+                    logger.info("NLU local model loaded: char-SVC (BERT fallback)")
                     return True
-                logger.info("NLU local model not found, using embedding+keyword")
+                logger.info("NLU char-SVC artifacts not found, using embedding+keyword")
                 return False
             except ImportError as e:
                 self._local_model_attempted = True
-                logger.info("NLU local model unavailable (torch not installed?): %s", e)
+                logger.info("NLU char-SVC unavailable (sklearn/joblib missing?): %s", e)
                 return False
             except Exception as e:
                 self._local_model_attempted = True
-                logger.warning("NLU local model init failed: %s", e)
+                logger.warning("NLU char-SVC init failed: %s", e)
                 return False
 
     def warm_up(self) -> bool:
         """预热本地意图模型（启动后台线程调用；并发安全，成功返回 True）。
 
-        成功后再补一次空推理，把 torch 卷积内核的懒初始化也一并做掉，
-        用户首次消息的分类路径完全无一次性开销。
+        成功后再补一次空推理，把 ONNX 会话/分词器/SVC 向量化器的懒初始化
+        一并做掉，用户首次消息的分类路径完全无一次性开销。
         """
         if not self._init_local_model():
             return False
@@ -486,20 +586,31 @@ class NLUEngine:
                 "reason": "empty_input",
             })
 
-        # Step 0: 优先使用本地意图模型（rbt3 ONNX，TextCNN 兜底；离线）
+        # Step 0: 优先使用本地意图模型（rbt3 ONNX 主，char-SVC 后备；离线）
         if self._init_local_model():
             intent_name, confidence, debug = self._local_predictor.classify(user_input)
+            # a13-B：SVC decision_function 非概率，softmax(dec) 原始值整体偏低
+            # （全集中位 ~0.2-0.3、无一句 >=0.70），按 margin 归一后再走 OOD
+            # 门/置信分层；BERT softmax 口径不动。归一细节与量化依据见
+            # SVC_MARGIN_SCALE_TAU / confidence_gate_intercept_svc 注。
+            model_tag = debug.get("model", "local")
+            if model_tag.startswith("local_char_svc") and "margin_top" in debug:
+                debug["conf_softmax_raw"] = confidence
+                confidence = _svc_margin_conf(float(debug["margin_top"]))
+                debug["conf_margin_norm"] = round(confidence, 4)
+                debug["conf_semantics"] = (
+                    f"svc_margin_sigmoid(tau={SVC_MARGIN_SCALE_TAU})")
             # 补充 keyword_score 以保持 debug 结构兼容
             kw_scores = self._compute_keyword_score(user_input)
             debug["keyword_score"] = kw_scores.get(intent_name, 0.0)
             debug["embedding_score"] = confidence
             debug["embedding_used"] = False
-            # 模型标签由预测器自带（local_bert_onnx / local_textcnn），
+            # 模型标签由预测器自带（local_bert_onnx / local_char_svc），
             # 回退路径在此之上加后缀
-            model_tag = debug.get("model", "local")
 
             # OOD 门：输入与全部意图关键词无直击交集时，本地模型的中高置信
-            # 不可信（TextCNN 时代曾出现乱码 0.79 判 BOM_ANALYSIS）——压回
+            # 不可信（历史教训：TextCNN 时代乱码 0.79 判 BOM_ANALYSIS；
+            # 口径对 BERT/SVC 同样生效）——压回
             # 关键词路径，无有效证据自然落 TEXT_CHAT 兜底。conf ≥ 0.9 放行。
             # 用原始直击关键词判定而非归一化 kw_scores：后者按意图关键词数
             # 稀释，「查重」这类合法 2 字命中在大意图下只有 0.092 会被误拦；

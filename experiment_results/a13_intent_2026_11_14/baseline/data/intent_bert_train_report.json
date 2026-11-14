@@ -1,0 +1,214 @@
+{
+  "model": "IntentBertClassifier (hfl/rbt3 ONNX)",
+  "timestamp": "2026-11-13T10:46:13.960689",
+  "config": {
+    "epochs": 20,
+    "batch_size": 16,
+    "lr": 2e-05,
+    "weight_decay": 0.01,
+    "llrd_decay": 0.7,
+    "patience": 6,
+    "max_len": 32,
+    "seed": 42,
+    "device": "cpu",
+    "precision": "fp16",
+    "skipped_training": false
+  },
+  "training": {
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 2.3639,
+        "val_loss": 2.2999,
+        "val_acc": 0.1529
+      },
+      {
+        "epoch": 2,
+        "train_loss": 2.0182,
+        "val_loss": 1.7914,
+        "val_acc": 0.4522
+      },
+      {
+        "epoch": 3,
+        "train_loss": 1.3948,
+        "val_loss": 1.2324,
+        "val_acc": 0.6624
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.817,
+        "val_loss": 0.8548,
+        "val_acc": 0.758
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.437,
+        "val_loss": 0.5932,
+        "val_acc": 0.828
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.2112,
+        "val_loss": 0.4655,
+        "val_acc": 0.8726
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.101,
+        "val_loss": 0.3981,
+        "val_acc": 0.8726
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.0475,
+        "val_loss": 0.3664,
+        "val_acc": 0.8917
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.0254,
+        "val_loss": 0.3391,
+        "val_acc": 0.9108
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.0161,
+        "val_loss": 0.3427,
+        "val_acc": 0.8917
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.0121,
+        "val_loss": 0.3548,
+        "val_acc": 0.8917
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.0093,
+        "val_loss": 0.3411,
+        "val_acc": 0.8917
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.0076,
+        "val_loss": 0.319,
+        "val_acc": 0.9045
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.0069,
+        "val_loss": 0.3285,
+        "val_acc": 0.9045
+      },
+      {
+        "epoch": 15,
+        "train_loss": 0.0061,
+        "val_loss": 0.3281,
+        "val_acc": 0.8981
+      }
+    ],
+    "best_epoch": 9,
+    "best_val_acc": 0.9108,
+    "stopped_early": true
+  },
+  "calibration": {
+    "temperature": 0.96,
+    "temperature_nll": 1.05,
+    "ece_before": 0.0438,
+    "ece_after": 0.038
+  },
+  "results": {
+    "val_acc": 0.9108,
+    "eval_acc": 0.9464,
+    "eval_total": 112,
+    "per_class": {
+      "BOM_ANALYSIS": {
+        "correct": 10,
+        "total": 12
+      },
+      "BOM_HEALTH": {
+        "correct": 10,
+        "total": 11
+      },
+      "CODE_RULE_GEN": {
+        "correct": 9,
+        "total": 10
+      },
+      "COMPONENT_LOOKUP": {
+        "correct": 11,
+        "total": 11
+      },
+      "LOCAL_ONLY": {
+        "correct": 11,
+        "total": 11
+      },
+      "PCB_ANALYSIS": {
+        "correct": 12,
+        "total": 12
+      },
+      "REPORT_GEN": {
+        "correct": 11,
+        "total": 11
+      },
+      "RULE_CHECK": {
+        "correct": 10,
+        "total": 11
+      },
+      "TEXT_CHAT": {
+        "correct": 10,
+        "total": 11
+      },
+      "VISUAL": {
+        "correct": 12,
+        "total": 12
+      }
+    },
+    "errors": [
+      {
+        "text": "板框周围的禁布区留够了吗",
+        "expected": "RULE_CHECK",
+        "predicted": "PCB_ANALYSIS",
+        "confidence": 0.8681
+      },
+      {
+        "text": "帮我数一下板子上用了多少颗电容",
+        "expected": "BOM_ANALYSIS",
+        "predicted": "COMPONENT_LOOKUP",
+        "confidence": 0.5464
+      },
+      {
+        "text": "看看这份BOM的构成合不合理",
+        "expected": "BOM_ANALYSIS",
+        "predicted": "PCB_ANALYSIS",
+        "confidence": 0.7495
+      },
+      {
+        "text": "推荐几个性价比高的替代方案",
+        "expected": "BOM_HEALTH",
+        "predicted": "TEXT_CHAT",
+        "confidence": 0.8263
+      },
+      {
+        "text": "用脚本实现对电源网络连通性的检查",
+        "expected": "CODE_RULE_GEN",
+        "predicted": "RULE_CHECK",
+        "confidence": 0.6685
+      },
+      {
+        "text": "差分线为什么要做等长处理",
+        "expected": "TEXT_CHAT",
+        "predicted": "PCB_ANALYSIS",
+        "confidence": 0.9733
+      }
+    ]
+  },
+  "artifacts": {
+    "model": "C:\\Users\\ASUS\\Desktop\\eda_ai_assistant\\data\\models\\intent_bert\\model.onnx",
+    "parity": {
+      "n_samples": 269,
+      "argmax_agreement": 1.0,
+      "max_prob_diff": 0.002002,
+      "precision": "fp16"
+    }
+  }
+}

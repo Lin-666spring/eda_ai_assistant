@@ -20,7 +20,7 @@
     "LOCAL_ONLY"
   ],
   "max_len": 32,
-  "temperature": 0.96,
+  "temperature": 1.1,
   "tokenizer": {
     "type": "bert-wordpiece",
     "lowercase": true,
@@ -33,13 +33,13 @@
     "token_type_ids"
   ],
   "output": "logits",
-  "exported_at": "2026-11-13T10:46:13.959751",
-  "val_acc": 0.9108,
-  "eval_acc": 0.9464,
+  "exported_at": "2026-11-14T09:23:41.534274",
+  "val_acc": 0.9591,
+  "eval_acc": 0.9196,
   "onnx_parity": {
-    "n_samples": 269,
+    "n_samples": 283,
     "argmax_agreement": 1.0,
-    "max_prob_diff": 0.002002,
+    "max_prob_diff": 0.001766,
     "precision": "fp16"
   }
 }

@@ -1,0 +1,358 @@
+{
+  "model": "intent_svc",
+  "baseline": "tfidf_char13_linearsvc (a12 svc/svc_a12.py 固化)",
+  "timestamp": "2026-11-14T09:25:10.827576",
+  "random_state": 42,
+  "pipeline": {
+    "vectorizer": "TfidfVectorizer char 1-3gram, sublinear_tf, lowercase",
+    "vectorizer_params": {
+      "analyzer": "char",
+      "ngram_range": [
+        1,
+        3
+      ],
+      "sublinear_tf": true,
+      "lowercase": true
+    },
+    "clf": "LinearSVC(dual=auto, max_iter=5000)",
+    "clf_params": {
+      "random_state": 42,
+      "dual": "auto",
+      "max_iter": 5000
+    },
+    "C_grid": [
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "selection": "val accuracy（并列取小 C）",
+    "confidence": "softmax(decision_function), not calibrated"
+  },
+  "best_C": 0.25,
+  "grid": [
+    {
+      "C": 0.25,
+      "val_acc": 0.8596,
+      "train_acc": 1.0
+    },
+    {
+      "C": 0.5,
+      "val_acc": 0.8421,
+      "train_acc": 1.0
+    },
+    {
+      "C": 1.0,
+      "val_acc": 0.8363,
+      "train_acc": 1.0
+    },
+    {
+      "C": 2.0,
+      "val_acc": 0.8304,
+      "train_acc": 1.0
+    },
+    {
+      "C": 4.0,
+      "val_acc": 0.8246,
+      "train_acc": 1.0
+    },
+    {
+      "C": 8.0,
+      "val_acc": 0.8187,
+      "train_acc": 1.0
+    }
+  ],
+  "val_accuracy": 0.8596,
+  "n_features": 6142,
+  "classes": [
+    "BOM_ANALYSIS",
+    "BOM_HEALTH",
+    "CODE_RULE_GEN",
+    "COMPONENT_LOOKUP",
+    "LOCAL_ONLY",
+    "PCB_ANALYSIS",
+    "REPORT_GEN",
+    "RULE_CHECK",
+    "TEXT_CHAT",
+    "VISUAL"
+  ],
+  "train_size": 1368,
+  "val_size": 171,
+  "fit_seconds": 0.032,
+  "elapsed_seconds": 0.474,
+  "versions": {
+    "sklearn": "1.9.1",
+    "joblib": "1.6.0",
+    "numpy": "2.5.4",
+    "python": "3.13.9"
+  },
+  "data": {
+    "train": "data\\nlu_train_train.json",
+    "val": "data\\nlu_train_val.json",
+    "eval": "data\\nlu_eval.json",
+    "stress_dir": "experiment_results\\a11_intent_2026_11_13\\stress"
+  },
+  "sets": {
+    "reference_eval112": {
+      "n": 112,
+      "accuracy": 0.9196,
+      "macro_f1": 0.9223,
+      "n_errors": 9,
+      "n_high_conf_errors_ge0.9": 0,
+      "high_conf_errors": [],
+      "errors": [
+        {
+          "text": "检查复位电路的设计有没有问题",
+          "expected": "RULE_CHECK",
+          "predicted": "PCB_ANALYSIS",
+          "conf": 0.204
+        },
+        {
+          "text": "对比一下这两个版本的BOM有什么区别",
+          "expected": "BOM_ANALYSIS",
+          "predicted": "TEXT_CHAT",
+          "conf": 0.1646
+        },
+        {
+          "text": "看看这份BOM的构成合不合理",
+          "expected": "BOM_ANALYSIS",
+          "predicted": "PCB_ANALYSIS",
+          "conf": 0.1516
+        },
+        {
+          "text": "BOM里有没有报价异常的元件",
+          "expected": "BOM_HEALTH",
+          "predicted": "BOM_ANALYSIS",
+          "conf": 0.227
+        },
+        {
+          "text": "检查一下BOM里元件的库存状况",
+          "expected": "BOM_HEALTH",
+          "predicted": "BOM_ANALYSIS",
+          "conf": 0.2484
+        },
+        {
+          "text": "LQFP-48封装的引脚间距是多少",
+          "expected": "COMPONENT_LOOKUP",
+          "predicted": "BOM_ANALYSIS",
+          "conf": 0.1793
+        },
+        {
+          "text": "写一段代码导出所有DRC违规的坐标",
+          "expected": "CODE_RULE_GEN",
+          "predicted": "RULE_CHECK",
+          "conf": 0.1924
+        },
+        {
+          "text": "做一份违规项的汇总清单",
+          "expected": "REPORT_GEN",
+          "predicted": "RULE_CHECK",
+          "conf": 0.1352
+        },
+        {
+          "text": "0402和0201封装哪个更好焊",
+          "expected": "TEXT_CHAT",
+          "predicted": "BOM_ANALYSIS",
+          "conf": 0.1642
+        }
+      ],
+      "latency_ms_per_sentence": 0.0022
+    },
+    "group1_compound": {
+      "n": 20,
+      "accuracy": 0.5,
+      "macro_f1": 0.46,
+      "n_errors": 10,
+      "n_high_conf_errors_ge0.9": 0,
+      "high_conf_errors": [],
+      "errors": [
+        {
+          "text": "帮我把这次的检查结果整理成PDF报告，顺便再看看BOM里哪些料有停产风险",
+          "expected": "REPORT_GEN",
+          "predicted": "BOM_HEALTH",
+          "conf": 0.1931
+        },
+        {
+          "text": "检查一下电源线宽够不够载流，顺便整体评价一下这块板子的电源设计",
+          "expected": "RULE_CHECK",
+          "predicted": "PCB_ANALYSIS",
+          "conf": 0.2386
+        },
+        {
+          "text": "看看BOM里哪些元件快要停产了，顺便把BOM中使用的封装种类也数一下",
+          "expected": "BOM_HEALTH",
+          "predicted": "BOM_ANALYSIS",
+          "conf": 0.2531
+        },
+        {
+          "text": "评价一下这次设计的整体水平，再给我讲讲提升EMC性能一般有哪些手段",
+          "expected": "PCB_ANALYSIS",
+          "predicted": "TEXT_CHAT",
+          "conf": 0.2009
+        },
+        {
+          "text": "写一段自动统计BOM元件数量的代码，生成后顺便用它检查一下位号有没有重复",
+          "expected": "CODE_RULE_GEN",
+          "predicted": "BOM_ANALYSIS",
+          "conf": 0.2355
+        },
+        {
+          "text": "查一下AMS1117的输出电流参数，顺便看看这颗料最近缺不缺货",
+          "expected": "COMPONENT_LOOKUP",
+          "predicted": "BOM_HEALTH",
+          "conf": 0.189
+        },
+        {
+          "text": "先把界面切到深色主题，然后告诉我当前PCB加载的状态",
+          "expected": "LOCAL_ONLY",
+          "predicted": "PCB_ANALYSIS",
+          "conf": 0.2256
+        },
+        {
+          "text": "打开设置面板看看有哪些选项，然后把刚才的结果导出成一份报告存着",
+          "expected": "LOCAL_ONLY",
+          "predicted": "REPORT_GEN",
+          "conf": 0.2119
+        },
+        {
+          "text": "给我讲讲LDO和DCDC在效率上的差别，讲完推荐一颗5V转3.3V的低功耗LDO",
+          "expected": "TEXT_CHAT",
+          "predicted": "COMPONENT_LOOKUP",
+          "conf": 0.3191
+        },
+        {
+          "text": "什么是Tg值？另外帮我看一眼这张板材截图上的标识对不对",
+          "expected": "TEXT_CHAT",
+          "predicted": "VISUAL",
+          "conf": 0.2676
+        }
+      ],
+      "latency_ms_per_sentence": 0.0072
+    },
+    "group2_colloquial": {
+      "n": 30,
+      "accuracy": 0.8667,
+      "macro_f1": 0.8664,
+      "n_errors": 4,
+      "n_high_conf_errors_ge0.9": 0,
+      "high_conf_errors": [],
+      "errors": [
+        {
+          "text": "问下PCB为啥要pu铜呢",
+          "expected": "TEXT_CHAT",
+          "predicted": "PCB_ANALYSIS",
+          "conf": 0.2533
+        },
+        {
+          "text": "这个料现在交齐紧不紧哦，会不会买不到",
+          "expected": "BOM_HEALTH",
+          "predicted": "RULE_CHECK",
+          "conf": 0.1666
+        },
+        {
+          "text": "帮我作一份违规项目的汇总清单",
+          "expected": "REPORT_GEN",
+          "predicted": "RULE_CHECK",
+          "conf": 0.1162
+        },
+        {
+          "text": "现在ruan件开的是哪个wenjian哦",
+          "expected": "LOCAL_ONLY",
+          "predicted": "COMPONENT_LOOKUP",
+          "conf": 0.1561
+        }
+      ],
+      "latency_ms_per_sentence": 0.0044
+    },
+    "group3_unseen": {
+      "n": 40,
+      "accuracy": 0.825,
+      "macro_f1": 0.8254,
+      "n_errors": 7,
+      "n_high_conf_errors_ge0.9": 0,
+      "high_conf_errors": [],
+      "errors": [
+        {
+          "text": "请教一下，多层板的压合工艺大概是个什么流程",
+          "expected": "TEXT_CHAT",
+          "predicted": "PCB_ANALYSIS",
+          "conf": 0.1452
+        },
+        {
+          "text": "能不能帮我梳理一下手头这份物料表，把同一物料的多个行项归拢起来",
+          "expected": "BOM_ANALYSIS",
+          "predicted": "BOM_HEALTH",
+          "conf": 0.1495
+        },
+        {
+          "text": "帮我对一下这次改版前后的物料差异，多出来和少了的都标出来",
+          "expected": "BOM_ANALYSIS",
+          "predicted": "BOM_HEALTH",
+          "conf": 0.137
+        },
+        {
+          "text": "排查一下当前设计里还有哪些规则红线没过",
+          "expected": "RULE_CHECK",
+          "predicted": "BOM_HEALTH",
+          "conf": 0.1563
+        },
+        {
+          "text": "从整体上给我把把关，看看这版设计能打几分",
+          "expected": "PCB_ANALYSIS",
+          "predicted": "LOCAL_ONLY",
+          "conf": 0.1419
+        },
+        {
+          "text": "站在评审的角度给这版Layout把把脉",
+          "expected": "PCB_ANALYSIS",
+          "predicted": "VISUAL",
+          "conf": 0.1289
+        },
+        {
+          "text": "把板子的评估结论汇总成一页要点文件",
+          "expected": "REPORT_GEN",
+          "predicted": "BOM_HEALTH",
+          "conf": 0.136
+        }
+      ],
+      "latency_ms_per_sentence": 0.0031
+    },
+    "group4_boundary": {
+      "n": 36,
+      "accuracy": 0.8889,
+      "macro_f1": 0.8802,
+      "n_errors": 4,
+      "n_high_conf_errors_ge0.9": 0,
+      "high_conf_errors": [],
+      "errors": [
+        {
+          "text": "把元件详情窗口关掉",
+          "expected": "LOCAL_ONLY",
+          "predicted": "BOM_ANALYSIS",
+          "conf": 0.1316
+        },
+        {
+          "text": "帮我看看元件库里温漂最小的基准源是哪个型号",
+          "expected": "COMPONENT_LOOKUP",
+          "predicted": "BOM_HEALTH",
+          "conf": 0.1567
+        },
+        {
+          "text": "排查一下有没有元件的耐压低于所在网络的电压",
+          "expected": "RULE_CHECK",
+          "predicted": "BOM_HEALTH",
+          "conf": 0.1517
+        },
+        {
+          "text": "从这份清单里找出渠道最少、最难买的那几样",
+          "expected": "BOM_HEALTH",
+          "predicted": "BOM_ANALYSIS",
+          "conf": 0.1459
+        }
+      ],
+      "latency_ms_per_sentence": 0.0032
+    }
+  }
+}

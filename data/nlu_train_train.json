@@ -1,218 +1,134 @@
 [
   {
-    "text": "0603封装的电阻功率一般是多少？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "这张元器件布局怎么样？",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "差分阻抗检查一下",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "检查设计规则",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "检查一下走线间距",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "帮我定制一条焊盘对称性规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "查一下这颗GD32的工作温度上限",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "夜间模式怎么开",
-    "intent": "LOCAL_ONLY"
-  },
-  {
     "text": "ESD保护的常用方法有哪些？",
     "intent": "TEXT_CHAT"
   },
   {
-    "text": "列出所有可用的操作",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "造一个自动比对两版BOM差异的脚本",
+    "text": "帮我写一个Python脚本来分析BOM",
     "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "USB座的引脚数是多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "光耦放的位置对不对",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "用Python写个BOM编码规范检查",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "分析一下这个示波器波形",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "回流焊和波峰焊有什么区别？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "回流焊和波峰焊有什么区别？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "看看有什么功能",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "什么情况下需要做阻抗匹配？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "检查一下模拟数字分离是否合规",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "写一段代码来验证锐角走线",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "夜间模式怎么开",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "库存够吗",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "BOM里电阻占了多少",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "核对一下BOM里元件的封装",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "检查BOM中哪些元件缺货",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "切换主题",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "过孔为什么要盖油？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "刷新一下界面",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "帮我看看这张这块板子的原理图截图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "看看这个元件有没有RoHS认证",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "BOM里有什么缺货的",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "怎么优化信号完整性",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "BGA封装有什么优缺点？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "知识库查询电源线宽",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "差分线等长了吗",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "看看BOM缺不缺料",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "这条规则的原理是什么",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "虚焊一般是什么原因引起的？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "500mA要用多宽的铜线",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "查一下这颗RP2040的工作温度上限",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "按键的存储温度范围是多少",
-    "intent": "COMPONENT_LOOKUP"
   },
   {
     "text": "做一个元件分布统计",
     "intent": "REPORT_GEN"
   },
   {
-    "text": "帮我生成一段过孔密度统计代码",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "检查一下复位电路是否完整",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "帮我看看这张STM32开发板的原理图截图",
+    "text": "分析一下这个示波器波形",
     "intent": "VISUAL"
   },
   {
-    "text": "查看当前状态",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "帮我看看这块板的3D渲染图",
+    "text": "分析一下这个示波器波形",
     "intent": "VISUAL"
   },
   {
-    "text": "看看去耦电容放对没有",
-    "intent": "RULE_CHECK"
+    "text": "PCB打样一般要多少钱？",
+    "intent": "TEXT_CHAT"
   },
   {
-    "text": "导出CSV格式的BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "切换主题",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "找一下封装兼容的替代料",
+    "text": "检查BOM中哪些元件缺货",
     "intent": "BOM_HEALTH"
   },
   {
-    "text": "帮我找一下RP2040的数据手册",
+    "text": "BOM中SOP-8封装的元件有几个",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "先分析一下这个示波器波形，接着把异常点导出成清单",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "先把差分信号的优点讲清楚，然后帮我查这颗CAN收发器的规格",
     "intent": "COMPONENT_LOOKUP"
   },
   {
-    "text": "输出BOM表格",
+    "text": "电源走线的宽度够不够承载这个电流？",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "0603封装的电阻功率一般是多少？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "过孔数量会不会太多？",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "推荐一款电阻",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "这个波形是不是振铃了",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "给我一个元件统计摘要",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "版图画布居中显示",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "0603封装的电阻功率一般是多少？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "这个型号最近货期多长",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "显示BOM统计信息",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "运行一下DRC",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "生成这块板子的检测报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "执行设计规则检查",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "估算BOM总成本",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "查一下立创商城的库存",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "帮我写一个Python脚本来分析BOM",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "先跑一遍全板DRC，跑完之后把违规项整理成报告",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "帮我查一下这个型号的硬件版本号",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "分析一下这个示波器波形",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "这张元器件布局怎么样？",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "看看ESD保护管的额定电压余量是否满足要求",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "5A信号线宽计算",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "给我一份本次审查的报告",
     "intent": "REPORT_GEN"
   },
   {
@@ -220,479 +136,71 @@
     "intent": "BOM_HEALTH"
   },
   {
-    "text": "这个元件在淘宝有没有货？",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "生成一个磁珠的验证规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "生成网页版BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "导出一份CSV的BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "DC-DC的选型要注意什么？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "查一下去耦电容的相关标准",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "生成一段校验代码",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "查一下规范里电源线宽的要求",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "给我讲讲PCB打样要花多少钱，然后帮我找一下这款MCU的数据手册",
+    "text": "有没有24V转3.3V的LDO",
     "intent": "COMPONENT_LOOKUP"
   },
   {
-    "text": "导出当前分析结果",
+    "text": "这张波形图有什么异常？",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "生成一个检查阻抗匹配的脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "给我一份本次审查的报告",
     "intent": "REPORT_GEN"
   },
   {
-    "text": "打开设置页面",
+    "text": "版图画布居中显示",
     "intent": "LOCAL_ONLY"
   },
   {
-    "text": "先讲讲什么是PDN，然后帮我查一下这款电源芯片的规格",
+    "text": "推荐个3.3V的LDO",
     "intent": "COMPONENT_LOOKUP"
   },
   {
-    "text": "PCB设计中有哪些常见问题？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "看看这个波形有什么问题",
+    "text": "看看电源板的Layout截图有什么问题",
     "intent": "VISUAL"
   },
   {
-    "text": "帮我跑一下所有DRC规则",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "帮我定制一条焊盘对称性规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "把规则检查跑完之后，再评估一下这块板的EMC表现",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "这条规则为什么违规",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "输出HTML格式的BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "这几个元件哪家有现货？",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "执行设计规则检查",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "生成网页版BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "评估供应链风险",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "打开PCB文件",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "估一下物料总成本",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "写一个封装验证的规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "写一个自动检查模拟数字分离的函数",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "生成一段校验代码",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "BGA封装有什么优缺点？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "切换到夜间模式",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "PCB设计中有哪些常见问题？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "这张UART波形波形图的振铃是怎么回事",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "合并相同的料号",
+    "text": "BOM里有多少个LDO",
     "intent": "BOM_ANALYSIS"
   },
   {
-    "text": "看看这个3D图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "分析一下这个热成像图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "写一段代码来验证信号线间距",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "这个型号最近货期多长",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "清理一下搜索历史",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "生成这块PCB的BOM明细报表",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "叠层有没有问题",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "显示BOM概览",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "排针的引脚数是多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "模拟地和数字地区分了吗",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "帮我写一个热焊盘的DRC规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "创建自定义的PCB检查项",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "验证一下这条修改建议",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "夜间模式怎么开",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "验证这条设计建议",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "列出BOM里的运放",
+    "text": "校验BOM中的封装型号是否匹配",
     "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "如何降低EMI干扰？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "查一下按键的规格书",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "AMS1117-3.3的datasheet",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "切到分析页面",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "整体布局有什么可以改进的地方",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "沉金和喷锡有什么区别？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "排针的ESR是多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "TO-220封装的尺寸是多少？",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "收起功能栏",
-    "intent": "LOCAL_ONLY"
   },
   {
     "text": "查一下这个料的工作温度范围",
     "intent": "COMPONENT_LOOKUP"
   },
   {
-    "text": "电源纹波一般要求多少？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "导出当前分析结果",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "导出一份CSV的BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "把画布放大一点",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "刷新报告页面",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "用Python写个BOM编码规范检查",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我查STM32F407的主频",
+    "text": "查一下这颗芯片的版本号是多少",
     "intent": "COMPONENT_LOOKUP"
   },
   {
-    "text": "输出HTML格式的BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "看看哪些物料交期比较长",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "先出一份元件统计摘要，然后评估一下整个BOM的供货风险",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "PCB设计中有哪些常见问题？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "帮我写个自动布局检查的小工具",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "电源纹波一般要求多少？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "整一个BOM编码规范的校验脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "时钟信号波形上有振铃是怎么回事",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "生成一份交互式BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "截图里有什么问题",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "检查走线有没有问题",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "看看这个频谱图",
-    "intent": "VISUAL"
+    "text": "切换到夜间模式",
+    "intent": "LOCAL_ONLY"
   },
   {
     "text": "先出一份违规汇总，然后帮我看看这张热成像图",
     "intent": "VISUAL"
   },
   {
-    "text": "有没有元件快停产了？",
-    "intent": "BOM_HEALTH"
+    "text": "筛选出所有QFN-32封装的晶振",
+    "intent": "BOM_ANALYSIS"
   },
   {
-    "text": "有没有锐角走线？",
+    "text": "过孔会不会太密",
     "intent": "RULE_CHECK"
   },
   {
-    "text": "走线设计得合理吗",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "整一个BOM编码规范的校验脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "这条规则的原理是什么",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "看看这张PCB截图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "帮我写一个检查封装库一致性的规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮助文档",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "筛一下光耦",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "看下帮助",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "帮我写一个检查封装库一致性的规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "用Python写个BOM编码规范检查",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "看看BOM缺不缺料",
+    "text": "这几个元件哪家有现货？",
     "intent": "BOM_HEALTH"
   },
   {
-    "text": "BOM一共有多少个元件",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "这块板的层叠结构有问题吗？",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "把清单里的料号去重统计一下",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "估算BOM总成本",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "信号完整性方面有什么实用技巧",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "这个原理图里有没有画错的地方",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "查一下这个按键的耗散功率有多大",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "光耦的ESR是多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "整理物料清单",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "AI智能合并元件",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "筛选所有BGA-256电感",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "看看BOM中哪些电阻可以合并",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "过滤出所有排针",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "说说你对接地设计的理解",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "飞线是什么意思？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "帮我定制一条焊盘对称性规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "造一个自动比对两版BOM差异的脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我写一个晶振负载电容的DRC规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "跑一下BOM健康",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "做一个元件分布统计",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "这个ATmega328P有几个UART串口",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "生成一个电源树检查函数",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我写一个模拟数字分离的DRC规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "这个ATmega328P有几个UART串口",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "筛选所有QFN-32运放",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "这个原理图里有没有画错的地方",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "把分析结果导出",
+    "text": "帮我生成一份DRC报告",
     "intent": "REPORT_GEN"
   },
   {
@@ -700,187 +208,815 @@
     "intent": "LOCAL_ONLY"
   },
   {
-    "text": "i.MX RT有多少个GPIO",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "帮我选个STM32F103",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "导出一份BOM汇总",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "PCB加载好了吗",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "去耦电容位置合理吗",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "封装匹不匹配",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "放大看看这张原理图的细节",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "帮忙推荐个电感型号",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "输出一份检查报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "画布缩小一些",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "显示当前文件路径",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "切换到夜间模式",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "推荐个9V的LDO",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "帮我造一个检查BOM里料号重复的规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "打开对比标签页",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "知识库查询信号线间距",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "常用的PCB板材有哪些？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "帮我写个自动化测试",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "分析这个PCB截图中的问题",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "统计BOM中三极管的数量",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "这个元件的生命周期状态是什么？",
+    "text": "哪种料采购最紧迫",
     "intent": "BOM_HEALTH"
   },
   {
-    "text": "先出一份违规汇总，然后帮我看看这张热成像图",
+    "text": "帮我检查BOM的健康状况",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "先分析一下这个示波器波形，接着把异常点导出成清单",
     "intent": "VISUAL"
   },
   {
-    "text": "评估走线是否合理",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "看下帮助",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "把DRC结果导出成报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "帮我写一个ESD保护的DRC规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我评估一下PCB设计质量",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "先帮我分析一下这块板的布局，然后跑一遍设计规则检查",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "地的设计有没有问题？",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "推荐个3.3V的LDO",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "执行设计规则检查",
+    "text": "检查一下电源完整性",
     "intent": "RULE_CHECK"
   },
   {
-    "text": "帮我分析BOM中的元件类型分布",
+    "text": "EMI抑制方面有什么实用技巧",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "把LQFP-48的运放过滤出来",
     "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "说说这个违规的原理",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "有没有3.3V转3.3V的LDO",
+    "intent": "COMPONENT_LOOKUP"
   },
   {
     "text": "给我一份本次审查的报告",
     "intent": "REPORT_GEN"
   },
   {
-    "text": "规则全跑一遍",
+    "text": "推荐个9V的LDO",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "看看这颗TF卡座的存储温度裕量是否达标",
     "intent": "RULE_CHECK"
+  },
+  {
+    "text": "帮我整一个自动检查丝印方向的脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "帮我写一个Python脚本来分析BOM",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "帮我分析一下这张电路图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "飞线是什么意思？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "造一个校验元件值范围的校验函数",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "帮我找一下STM32F103的数据手册",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "输出HTML格式的BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "先出一份元件统计摘要，然后评估一下整个BOM的供货风险",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "电源部分的布局合理吗",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "导入PCB文件",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "帮我跑一下所有DRC规则",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "先帮我分析一下这张原理图截图，然后把发现的问题整理成一份报告",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "这颗USB座的耐压值标的是多少",
+    "intent": "COMPONENT_LOOKUP"
   },
   {
     "text": "0603封装的电阻功率一般是多少？",
     "intent": "TEXT_CHAT"
   },
   {
-    "text": "先出一份违规汇总，然后帮我看看这张热成像图",
+    "text": "输出一份检查报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "生成一个TVS管的验证规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "截图里有什么问题",
     "intent": "VISUAL"
   },
   {
-    "text": "检查位号有没有冲突",
-    "intent": "BOM_ANALYSIS"
+    "text": "整一个BOM编码规范的校验脚本",
+    "intent": "CODE_RULE_GEN"
   },
   {
-    "text": "生成元件清单报表",
+    "text": "把DRC结果导出成报告",
     "intent": "REPORT_GEN"
   },
   {
-    "text": "生成交互式物料清单",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "电源纹波一般要求多少？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "检查设计规则",
+    "text": "闭环验证这个修改",
     "intent": "RULE_CHECK"
   },
   {
-    "text": "什么情况下需要加散热孔？",
+    "text": "去耦电容位置合理吗",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "层叠设计合不合理",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "生成HTML交互式BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "怎么优化电源完整性",
     "intent": "TEXT_CHAT"
   },
   {
-    "text": "输出BOM表格",
+    "text": "找一个5V转3.3V的LDO",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "写一个检查位号连续性的脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "如何改善散热能力",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "把成本高的元件都标出来",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "看看有没有重复的位号",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "定制一个检查项，专门看BOM里有没有漏登记的元件",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "生成一个检查走线宽度的脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "PCB散热怎么样？",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "看看这个PCB布局图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我写一个Python脚本来分析BOM",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "帮我算一下5A的走线要多宽",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "先查一下STM32F103的规格参数，然后给我讲讲LDO和DCDC的区别",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "估一下物料总成本",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "查一下1206封装的功率能到多少",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "帮我看看这张开发板的原理图截图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "怎么优化EMI抑制",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "帮我把原理图画布放大一些",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "叠层有没有问题",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "导出物料清单",
     "intent": "REPORT_GEN"
+  },
+  {
+    "text": "打开帮助页面",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "这个原理图里有没有画错的地方",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "0402的焊盘尺寸是多少？",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "这张正弦波波形图的振铃是怎么回事",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "看看这块PCB的Layout截图有什么问题",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我看看这块PCB的地处理得好不好",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "PCB加载好了吗",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "把PCB画布放大一些",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "帮我分析一下这张电路图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "这条规则的原理是什么",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "有没有锐角走线？",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "PCB走线拐直角有什么不好？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "写一个检查位号连续性的脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "查一下规范里模拟数字分离的要求",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "怎么提高EMC性能",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "显示坐标文件.csv的路径",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "检查一下复位电路是否完整",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "这个元件在淘宝有没有货？",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "说说你对接地设计的理解",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "把相同型号的器件合并到一起",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "ESP32音频板的电源线宽度够不够",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "整理物料清单",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "统计一下元件分布",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "查询ATmega328P的规格参数",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "BOM里元件总数是多少",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "切到报告页面",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "这条规则的原理是什么",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "如何降低EMI干扰？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "看看这块PCB的Layout截图有什么问题",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "PCB打样一般要多少钱？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "跑一下去耦电容检查",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "生成一个磁珠的验证规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "整一个BOM编码规范的校验脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "给我一份本次审查的报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "整体布局有什么可以改进的地方",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "料号查重",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "用Python写个BOM编码规范检查",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "生成网页版BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "重复检查",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "看看有什么功能",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "说说你对接地设计的理解",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "ESP32音频板的电源线宽度够不够",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "帮我找一下RP2040的数据手册",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "闭环验证这个修改",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "帮我生成一个检查脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "帮我解释一下PDN是什么",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "电源线宽度够不够",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "看看BOM里有没有生命周期快结束的器件",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "看看这个频谱图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "哪种料采购最紧迫",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "回流焊和波峰焊有什么区别？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "这个原理图里有没有画错的地方",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "DCDC和LDO各有什么优缺点？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "显示帮助",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "给我一份本次审查的报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "刷新统计页面",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "帮我看看这截图里的焊盘",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "刷新首页页面",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "沉金和喷锡有什么区别？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "这个元件的引脚定义是什么？",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "0805的TF卡座耐压一般是多少",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "把这张布局截图放大帮我看看走线",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "校验BOM中的封装型号是否匹配",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "定制一个检查项，专门看BOM里有没有漏登记的元件",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "查知识库里模拟数字分离的规定",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "帮我写个自动布局检查的小工具",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "给我一份完整的评估报表",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "供应链风险评估",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "帮我算一下1.5A的走线要多宽",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "导出当前的BOM数据",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "0603封装的电阻功率一般是多少？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "PCB的3D渲染图帮我看看",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "查一下这颗芯片的版本号是多少",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "每个IC都有去耦电容吗？",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "看看有没有信号串扰的问题",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "找一下封装兼容的替代料",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "帮我把这张画布居中",
+    "intent": "LOCAL_ONLY"
   },
   {
     "text": "过孔为什么要盖油？",
     "intent": "TEXT_CHAT"
   },
   {
+    "text": "导出一份CSV的BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "打开设置页面",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "把设计规则检查跑一下",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "输出BOM表格",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "这个电感的工作频率是多少？",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "先帮我找这个运放的datasheet，顺便给我讲讲怎么选运放",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "帮我核对BOM的封装信息",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "生成一个检查信号完整性的脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "导出当前的BOM数据",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "0603封装的电阻功率一般是多少？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "帮我评估一下供货风险",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "有没有位号重复的情况？",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "PCB走线拐直角有什么不好？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "切到分析页面",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "切到统计页面",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "DRC检查",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "UART波形波形怎么有振铃",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "什么情况下需要加散热孔？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "帮我查这颗二极管的额定电压",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "把违规明细导出成表格",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "PCB的电源网络能承载多大电流？",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "为什么要在芯片旁边放去耦电容？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "铜厚一般选多少？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "写一个检查位号连续性的脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "这个层叠方案可以吗？",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "过孔为什么要盖油？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "层叠设计合不合理",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "回流焊和波峰焊有什么区别？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "LED的选型要注意什么？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "造一个校验元件值范围的校验函数",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "查询RP2040的规格参数",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "把违规明细导出成表格",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "帮我分析一下这张PCB截面图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "找一款24V转3.3V的LDO",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "AI智能合并元件",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "看看布线是否合理",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "输出BOM表格",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "怎么把可靠性做得更好",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "帮我看看这块板的3D渲染图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我看看这块板的3D渲染图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "800mA走多宽的线",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "看看帮助文档",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "BOM里有什么缺货的",
+    "intent": "BOM_HEALTH"
+  },
+  {
     "text": "列出所有可用的操作",
     "intent": "LOCAL_ONLY"
   },
   {
-    "text": "筛选所有0402电容",
+    "text": "帮我看看这截图里的焊盘",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我选个nRF52840",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "做一个元件分类统计",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "nRF52840有多少个GPIO",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "把这张布局截图放大帮我看看走线",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "知识库里怎么规定阻抗匹配",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "整体布局有什么可以改进的地方",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "先查一下STM32F103的规格参数，然后给我讲讲LDO和DCDC的区别",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "刷新报告页面",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "帮我检查过孔",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "把布线画布拖动一下",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "PCB走线拐直角有什么不好？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "帮我生成DCR检查代码",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "走线设计得合理吗",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "生成开发板的检测报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "沉金和喷锡有什么区别？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "检查BOM中哪些元件缺货",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "清单上有没有快停产的料需要盯一下",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "帮我分析BOM中的元件类型分布",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "看看BOM里有没有生命周期快结束的器件",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "帮我整一个自动检查丝印方向的脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "帮我检查BOM的健康状况",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "造一个校验元件值范围的校验函数",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "把清单里的料号去重统计一下",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "筛选出1206的LED",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "有没有提升电源完整性的办法",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "封装匹不匹配",
     "intent": "BOM_ANALYSIS"
   },
   {
@@ -888,87 +1024,803 @@
     "intent": "CODE_RULE_GEN"
   },
   {
-    "text": "刷新一下界面",
-    "intent": "LOCAL_ONLY"
+    "text": "DC-DC的选型要注意什么？",
+    "intent": "TEXT_CHAT"
   },
   {
-    "text": "计算1.5A需要的线宽",
+    "text": "先帮我找这个运放的datasheet，顺便给我讲讲怎么选运放",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "计算走线宽度",
     "intent": "PCB_ANALYSIS"
   },
   {
-    "text": "帮我评估一下供货风险",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "生成一个检查走线宽度的脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "显示网表.net的路径",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "显示BOM概览",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "查一下这个料的价格",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "这个电感的工作频率是多少？",
+    "text": "帮我查ATmega328P的主频",
     "intent": "COMPONENT_LOOKUP"
   },
   {
-    "text": "导出一份CSV的BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "推荐一款TF卡座",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "定制一个检查项，专门看BOM里有没有漏登记的元件",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "哪些物料只有单一货源",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "找出所有0805电阻",
+    "text": "BOM里元件总数是多少",
     "intent": "BOM_ANALYSIS"
   },
   {
-    "text": "检查磁珠的摆放位置",
-    "intent": "RULE_CHECK"
+    "text": "生成HTML的BOM页面",
+    "intent": "REPORT_GEN"
   },
   {
-    "text": "电源线宽达标吗",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "规则全跑一遍",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "截图里有什么问题",
+    "text": "帮我分析一下这张电路图",
     "intent": "VISUAL"
   },
   {
-    "text": "看看BOM缺不缺料",
-    "intent": "BOM_HEALTH"
+    "text": "先查一下这颗MOSFET的参数，然后给我介绍一下MOSFET的选型要点",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "生成HTML交互式BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "DCDC和LDO各有什么优缺点？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "这个板子的实物照片，有什么问题？",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "当前PCB的状态",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "核查一下蜂鸣器的漏电流是否在允许范围内",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "这张UART波形波形图的振铃是怎么回事",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "看看BOM中哪些电阻可以合并",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "安规间距一般要求多少？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "电源板的电源线宽度够不够",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "有没有9V转3.3V的LDO",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "这块板子的布线密度怎么样",
+    "intent": "PCB_ANALYSIS"
   },
   {
     "text": "评估供应链风险",
     "intent": "BOM_HEALTH"
   },
   {
-    "text": "导出当前的BOM数据",
+    "text": "检查一下复位电路是否完整",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "热焊盘有什么用？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "这条规则的原理是什么",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "什么是去耦电容？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "模拟地和数字地为什么要分开？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "这个二极管的参数是什么？",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "把主题换成夜间模式",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "BOM里电阻占了多少",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "分析一下这个示波器波形",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我写个自动布局检查的小工具",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "跑一下BOM健康",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "帮我审查一下PCB设计",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "截图里的走线有问题吗？",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "PCB导入了吗",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "帮我确认一下软件的版本",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "看看这个3D图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "先把BOM里的同类元件合并一下，跑完之后看看哪些物料有停产风险",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "切换到夜间模式",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "波形怎么有振铃",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "如何降低EMI干扰？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "沉金和喷锡有什么区别？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "看看哪些物料交期比较长",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "这个光耦的参数是什么？",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "第二货源有哪些可以选",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "整体布局有什么可以改进的地方",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "电源完整性方面有什么实用技巧",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "输出HTML格式的BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "查看PCB状态",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "统计元件类型分布",
     "intent": "REPORT_GEN"
   },
   {
     "text": "帮我评估一下PCB设计质量",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "看看DCDC电源板的Layout截图有什么问题",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "电源板的3D渲染图帮我看看",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我核对BOM的封装信息",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "看看有什么功能",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "把画布放大一点",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "帮我写一个检查封装库一致性的规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "概览",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "推荐一款三极管",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "找出所有0805电阻",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "0.5A电流需要多大载流能力",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "推荐个12V的LDO",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "这几个元件哪家有现货？",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "为什么要在芯片旁边放去耦电容？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "DO-214AC按键的功率一般是多少",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "系统状态怎么样",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "规则全跑一遍",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "清单上有没有快停产的料需要盯一下",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "PCB的电源线宽度够不够",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "看下帮助",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "这条规则为什么违规",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "检查模数分离",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "校验BOM中的封装型号是否匹配",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "原理图画布缩小一点",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "核查一下这颗排针的静态电流是否超标",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "帮我评估一下PCB设计质量",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "定制一条过孔密度的检查规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "造一个校验元件值范围的校验函数",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "分析一下这个示波器波形",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我审查一下PCB设计",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "生成一个检查电源完整性的脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "模拟地和数字地为什么要分开？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "系统状态怎么样",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "查看系统信息",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "这块板的层叠结构有问题吗？",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "检查一下模拟数字隔离",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "写一个检查位号连续性的脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "这几个元件哪家有现货？",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "帮我分析一下这张电路图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "把版图画布平移一下",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "讲讲差分信号的好处",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "板边的间距够不够？",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "帮我写个自动化测试",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "查一下0805封装的功率能到多少",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "过滤出所有LDO",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "说说你对接地设计的理解",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "什么是去耦电容？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "看看这个3D图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "这个波形是不是振铃了",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我合并BOM中的同类元件",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "截图里的走线有问题吗？",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "核对一下排针的实际取值跟计算值对不对得上",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "这张元器件布局怎么样？",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "检查一下复位电路是否完整",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "介绍一下STM32F407的特点",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "0.5A走多宽的线",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "输出BOM表格",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "LDO的选型要注意什么？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "把规则检查跑完之后，再评估一下这块板的EMC表现",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "把分析结果导出",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "查知识库里复位电路的规定",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "跑一下BOM健康",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "打开BOM.xlsx",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "这颗ESD保护管的耐压值标的是多少",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "帮我选一颗晶振",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "先出一份违规汇总，然后帮我看看这张热成像图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "写一个检查位号连续性的脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "统计元件类型分布",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "帮我整一个自动检查丝印方向的脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "造一个自动比对两版BOM差异的脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "推荐一些DC-DC的替代料",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "这个原理图里有没有画错的地方",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "定制一个检查项，专门看BOM里有没有漏登记的元件",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "为什么要在芯片旁边放去耦电容？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "输出BOM表格",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "帮我造一个检查位号连续性的小工具",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "系统状态怎么样",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "生成交互式物料清单",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "定制一条过孔密度的检查规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "先查一下STM32F103的规格参数，然后给我讲讲LDO和DCDC的区别",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "介绍一下AIR32F103的特点",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "BOM导出为Excel",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "什么是去耦电容？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "推荐个5V的LDO",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "在生成检测报告之前，先检查一下板边间距够不够",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "把画布放大一点",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "生成HTML交互式BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "帮我看看这截图里的焊盘",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "看看这颗MCU的固件版本是多少",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "PCB画布缩小一点",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "怎么把电源完整性做得更好",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "汇总信息",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "生成网页版BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "生成一个二极管的验证规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "DC-DC的封装尺寸是多少",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "所有规则都检查一遍",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "这颗电阻的耐压值标的是多少",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "帮我评估一下供货风险",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "BOM导出为Excel",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "定制一个检查项，专门看BOM里有没有漏登记的元件",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "哪些料已经EOL了",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "生成一份交互式BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "帮我看看这个示波器截图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "模拟和数字区域分开了吗？",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "做一个元件分类统计",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "PCB导入了吗",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "帮我总体评价一下这次设计",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "查一下USB座的规格书",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "生成一个检查爬电距离的脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "生成144脚芯片的去耦电容规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "看看有没有间距违规",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "检查位号有没有冲突",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "执行设计规则检查",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "帮我生成一份DRC报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "生成网页版BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "显示BOM统计信息",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "打开pcb_data.json",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "筛选出所有LQFP-48封装的TF卡座",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "检查走线有没有问题",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "把违规明细导出成表格",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "讲讲这条规则的依据",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "显示BOM概览",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "差分对有没有等长",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "说说这个违规的原理",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "计算100mA需要的线宽",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "0805的LED耐压一般是多少",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "帮我查一下这个型号的硬件版本号",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "BGA-256的TVS管耐压一般是多少",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "检查一下阻抗匹配是否合规",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "飞线是什么意思？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "BOM里有多少个继电器",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "查一下立创商城的库存",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "列出所有可用的操作",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "帮我看看这张DCDC电源板的原理图截图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "BOM合并",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "帮我生成一份DRC报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "层叠设计合不合理",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "帮我找一下nRF52840的数据手册",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "帮我选个AIR32F103",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "帮我写个脚本检查模拟数字分离",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "造一个校验元件值范围的校验函数",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "多智能体审查一下这块板",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "先帮我分析一下这张原理图截图，然后把发现的问题整理成一份报告",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "整一个BOM编码规范的校验脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "帮我分析这个晶振输出波形的示波器波形",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "这个CH32V307有几个UART串口",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "评估一下这块板的EMC表现",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "给我一份完整的评估报表",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "看看这个频谱图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "写一个自动检查阻抗匹配的函数",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "层叠结构有没有问题",
     "intent": "PCB_ANALYSIS"
   },
   {
@@ -976,83 +1828,363 @@
     "intent": "PCB_ANALYSIS"
   },
   {
-    "text": "推荐个5V的LDO",
-    "intent": "COMPONENT_LOOKUP"
+    "text": "这张元器件布局怎么样？",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "查一下重复",
+    "intent": "BOM_ANALYSIS"
   },
   {
     "text": "设计指南里板边间距怎么说的",
     "intent": "PCB_ANALYSIS"
   },
   {
-    "text": "这张图里的丝印标反了没有",
-    "intent": "VISUAL"
+    "text": "帮我查一下这个BOM的元件数量",
+    "intent": "BOM_ANALYSIS"
   },
   {
-    "text": "导入PCB文件",
+    "text": "地的设计有没有问题？",
     "intent": "PCB_ANALYSIS"
   },
   {
-    "text": "汇总信息",
+    "text": "知识库查询信号线间距",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "先看看这个PCB布局图有什么问题，看完之后输出一份分析文档",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "打开帮助页面",
     "intent": "LOCAL_ONLY"
   },
   {
-    "text": "现在软件是什么版本",
-    "intent": "LOCAL_ONLY"
+    "text": "这个ATmega328P有几个UART串口",
+    "intent": "COMPONENT_LOOKUP"
   },
   {
-    "text": "过孔为什么要盖油？",
-    "intent": "TEXT_CHAT"
+    "text": "创建一个去耦电容检查规则",
+    "intent": "CODE_RULE_GEN"
   },
   {
-    "text": "执行设计规则检查",
-    "intent": "RULE_CHECK"
+    "text": "哪种料采购最紧迫",
+    "intent": "BOM_HEALTH"
   },
   {
-    "text": "看下帮助",
-    "intent": "LOCAL_ONLY"
+    "text": "检查位号有没有冲突",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "整理下BOM",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "评估供应链风险",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "帮我选一颗运放",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "这块板的层叠结构有问题吗？",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "帮我生成一段过孔密度统计代码",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "创建一个PDN目标阻抗检查规则",
+    "intent": "CODE_RULE_GEN"
   },
   {
     "text": "热焊盘有什么用？",
     "intent": "TEXT_CHAT"
   },
   {
-    "text": "先筛选出所有0805封装的电阻，接着评估一下这批料的供货风险",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "这个元件在贸泽有没有货？",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "先出一份元件统计摘要，然后评估一下整个BOM的供货风险",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "过孔数量会不会太多？",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "列出BOM里的LED",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "现在软件是什么版本",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "导出一份CSV的BOM",
+    "text": "BOM导出为Excel",
     "intent": "REPORT_GEN"
   },
   {
-    "text": "PCB的电源线宽度够不够",
+    "text": "概览",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "查一下STM32F407的Flash容量",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "晶振的负载电容怎么选？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "这块板的层叠结构有问题吗？",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "按照参数归类物料",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "看看走线是否合理",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "这块板子的布线密度怎么样",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "帮我造一个检查BOM里料号重复的规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "BOM合并",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "整体布局有什么可以改进的地方",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "去耦电容位置合理吗",
     "intent": "RULE_CHECK"
+  },
+  {
+    "text": "看看这个元件有没有RoHS认证",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "看看软件版本号是多少",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "封装匹不匹配",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "看看这个元件有没有RoHS认证",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "查一下这个物料的库存",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "显示当前文件路径",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "筛选所有BGA-256电感",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "看看软件版本号是多少",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "看看这颗ESD保护管的存储温度裕量是否达标",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "查一下这几颗料是不是断供了",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "过孔为什么要盖油？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "统计元件类型分布",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "先看看哪些元件快停产了，接着生成一份供应链风险报告",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "概览",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "库存够吗",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "生成ESP32音频板的BOM明细报表",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "BOM里元件总数是多少",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "查一下RP2040的Flash容量",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "什么封装的电阻适合手焊？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "帮我写一个检查封装库一致性的规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "当前什么状态",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "ESD保护的常用方法有哪些？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "给个晶振选型建议",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "查一下AIR32F103的Flash容量",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "显示当前文件路径",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "先看看这个PCB布局图有什么问题，看完之后输出一份分析文档",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "现在系统什么状态",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "查一下RP2040的Flash容量",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "这个ATmega328P有几个UART串口",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "帮我合并BOM中的同类元件",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "按照参数归类物料",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "如何选择合适的LDO？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "重复检查",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "数数BOM里有多少个料",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "导出ESP32音频板的分析报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "先查一下这颗MOSFET的参数，然后给我介绍一下MOSFET的选型要点",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "合并相同的料号",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "筛选所有QFN-32运放",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "输出一份检查报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "核对一下BOM里元件的封装",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "打开PCB文件",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "统计BOM中三极管的数量",
+    "intent": "BOM_ANALYSIS"
   },
   {
     "text": "看看使用说明",
     "intent": "LOCAL_ONLY"
   },
   {
-    "text": "写一个检查位号连续性的脚本",
+    "text": "这个波形是不是振铃了",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "生成一个检查爬电距离的脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "差分线等长了吗",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "这个物料有没有停产？",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "放大看看这张原理图的细节",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "BGA-256封装的尺寸是多少？",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "帮我查一下这个型号的硬件版本号",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "校验BOM中的封装型号是否匹配",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "看看帮助文档",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "给我一个元件统计摘要",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "电机驱动板的走线宽度怎么样？",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "什么情况下需要加散热孔？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "物料清单整理",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "把工程信息显示出来",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "这个元件的引脚定义是什么？",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "帮我写个自动化测试",
     "intent": "CODE_RULE_GEN"
   },
   {
@@ -1060,103 +2192,67 @@
     "intent": "LOCAL_ONLY"
   },
   {
-    "text": "帮我核对BOM的封装信息",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "系统什么状态",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "生成一个电源树检查函数",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我放大看一下波形里的振铃",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "先把设计规则检查跑一遍，接着导出违规汇总",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "模拟数字地要不要分开",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "先看看哪些元件快停产了，接着生成一份供应链风险报告",
+    "text": "清单上有没有快停产的料需要盯一下",
     "intent": "BOM_HEALTH"
   },
   {
-    "text": "帮我检查过孔",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "把分析结果导出",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "写一段代码计算走线载流量",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "按照参数归类物料",
+    "text": "检查一下元件的封装对不对",
     "intent": "BOM_ANALYSIS"
   },
   {
-    "text": "看看这张阻抗仿真曲线",
-    "intent": "VISUAL"
+    "text": "显示帮助",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "显示当前文件路径",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "这些料的生命周期如何？",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "报表生成完之后，再帮我找找有没有更便宜的替代料",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "帮我分析BOM中的元件类型分布",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "生成一份交互式BOM",
+    "intent": "REPORT_GEN"
   },
   {
     "text": "看下帮助",
     "intent": "LOCAL_ONLY"
   },
   {
-    "text": "查一下立创商城的库存",
+    "text": "跑一下BOM健康",
     "intent": "BOM_HEALTH"
   },
   {
-    "text": "生成网页版BOM",
-    "intent": "REPORT_GEN"
+    "text": "怎么优化EMC",
+    "intent": "TEXT_CHAT"
   },
   {
-    "text": "这块板的电源设计好不好？",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "统计一下BOM里停产物料的行数",
+    "text": "BOM里继电器占了多少",
     "intent": "BOM_ANALYSIS"
   },
   {
-    "text": "电源板的电源线宽度够不够",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "波形怎么有振铃",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "帮我看看BOM有没有漏掉什么元件",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "封装匹不匹配",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "帮我挑一款三极管",
+    "text": "查一下ATmega328P的工作电压范围",
     "intent": "COMPONENT_LOOKUP"
   },
   {
-    "text": "给我一份本次审查的报告",
-    "intent": "REPORT_GEN"
+    "text": "估算BOM总成本",
+    "intent": "BOM_HEALTH"
   },
   {
-    "text": "导出CSV格式的BOM",
-    "intent": "REPORT_GEN"
+    "text": "这个USB座耐压多少",
+    "intent": "COMPONENT_LOOKUP"
   },
   {
-    "text": "这个原理图里有没有画错的地方",
+    "text": "先分析一下这个示波器波形，接着把异常点导出成清单",
     "intent": "VISUAL"
   },
   {
@@ -1164,71 +2260,1167 @@
     "intent": "REPORT_GEN"
   },
   {
-    "text": "电路板的电源线宽度够不够",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "电源纹波一般要求多少？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "做一个元件分类统计",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "PCB设计中有哪些常见问题？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "把清单里的料号去重统计一下",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "怎么优化稳定性",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "怎么把EMI抑制做得更好",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "导出CSV格式的BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "帮我造一个检查BOM里料号重复的规则",
+    "text": "帮我写一个检查封装库一致性的规则",
     "intent": "CODE_RULE_GEN"
   },
   {
-    "text": "过孔为什么要盖油？",
+    "text": "核查一下这颗DC-DC的电流余量够不够",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "过孔密度达标吗",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "可靠性方面有什么实用技巧",
     "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "看看当前打开了什么文件",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "导出当前分析结果",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "查看系统信息",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "这版BOM一共用了多少种元件",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "按照参数归类物料",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "叠层有没有问题",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "帮我查i.MX RT的主频",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "切换主题",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "查一下ESP32的Flash容量",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "地的设计有没有问题？",
+    "intent": "PCB_ANALYSIS"
   },
   {
     "text": "帮我评估一下PCB设计质量",
     "intent": "PCB_ANALYSIS"
   },
   {
-    "text": "看看BOM里有没有生命周期快结束的器件",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "看看有没有信号串扰的问题",
+    "text": "这块板的信号完整性风险大不大",
     "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "刷新统计页面",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "I2C波形波形怎么有振铃",
-    "intent": "VISUAL"
   },
   {
     "text": "估算BOM总成本",
     "intent": "BOM_HEALTH"
   },
   {
-    "text": "写个函数做板边间距检查",
+    "text": "分析一下走线的载流能力",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "规则全跑一遍",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "检查一下元件的封装对不对",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "SC-70的焊盘尺寸是多少？",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "用Python写个BOM编码规范检查",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "走线设计得合理吗",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "帮我算一下10A的走线要多宽",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "打开分析标签页",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "整理下BOM",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "定制一条过孔密度的检查规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "IPC标准对晶振电路有什么规定",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "检查BOM健康状态",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "写一个自动检查热焊盘的函数",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "给我一个元件统计摘要",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "显示BOM概览",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "分析一下这个热成像图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "生成STM32开发板的BOM明细报表",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "导出当前的BOM数据",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "统计元件类型分布",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "估一下物料总成本",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "把设计规则检查跑一下",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "现在软件是什么版本",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "显示BOM统计信息",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "先筛选出所有0805封装的电阻，接着评估一下这批料的供货风险",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "收起功能栏",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "分析PCB的电源分配网络",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "电源部分的布局合理吗",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "哪种料采购最紧迫",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "BOM导出为Excel",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "帮我把这张画布居中",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "把清单里的料号去重统计一下",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "导出STM32开发板的分析报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "写个函数做ESD保护检查",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "BOM里元件总数是多少",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "TF卡座的选型要注意什么？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "把布线画布拖动一下",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "导出一份CSV的BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "全板DRC跑一遍",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "帮我查一下这个型号的硬件版本号",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "帮我看看哪些元件涨价了",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "电源线宽达标吗",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "过孔会不会太密",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "给我一份本次审查的报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "导出当前分析结果",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "筛一下USB座",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "先帮我分析一下这块板的布局，然后跑一遍设计规则检查",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "帮我查一下这个BOM的元件数量",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "检查一下复位电路的参数是否满足规范要求",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "讲讲这条规则的依据",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "什么封装的电阻适合手焊？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "重复检查",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "用Python写个BOM编码规范检查",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "走线设计得合理吗",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "画布缩小一些",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "PCB设计中有哪些常见问题？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "电容的选型要注意什么？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "把分析结果导出",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "过孔为什么要盖油？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "看看三极管在BOM里有几条",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "PDN阻抗达标了吗？",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "这张图里的丝印标反了没有",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "核对一下运放的实际取值跟计算值对不对得上",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "检查一下过孔密度的参数是否满足规范要求",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "看看有没有信号串扰的问题",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "分析一下这个热成像图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "生成交互式物料清单",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "生成一份交互式BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "在检查走线有没有问题之前，先看看电源部分的布局合不合理",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "帮我看看这张PCB的原理图截图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "为什么要在芯片旁边放去耦电容？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "帮我搞一个自动统计BOM耗用数量的小工具",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "帮我搞一个自动统计BOM耗用数量的小工具",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "刷新一下界面",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "布线画布放大一点",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "重复检查",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "帮我生成一段过孔密度统计代码",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "这条规则为什么违规",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "帮我看看这张PCB的原理图截图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "看看哪些物料交期比较长",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "先帮我找这个运放的datasheet，顺便给我讲讲怎么选运放",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "校验BOM中的封装型号是否匹配",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "生成一个蜂鸣器的验证规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "当前什么状态",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "查一下规范里ESD保护的要求",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "看看这个3D图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "筛一下光耦",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "过滤出所有比较器",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "检查一下电源完整性",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "看看光耦在BOM里有几条",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "生成网页版BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "收起功能栏",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "帮我写个自动布局检查的小工具",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "把画布放大一点",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "叠层有没有问题",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "这些料的生命周期如何？",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "把违规明细导出成表格之后，再看看有没有锐角走线",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "电源线宽度够不够",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "做一个元件分布统计",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "查看PCB状态",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "先看看哪些元件快停产了，接着生成一份供应链风险报告",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "导出统计数据",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "看看库存还够不够",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "PCB设计中有哪些常见问题？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "这张元器件布局怎么样？",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "查询知识库里IPC-2221的载流规定",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "查一下这颗芯片的版本号是多少",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "BOM里电感用了几个",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "检查功率电感的信号完整性",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "看看这个波形有什么问题",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "生成ESP32音频板的BOM明细报表",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "为什么要在芯片旁边放去耦电容？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "怎么优化信号完整性",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "检查模数分离",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "2A信号线宽计算",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "列出所有可用的操作",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "过孔数量会不会太多？",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "这个二极管的参数是什么？",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "看看DCDC电源板的Layout截图有什么问题",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "写个规则检查锐角走线",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "把分析结果导出",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "看看这张PCB截图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "输出HTML格式的BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "帮我评估一下PCB设计质量",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "先帮我找这个运放的datasheet，顺便给我讲讲怎么选运放",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "这张图里的丝印标反了没有",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "系统状态怎么样",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "把PCB画布放大一些",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "创建一个过孔密度检查规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "已经EOL的器件还留在BOM里要不要换掉",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "导出一份CSV的BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "电源板的3D渲染图帮我看看",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "这几个元件哪家有现货？",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "这块板的可制造性如何？",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "看看这个PCB布局图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "系统状态怎么样",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "模拟地和数字地区分了吗",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "所有规则都检查一遍",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "这块板的可制造性如何？",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "估一下物料总成本",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "沉金和喷锡有什么区别？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "评估供应链风险",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "模拟地和数字地区分了吗",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "这个元件在Farnell有没有货？",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "版图画布居中显示",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "推荐个24V的LDO",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "看看哪些物料交期比较长",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "这颗二极管的漏电流一般是多少",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "帮我看看这张PCB的原理图截图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "先查一下这些料的价格，顺便把成本高的元件汇总成表",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "知识库查询晶振负载电容",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "帮我看看这块PCB的地处理得好不好",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "有没有断供风险的料帮我排查一下",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "这个元件在贸泽有没有货？",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "帮我搞一个规则检查BOM里的封装字段填没填错",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "先跑一遍全板DRC，跑完之后把违规项整理成报告",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "说说你对接地设计的理解",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "看看BOM里有没有生命周期快结束的器件",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "校验BOM中的封装型号是否匹配",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "先分析一下这个示波器波形，接着把异常点导出成清单",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "把这张布局截图放大帮我看看走线",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "先统计一下BOM里的元件数量，然后看看有没有缺货的料",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "生成一份交互式BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "分析一下走线的载流能力",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "散热能力方面有什么实用技巧",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "数一下BOM里的LED",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "查一下SOT-23封装的功率能到多少",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "做一个元件分类统计",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "输出一份检查报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "帮我计算10A电流的走线宽度",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "校验BOM中的封装型号是否匹配",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "BOM查重",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "每个IC都有去耦电容吗？",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "什么情况下需要加散热孔？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "1.5A走多宽的线",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "如何降低EMI干扰？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "有没有断供风险的料帮我排查一下",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "帮我挑一款LED",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "电源线宽度够不够",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "知识库里怎么规定PDN目标阻抗",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "显示PCB.json的路径",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "这张元器件布局怎么样？",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "设计指南里过孔密度怎么说的",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "帮我算一下2A的走线要多宽",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "查一下这个料的工作温度范围",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "什么情况下需要加散热孔？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "给个磁珠选型建议",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "帮我写一个Python脚本来分析BOM",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "看看BOM缺不缺料",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "看看这张电路板的布局截图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "这块板的信号完整性风险大不大",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "帮我看看哪些元件涨价了",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "把DRC全跑一遍",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "先看看哪些元件快停产了，接着生成一份供应链风险报告",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "已经EOL的器件还留在BOM里要不要换掉",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "导入PCB文件",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "合并相同的料号",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "截图里有什么问题",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "这张波形图有什么异常？",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "看看去耦电容放对没有",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "帮我确认一下软件的版本",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "分析一下这个热成像图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "看看PCB状态",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "看看这颗MCU的固件版本是多少",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "打开统计标签页",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "原理图画布缩小一点",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "把PCB画布放大一些",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "这些料的生命周期如何？",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "列出BOM里的LED",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "看看软件版本号是多少",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "生成一段校验代码",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "导出一份CSV的BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "过孔为什么要盖油？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "导出PCB的分析报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "合并相同的料号",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "看看布线是否合理",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "造一个校验元件值范围的校验函数",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "BOM里有什么缺货的",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "过孔会不会太密",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "查一下STM32F103的工作电压范围",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "这张布局图看着有没有明显缺陷",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我写一个检查封装库一致性的规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "信号完整性是个什么概念？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "把BOM导出成Excel",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "打开PCB文件",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "模数地需不需要分开",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "查看系统信息",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "定制一个检查项，专门看BOM里有没有漏登记的元件",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "找一下封装兼容的替代料",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "先把差分信号的优点讲清楚，然后帮我查这颗CAN收发器的规格",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "截图里有什么问题",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我看看这块板的3D渲染图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我合并BOM中的同类元件",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "说说你对接地设计的理解",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "帮我把原理图画布放大一些",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "i.MX RT有多少个GPIO",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "先看看走线是否合理，跑完之后把规则检查也过一遍",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "截图里的走线有问题吗？",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "先出一份元件统计摘要，然后评估一下整个BOM的供货风险",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "查一下这颗芯片的版本号是多少",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "LDO的典型应用电路是什么？",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "过孔数量会不会太多？",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "有没有断供风险的料帮我排查一下",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "合并相同的料号",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "看看这个PCB布局图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我生成一份DRC报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "核查一下这颗运放的静态电流是否超标",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "统计一下",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "写一个检查位号连续性的脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "生成一份交互式BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "1.5A走多宽的线",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "推荐一些运放的替代料",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "BOM导出为Excel",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "晶振的负载电容怎么选？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "BOM导出为Excel",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "安规间距一般要求多少？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "检查一下锐角走线的参数是否满足规范要求",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "看看TVS管的额定电压余量是否满足要求",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "过滤出所有二极管",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "BOM里有没有临停产的料",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "库存够吗",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "生成HTML的BOM页面",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "这个原理图截图帮我看看",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "位号有重复吗",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "什么是去耦电容？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "看看这张这块PCB的布局截图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "第二货源有哪些可以选",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "BOM里元件总数是多少",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "这个元件的引脚定义是什么？",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "定制一条过孔密度的检查规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "把DRC结果导出成报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "DRC跑一遍",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "层叠结构有没有问题",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "打开设置页面",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "造一个自动比对两版BOM差异的脚本",
     "intent": "CODE_RULE_GEN"
   },
   {
@@ -1240,871 +3432,27 @@
     "intent": "TEXT_CHAT"
   },
   {
-    "text": "这个布线方案合理吗？",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "创建一个过孔密度检查规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "看下帮助",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "AMS1117-3.3的datasheet",
+    "text": "这颗DC-DC的静态电流典型值多少",
     "intent": "COMPONENT_LOOKUP"
   },
   {
-    "text": "导出当前分析结果",
+    "text": "生成HTML的BOM页面",
     "intent": "REPORT_GEN"
   },
   {
-    "text": "如何降低EMI干扰？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "查一下BOM中有没有0603的元件",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "导出物料清单",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "看看这个Layout图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "定制一条过孔密度的检查规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "检查一下模拟数字隔离",
+    "text": "规则全跑一遍",
     "intent": "RULE_CHECK"
-  },
-  {
-    "text": "STM32和GD32有什么区别？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "生成一个电源树检查函数",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "先出一份违规汇总，然后帮我看看这张热成像图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "看看使用说明",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "SOD-323DC-DC的功率一般是多少",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "把主题换成深色模式",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "闭环验证这个修改",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "导出物料清单",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "帮我查这颗DC-DC的额定电压",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "导出当前分析结果",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "把分析结果导出",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "检查晶振的摆放位置",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "说说这个违规的原理",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "帮我写一个检查封装库一致性的规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我分析一下这张电路图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "帮我找一下RP2040的数据手册",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "统计元件类型分布",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "显示网表.net的路径",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "已经EOL的器件还留在BOM里要不要换掉",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "给我一份本次审查的报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "写一段代码计算走线载流量",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "USB座的ESR是多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "先跑一遍设计规则检查，然后帮我分析一下这块板的布局",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "帮我找一下STM32F103的数据手册",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "帮我查i.MX RT的主频",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "分析这个PCB截图中的问题",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "PCB现在什么状态",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "看看软件版本号是多少",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "这条规则的原理是什么",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "库存还够吗",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "设计指南里模拟数字分离怎么说的",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "帮我看看这截图里的焊盘",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "在生成评审报告之前，先帮我看看这张3D渲染图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "检查BOM健康状态",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "创建一个去耦电容检查规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "过孔会不会太密",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "清理一下搜索历史",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "这颗三极管的静态电流典型值多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "看看这个3D图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "帮我搜一下TF卡座的替代型号",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "找一下封装兼容的替代料",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "每个IC都有去耦电容吗？",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "5A要用多宽的铜线",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "帮我查STM32F407的主频",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "知识库查询锐角走线",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "有没有断供风险的料帮我排查一下",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "这块板的层叠结构有问题吗？",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "看看BOM里有没有生命周期快结束的器件",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "在生成评审报告之前，先帮我看看这张3D渲染图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "切到对比页面",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "BGA封装有什么优缺点？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "做一个元件分类统计",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "AMS1117-3.3的datasheet",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "在导出统计报表之前，先看看BOM里有没有采购风险的元件",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "看看PCB状态",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "常用的PCB板材有哪些？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "给我一个元件统计摘要",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "如何降低EMI干扰？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "把设计规则检查跑一下",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "做一个元件分类统计",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "BOM中SOP-8封装的元件有几个",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "怎么提高EMC性能",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "叠层有没有问题",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "PCB打样一般要多少钱？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "查重",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "PCB打样一般要多少钱？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "什么情况下需要做阻抗匹配？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "定制一条过孔密度的检查规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我生成一段过孔密度统计代码",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我看看BOM有没有漏掉什么元件",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "检查BOM健康状态",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "虚焊一般是什么原因引起的？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "筛选0402封装的比较器",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "这张元器件布局怎么样？",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "收起功能栏",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "解释一下这条规则的原理",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "检查BOM里开关的封装对不对",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "TF卡座的ESR是多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "查一下这颗芯片的版本号是多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "5A信号线宽计算",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "看看有没有信号串扰的问题",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "给个磁珠选型建议",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "汇总信息",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "切换主题",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "打开文件",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "帮我定制一条焊盘对称性规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "写一个检查位号连续性的脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "计算走线宽度",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "切到分析页面",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "查一下这颗芯片的版本号是多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "写一个自动检查热焊盘的函数",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "写一段代码来验证ESD保护",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "看看有什么功能",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "输出HTML格式的BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "帮我核对BOM的封装信息",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "解释一下这条规则的原理",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "创建自定义的PCB检查项",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "把违规明细导出成表格之后，再看看有没有锐角走线",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "看看设置页面的内容",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "定制一个检查项，专门看BOM里有没有漏登记的元件",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "先讲讲什么是PDN，然后帮我查一下这款电源芯片的规格",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "PCB散热怎么样？",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "这张方波波形图的振铃是怎么回事",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "生成HTML交互式BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "查一下立创商城的库存",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "BOM中有没有采购风险的元件？",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "先把设计规则检查跑一遍，接着导出违规汇总",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "BOM查重",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "帮我看看电磁兼容方面怎么样",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "走线设计得合理吗",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "输出一份检查报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "帮我看看这截图里的焊盘",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "先查一下STM32F103的规格参数，然后给我讲讲LDO和DCDC的区别",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "导出CSV格式的BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "BOM里二极管占了多少",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "生成设计规则检查报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "看看BOM中哪些电阻可以合并",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "帮我算一下2A的走线要多宽",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "查一下ESD保护管的规格书",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "这张热成像图里LDO输出端是不是过热",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "LED的选型要注意什么？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "位号有重复吗",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "帮我写个自动化测试",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "把这张布局截图放大帮我看看走线",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "哪些料已经EOL了",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "推荐一款电阻",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "封装匹配检查",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "看看这个波形有什么问题",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "沉金和喷锡有什么区别？",
-    "intent": "TEXT_CHAT"
   },
   {
     "text": "帮我分析BOM中的元件类型分布",
     "intent": "BOM_ANALYSIS"
   },
   {
-    "text": "帮我验证这个设计建议",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "差分对有没有等长",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "帮我看看这截图里的焊盘",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "帮我找更便宜的替代料",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "检查一下复位电路是否完整",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "这张元器件布局怎么样？",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "生成一份交互式BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "分析这个PCB截图中的问题",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "这块板的层叠结构有问题吗？",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "封装匹配检查",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "生成ESP32音频板的BOM明细报表",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "哪种料采购最紧迫",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "三极管的封装尺寸是多少",
+    "text": "找一款9V转3.3V的LDO",
     "intent": "COMPONENT_LOOKUP"
   },
   {
-    "text": "写一个封装验证的规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "评估走线是否合理",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "帮我评估一下PCB设计质量",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "回流焊和波峰焊有什么区别？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "导入PCB文件",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "帮我生成一段过孔密度统计代码",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "检查一下复位电路是否完整",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "看看这个Layout图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "过孔数量会不会太多？",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "设计指南里阻抗匹配怎么说的",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "帮我放大看一下波形里的振铃",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "看看有没有间距违规",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "汇总信息",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "这块板子的布线密度怎么样",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "查一下这个料的工作温度范围",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "看看库存还够不够",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "电源线宽达标吗",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "BOM里有多少个ESD保护管",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "PCB打样一般要多少钱？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "帮我看看电磁兼容方面怎么样",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "现在系统什么状态",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "这些料的生命周期如何？",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "显示当前文件路径",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "哪些料已经EOL了",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "导出当前分析结果",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "把违规明细导出成表格之后，再看看有没有锐角走线",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "检查BOM健康状态",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "先把设计规则检查跑一遍，接着导出违规汇总",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "生成一个电源树检查函数",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "过孔会不会太密",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "打开PCB文件",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "检查BOM健康状态",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "筛选出SOP-8的TVS管",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "在检查物料库存之前，先把BOM按封装分组统计一下",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "整一个校验BOM封装匹配的检查函数",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "10A走多宽的线",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "BOM查重",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "这个二极管的参数是什么？",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "把DRC结果导出成报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "写一个检查位号连续性的脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "这个设计有什么隐患？",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "帮我放大看一下波形里的振铃",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "统计一下用了哪些封装",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "输出BOM表格",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "查一下模拟数字分离的相关标准",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "这条规则为什么违规",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "列出所有可用的操作",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "当前项目信息",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "查一下差分对的相关标准",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "沉金和喷锡有什么区别？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "把这张布局截图放大帮我看看走线",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "打开设置页面",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "给我讲讲PCB打样要花多少钱，然后帮我找一下这款MCU的数据手册",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "先查一下这颗MOSFET的参数，然后给我介绍一下MOSFET的选型要点",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "把BOM导出成Excel",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "按照参数归类物料",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "去耦电容位置合理吗",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "帮我看看这块板的3D渲染图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "生成交互式物料清单",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "0402的焊盘尺寸是多少？",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "先出一份元件统计摘要，然后评估一下整个BOM的供货风险",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "加载PCB",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "BOM合并",
+    "text": "整理下BOM",
     "intent": "BOM_ANALYSIS"
   },
   {
@@ -2112,1491 +3460,103 @@
     "intent": "CODE_RULE_GEN"
   },
   {
-    "text": "合并相同的料号",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "查重",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "这版BOM一共用了多少种元件",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "生成一份设计评审报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "统计一下BOM的总价",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "统计一下BOM的总价",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "这个CH32V307有几个UART串口",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "筛选出1206的LED",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "继电器的ESR是多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "差分阻抗检查一下",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "输出一份检查报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "帮我挑一款比较器",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "检查BOM中哪些元件缺货",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "统计元件类型分布",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "生成一个电源树检查函数",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "检查一下阻抗匹配是否合规",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "这块板的层叠结构有问题吗？",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "怎么优化电源完整性",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "晶振的负载电容怎么选？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "帮我整理一下物料清单.csv",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "叠层有没有问题",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "先帮我分析一下这张原理图截图，然后把发现的问题整理成一份报告",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "截图里有什么问题",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "写一个检查位号连续性的脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我生成一份DRC报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "查一下这颗STM32F103的工作温度上限",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "这张元器件布局怎么样？",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "ESP32的RAM容量是多大",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "生成一个磁珠的验证规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我分析一下这张电路图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "模拟数字地要不要分开",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "先检查一下BOM的健康状况，然后把结果导出成一份报表",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "检查一下元件的封装对不对",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "说说你对接地设计的理解",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "筛选出所有QFN-32封装的排针",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "查一下STM32F103的工作电压范围",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "PCB现在什么状态",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "检查一下走线间距",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "BOM合并",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "封装匹配检查",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "BOM里电感用了几个",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "看看软件版本号是多少",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "把违规明细导出成表格",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "帮我写个脚本检查模拟数字分离",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "2A要用多宽的铜线",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "ESP32音频板的电源线宽度够不够",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "生成设计规则检查报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "把界面切到统计页面",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "查一下这颗芯片的版本号是多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "电源线宽达标吗",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "解释下这条规则",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "物料够不够",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "可靠性方面有什么实用技巧",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "UART波形波形怎么有振铃",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "BOM一共有多少个元件",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "输出HTML格式的BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "统计元件类型分布",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "估算BOM总成本",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "先看看BOM缺不缺料，然后统计一下BOM里的元件数量",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
     "text": "帮我看看这截图里的焊盘",
     "intent": "VISUAL"
   },
   {
-    "text": "帮我跑一下所有DRC规则",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "生成交互式物料清单",
+    "text": "导出统计数据",
     "intent": "REPORT_GEN"
   },
   {
-    "text": "导出CSV格式的BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "DRC检查",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "PCB加载好了吗",
+    "text": "PCB的电源网络能承载多大电流？",
     "intent": "PCB_ANALYSIS"
   },
   {
-    "text": "先帮我分析一下这张原理图截图，然后把发现的问题整理成一份报告",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "导出一份BOM汇总",
+    "text": "导出当前分析结果",
     "intent": "REPORT_GEN"
   },
   {
-    "text": "用Python写个BOM编码规范检查",
+    "text": "整一个校验BOM封装匹配的检查函数",
     "intent": "CODE_RULE_GEN"
   },
   {
-    "text": "这个设计有什么隐患？",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "BGA封装有什么优缺点？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "有没有元件快停产了？",
+    "text": "已经EOL的器件还留在BOM里要不要换掉",
     "intent": "BOM_HEALTH"
   },
   {
-    "text": "BOM里有多少个继电器",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "介绍一下AIR32F103的特点",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "0603封装的电阻功率一般是多少？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "帮我做一次完整的DRC检查",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "走线宽度 5A",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "导出PCB的分析报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "清单上有没有快停产的料需要盯一下",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "统计一下BOM里停产物料的行数",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "过孔会带来什么问题？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "常用的PCB板材有哪些？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "帮我看看这块板的3D渲染图",
+    "text": "看看这个3D图",
     "intent": "VISUAL"
-  },
-  {
-    "text": "PCB现在什么状态",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "帮我查一下这个BOM的元件数量",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "导出当前的BOM数据",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "做一个元件分类统计",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "电源线宽度够不够",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "给我一份本次审查的报告",
-    "intent": "REPORT_GEN"
   },
   {
     "text": "帮我分析一下这张PCB截面图",
     "intent": "VISUAL"
   },
   {
-    "text": "PCB走线拐直角有什么不好？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "切到分析页面",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "先查一下这颗MOSFET的参数，然后给我介绍一下MOSFET的选型要点",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "写一段代码计算走线载流量",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "看看这个元件有没有RoHS认证",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "把界面切到分析页面",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "分析一下走线的载流能力",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "检查设计规则",
+    "text": "看看晶振电路有没有问题",
     "intent": "RULE_CHECK"
   },
   {
-    "text": "生成一个二极管的验证规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "系统状态怎么样",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "帮我生成一段过孔密度统计代码",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我看看这块PCB的地处理得好不好",
+    "text": "查知识库里热焊盘的规定",
     "intent": "PCB_ANALYSIS"
   },
   {
-    "text": "帮我看看这块PCB的地处理得好不好",
+    "text": "当前PCB的状态",
     "intent": "PCB_ANALYSIS"
   },
   {
-    "text": "帮我生成一份DRC报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "DFN-10的焊盘尺寸是多少？",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "帮我整理一下BOM.xlsx",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "层叠设计合不合理",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "怎么优化EMI抑制",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "显示帮助",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "帮我整一个自动检查丝印方向的脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我选一颗晶振",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "导出CSV格式的BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "计算100mA需要的线宽",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "物料清单整理",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "STM32和GD32有什么区别？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "生成一份交互式BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "看看这个Layout图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "怎么优化EMC",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "看看哪些物料交期比较长",
+    "text": "推荐一些TVS管的替代料",
     "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "这条规则的原理是什么",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "创建一个阻抗匹配检查规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我搜一下光耦的替代型号",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "看看这个Layout图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "这几个元件哪家有现货？",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "先查一下STM32F103的规格参数，然后给我讲讲LDO和DCDC的区别",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "四层板和两层板有什么差别？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "信号完整性是个什么概念？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "运行DRC",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "现在系统什么状态",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "定制一个检查项，专门看BOM里有没有漏登记的元件",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "检查LDO输出端的信号完整性",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "估一下物料总成本",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "把主题换成深色模式",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "库存够吗",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "写一个检查位号连续性的脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "生成HTML交互式BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "怎么优化EMC",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "查看系统信息",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "去耦电容位置合理吗",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "做一个元件分类统计",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "怎么把电源完整性做得更好",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "查重",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "BGA封装有什么优缺点？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "先出一份元件统计摘要，然后评估一下整个BOM的供货风险",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "看下帮助",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "看看走线是否合理",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "电源线宽度够不够",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "当前什么状态",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "去耦电容位置合理吗",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "写一个封装验证的规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我选一颗运放",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "切到分析页面",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "帮我评估一下供货风险",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "核对一下BOM里元件的封装",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "PCB散热怎么样？",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "帮我生成一个检查脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "这个设计有什么隐患？",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "查看当前状态",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "估一下物料总成本",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "整理下BOM",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "打开设置页面",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "对比两个BOM的差异",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "PCB走线拐直角有什么不好？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "什么情况下需要加散热孔？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "整理下BOM",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "这个电感的工作频率是多少？",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "给个磁珠选型建议",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "估一下物料总成本",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "PCB走线拐直角有什么不好？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "这个光耦的参数是什么？",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "帮我检查BOM的健康状况",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "AMS1117-3.3的datasheet",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "写一个自动检查阻抗匹配的函数",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "显示帮助",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "看看这个Layout图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "整理一下物料清单",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "创建自定义的PCB检查项",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "位号查重",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "还缺料吗",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "IPC标准对晶振电路有什么规定",
-    "intent": "PCB_ANALYSIS"
   },
   {
     "text": "用Python写个BOM编码规范检查",
     "intent": "CODE_RULE_GEN"
   },
   {
-    "text": "生成交互式物料清单",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "有没有断供风险的料帮我排查一下",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "刷新一下界面",
+    "text": "看看帮助文档",
     "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "查看系统信息",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "帮我写个脚本检查差分对",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "检查一下元件的封装对不对",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "检查一下复位电路是否完整",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "筛选出所有LQFP-48封装的TF卡座",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "帮我检查BOM的健康状况",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "验证这条设计建议",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "这个布线方案合理吗？",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "生成一个ESD保护管的验证规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "生成一份交互式BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "检查位号有没有冲突",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "帮我生成DCR检查代码",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "把违规明细导出成表格",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "帮我找更便宜的替代料",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "把DRC结果导出成报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "帮我放大看一下波形里的振铃",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "整理下BOM",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "ESD保护的常用方法有哪些？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "检查BOM中哪些元件缺货",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "过滤出所有比较器",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "把主题换成深色模式",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "帮我核对BOM的封装信息",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "写一段代码来验证板边间距",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "已经EOL的器件还留在BOM里要不要换掉",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "输出HTML格式的BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "有没有位号重复的情况？",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "帮我看看电磁兼容方面怎么样",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "哪种料采购最紧迫",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "显示BOM统计信息",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "解释下这条规则",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "看看BOM里有没有生命周期快结束的器件",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "热焊盘有什么用？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "给个晶振选型建议",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "写一个自动检查晶振负载电容的函数",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "分析一下这个示波器波形",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "写一段代码来验证去耦电容",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "列出所有可用的操作",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "什么封装的电阻适合手焊？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "查一下这个物料的库存",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "把界面切到统计页面",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "封装匹不匹配",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "RP2040的供电电压范围是多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "看看这张阻抗仿真曲线",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "分析一下这个热成像图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "已经EOL的器件还留在BOM里要不要换掉",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "生成一份交互式BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "看看这块PCB的Layout截图有什么问题",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "PCB加载好了吗",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "这个设计有什么隐患？",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "导出一份CSV的BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "DRC检查",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "分析一下这个示波器波形",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "生成自动化BOM校验脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "加载PCB",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "这张热成像图里模拟区域是不是过热",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "0603封装的电阻功率一般是多少？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "找一个5V转3.3V的LDO",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "把界面切到报告页面",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "这块板的层叠结构有问题吗？",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "给我一份本次审查的报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "模拟地和数字地区分了吗",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "这个波形是不是振铃了",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "四层板和两层板有什么差别？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "清单上有没有快停产的料需要盯一下",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "先帮我分析一下这块板的布局，然后跑一遍设计规则检查",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "写一个检查位号连续性的脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "查一下这个DC-DC的耗散功率有多大",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "列出所有可用的操作",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "显示当前文件路径",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "帮我看看这块板的3D渲染图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "生成STM32开发板的BOM明细报表",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "帮我查STM32F407的主频",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "先查一下这些料的价格，顺便把成本高的元件汇总成表",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "什么封装的电阻适合手焊？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "关闭BOM.csv",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "这几个元件哪家有现货？",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "看看哪些物料交期比较长",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "评估供应链风险",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "BGA封装有什么优缺点？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "库存够吗",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "先帮我分析一下这张原理图截图，然后把发现的问题整理成一份报告",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "打开设置页面",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "这条规则为什么违规",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "过孔为什么要盖油？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "帮我看看这截图里的焊盘",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "地的设计有没有问题？",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "晶振的负载电容对吗？",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "看看DCDC电源板的Layout截图有什么问题",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "统计一下BOM里停产物料的行数",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "执行设计规则检查",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "做一个元件分布统计",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "帮我跑一下所有DRC规则",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "生成一份设计评审报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "如何降低EMI干扰？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "如何选择合适的LDO？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "整一个校验BOM封装匹配的检查函数",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我合并BOM中的同类元件",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "帮我找更便宜的替代料",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "这块PCB的电源线宽度够不够",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "概览",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "这张布局图看着有没有明显缺陷",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "输出BOM表格",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "显示BOM统计信息",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "哪种料采购最紧迫",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "把这张布局截图放大帮我看看走线",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "查一下立创商城的库存",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "系统状态怎么样",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "DRC跑一遍",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "虚焊一般是什么原因引起的？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "生成一个运放的验证规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我看看BOM有没有漏掉什么元件",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "先帮我分析一下这块板的布局，然后跑一遍设计规则检查",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "这颗电阻的耐压值标的是多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "生成交互式物料清单",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "查一下缺料的元件",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "ESP32音频板的电源线宽度够不够",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "电源纹波一般要求多少？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "这个波形是不是振铃了",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "STM32F103有多少个GPIO",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "AMS1117-3.3的datasheet",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "先分析一下PCB的信号完整性，接着检查一下走线间距",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "清理一下搜索历史",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "帮我验证这个设计建议",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "帮我写一个锐角走线的DRC规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "CH32V307的RAM容量是多大",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "这块板的信号完整性风险大不大",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "帮我生成一个检查脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "飞线是什么意思？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "查看系统信息",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "为什么要在芯片旁边放去耦电容？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "看看BOM里有没有生命周期快结束的器件",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "帮我写个自动化测试",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我评估一下供货风险",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "PCB现在什么状态",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "先统计一下BOM里的元件数量，然后看看有没有缺货的料",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "沉金和喷锡有什么区别？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "检查一下电源完整性",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "系统什么状态",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "跑一下过孔密度检查",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "什么情况下需要做阻抗匹配？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "给我一份完整的评估报表",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "把分析结果导出",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "位号查重",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "这颗TVS管的静态电流典型值多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "为什么要在芯片旁边放去耦电容？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "模拟数字地分不分开",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "什么情况下需要加散热孔？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "看看有没有间距违规",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "清单上有没有快停产的料需要盯一下",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "给我一份本次审查的报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "查看当前状态",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "层叠设计合不合理",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "在检查走线有没有问题之前，先看看电源部分的布局合不合理",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "帮我分析一下这张电路图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "分析一下走线的载流能力",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "查一下这个物料的库存",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "写一个自动检查模拟数字分离的函数",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "把画布缩放到合适大小",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "用Python写个BOM编码规范检查",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "过滤出所有LDO",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "给我讲讲PCB打样要花多少钱，然后帮我找一下这款MCU的数据手册",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "把违规明细导出成表格",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "这颗磁珠的耐压值标的是多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "生成HTML交互式BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "显示BOM.xlsx的路径",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "库存够吗",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "有没有锐角走线？",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "这张元器件布局怎么样？",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "分析一下这个示波器波形",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "把主题换成深色模式",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "在生成评审报告之前，先帮我看看这张3D渲染图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "如何降低EMI干扰？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "这颗继电器的静态电流典型值多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "四层板和两层板有什么差别？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "这块板子的布线密度怎么样",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "清单上有没有快停产的料需要盯一下",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "有没有锐角走线？",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "把DRC结果导出成报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "料号查重",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "显示BOM统计信息",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "AI智能合并元件",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "整体布局有什么可以改进的地方",
-    "intent": "PCB_ANALYSIS"
   },
   {
     "text": "差分线等长了吗",
     "intent": "RULE_CHECK"
   },
   {
-    "text": "查一下规范里ESD保护的要求",
-    "intent": "PCB_ANALYSIS"
+    "text": "输出HTML格式的BOM",
+    "intent": "REPORT_GEN"
   },
   {
-    "text": "这个光耦的参数是什么？",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "查一下这个排针的耗散功率有多大",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "看看电源板的Layout截图有什么问题",
+    "text": "放大看看这张原理图的细节",
     "intent": "VISUAL"
   },
   {
-    "text": "磁珠的封装尺寸是多少",
+    "text": "生成一份交互式BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "说说这个违规的原理",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "沉金和喷锡有什么区别？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "PCB走线拐直角有什么不好？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "看看软件版本号是多少",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "帮我挑一款二极管",
     "intent": "COMPONENT_LOOKUP"
   },
   {
-    "text": "这条规则为什么违规",
+    "text": "把版图画布平移一下",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "核查一下开关的漏电流是否在允许范围内",
     "intent": "RULE_CHECK"
   },
   {
@@ -3604,175 +3564,79 @@
     "intent": "REPORT_GEN"
   },
   {
-    "text": "查一下这颗AIR32F103的工作温度上限",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "GD32的RAM容量是多大",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "分析一下这个示波器波形",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "这块板的信号完整性风险大不大",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "关闭坐标文件.csv",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "分析一下这个热成像图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "整一个校验BOM封装匹配的检查函数",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "先出一份违规汇总，然后帮我看看这张热成像图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "检查BOM中哪些元件缺货",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "过孔为什么要盖油？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "写一个封装验证的规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "设计指南里过孔密度怎么说的",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "这块板的电源设计好不好？",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "这个布线方案合理吗？",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "打开元件表.xlsx",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "这些料的生命周期如何？",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "去耦电容位置合理吗",
+    "text": "先检查一下去耦电容放对没有，然后生成一份检查报告",
     "intent": "RULE_CHECK"
   },
   {
-    "text": "BOM里有多少个LDO",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "PCB打样一般要多少钱？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "写一个封装验证的规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "STM32和GD32有什么区别？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "查一下STM32F103的工作电压范围",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "2A要用多宽的铜线",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "把DRC结果导出成报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "这些料的生命周期如何？",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "生成网页版BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "这张元器件布局怎么样？",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "这张波形图有什么异常？",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "生成一个电源树检查函数",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "生成一个检查信号完整性的脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "有没有提升电源完整性的办法",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "看看有没有重复的位号",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "估算BOM总成本",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "这张时钟信号波形图的振铃是怎么回事",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "帮我定制一条焊盘对称性规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我挑一款二极管",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "看看使用说明",
+    "text": "把PCB画布放大一些",
     "intent": "LOCAL_ONLY"
   },
   {
-    "text": "只看0402封装的TVS管",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "生成一个电源树检查函数",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我定制一条焊盘对称性规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我看看这个示波器截图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "把违规明细导出成表格",
+    "text": "做一个元件分布统计",
     "intent": "REPORT_GEN"
   },
   {
-    "text": "查一下ATmega328P的工作电压范围",
+    "text": "有没有24V转3.3V的LDO",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "热焊盘有什么用？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "分析这个PCB截图中的问题",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我生成一段过孔密度统计代码",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "写个规则检查PDN目标阻抗",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "这版BOM一共用了多少种元件",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "生成交互式物料清单",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "评估供应链风险",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "关闭网表.net",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "先帮我分析一下这块板的布局，然后跑一遍设计规则检查",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "截图里有什么问题",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "先帮我分析一下这块板的布局，然后跑一遍设计规则检查",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "看看分析页面的内容",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "这个元件在Farnell有没有货？",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "模拟地和数字地为什么要分开？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "先把差分信号的优点讲清楚，然后帮我查这颗CAN收发器的规格",
     "intent": "COMPONENT_LOOKUP"
   },
   {
@@ -3780,755 +3644,19 @@
     "intent": "BOM_ANALYSIS"
   },
   {
-    "text": "检查BOM里电容的封装对不对",
-    "intent": "BOM_ANALYSIS"
+    "text": "先出一份违规汇总，然后帮我看看这张热成像图",
+    "intent": "VISUAL"
   },
   {
-    "text": "层叠结构有没有问题",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "生成元件清单报表",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "看看软件版本号是多少",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "查看PCB状态",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "介绍一下STM32F407的特点",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "电容的引脚数是多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "PCB走线拐直角有什么不好？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "评估供应链风险",
+    "text": "有没有断供风险的料帮我排查一下",
     "intent": "BOM_HEALTH"
   },
   {
-    "text": "整体布局有什么可以改进的地方",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "分析PCB的电源分配网络",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "统计元件类型分布",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "导出一份CSV的BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "这颗晶振的静态电流典型值多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "帮我整一个自动检查丝印方向的脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "看看关键信号的回流路径",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "定制一个检查项，专门看BOM里有没有漏登记的元件",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "把清单里的料号去重统计一下",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "帮我查ATmega328P的主频",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "检查走线有没有问题",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "查一下这颗AIR32F103的工作温度上限",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "四层板和两层板有什么差别？",
+    "text": "有没有提升散热能力的办法",
     "intent": "TEXT_CHAT"
   },
   {
-    "text": "给我一份本次审查的报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "评估一下这块板的EMC表现",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "生成ESP32音频板的BOM明细报表",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "看看这个波形有什么问题",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "检查一下模数地分离",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "生成一个电源树检查函数",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "哪种料采购最紧迫",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "电源线宽达标吗",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "把画布放大一点",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "生成一个检查阻抗匹配的脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "过孔数量会不会太多？",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "帮我算一下500mA的走线要多宽",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "查重",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "这个电感的工作频率是多少？",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "数数BOM里有多少个料",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "这个光耦太贵了，有没有便宜的？",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "系统状态怎么样",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "这个开关耐压多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "这个ATmega328P有几个UART串口",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "帮我看看这个示波器截图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "这块板的层叠结构有问题吗？",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "整理一下物料清单",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "晶振输出波形波形上有振铃是怎么回事",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "导出STM32开发板的分析报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "这个光耦太贵了，有没有便宜的？",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "把画布缩放到合适大小",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "EMI抑制方面有什么实用技巧",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "这张波形图有什么异常？",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "查一下这颗CH32V307的工作温度上限",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "看看审查页面的内容",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "生成一个电源树检查函数",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "过孔会带来什么问题？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "按照参数归类物料",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "看看我的PCB过EMC有没有问题",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "散热能力方面有什么实用技巧",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "生成BOM统计报表",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "这张正弦波波形图的振铃是怎么回事",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "生成一个检查电源完整性的脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "这个波形是不是振铃了",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "帮我查一下这个BOM的元件数量",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "什么封装的电阻适合手焊？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "先检查一下BOM的健康状况，然后把结果导出成一份报表",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "走线宽度 800mA",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "帮我写个自动化测试",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "这颗MOSFET的漏电流一般是多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "当前什么状态",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "生成HTML交互式BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "查询ATmega328P的规格参数",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "查一下这颗ATmega328P的工作温度上限",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "显示BOM概览",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "BOM中TO-220封装的元件有几个",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "当前项目信息",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "BOM里有什么缺货的",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "这个波形是不是振铃了",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "这个元件在华秋有没有货？",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "帮我合并BOM中的同类元件",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "帮我评估一下供货风险",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "帮我找更便宜的替代料",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "帮我看看这张电源板的原理图截图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "为什么要在芯片旁边放去耦电容？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "做一个元件分类统计",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "显示PCB.json的路径",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "说说这个违规的原理",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "层叠结构有没有问题",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "生成一份交互式BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "导出当前分析结果",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "先把BOM里的同类元件合并一下，跑完之后看看哪些物料有停产风险",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "给我讲讲PCB打样要花多少钱，然后帮我找一下这款MCU的数据手册",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "先筛选出所有0805封装的电阻，接着评估一下这批料的供货风险",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "估一下物料总成本",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "整一个BOM编码规范的校验脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "电源线宽度够不够",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "帮我解释一下PDN是什么",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "显示当前文件路径",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "看看这张阻抗仿真曲线",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "帮我定制一条焊盘对称性规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "先看看BOM缺不缺料，然后统计一下BOM里的元件数量",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "帮我看看这块板的3D渲染图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "检查一下走线间距",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "评估一下这块板的EMC表现",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "查一下这几颗料是不是断供了",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "四层板和两层板有什么差别？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "BOM里继电器占了多少",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "TF卡座的选型要注意什么？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "电源走线的宽度够不够承载这个电流？",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "什么情况下需要加散热孔？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "帮我计算10A电流的走线宽度",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "这个开关太贵了，有没有便宜的？",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "这个ATmega328P有几个UART串口",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "DO-214AC运放的功率一般是多少",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "显示帮助",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "帮我分析一下这张这块板子的照片",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "用Python写个BOM编码规范检查",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "给我一份完整的评估报表",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "过孔会带来什么问题？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "1.5A走多宽的线",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "生成一个TF卡座的验证规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "看看这个元件有没有RoHS认证",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "先讲讲什么是PDN，然后帮我查一下这款电源芯片的规格",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "生成一个蜂鸣器的验证规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "查询CH32V307的规格参数",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "从截图分析一下PCB的问题",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "板边的间距够不够？",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "核对一下BOM里元件的封装",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "看看关键信号的回流路径",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "切到分析页面",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "帮我看看BOM有没有漏掉什么元件",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "看看晶振电路有没有问题",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "生成元件清单报表",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "位号查重",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "生成网页版BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "显示帮助",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "检查功率电感的信号完整性",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "打开设置页面",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "定制一条过孔密度的检查规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "给我一个元件统计摘要",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "给我一份完整的评估报表",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "导出ESP32音频板的分析报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "帮我生成一份DRC报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "查一下立创商城的库存",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "看看这个Layout图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "哪种料采购最紧迫",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "把LQFP-48的运放过滤出来",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "四层板和两层板有什么差别？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "查一下USB座的规格书",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "哪些物料只有单一货源",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "先讲讲什么是PDN，然后帮我查一下这款电源芯片的规格",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "说说你对接地设计的理解",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "电源纹波波形上有振铃是怎么回事",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "导入PCB文件",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "帮我分析一下这张ESP32音频板的照片",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "检查一下走线间距",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "这块板的信号完整性风险大不大",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "说说你对接地设计的理解",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "帮我分析BOM中的元件类型分布",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "帮我写个自动布局检查的小工具",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "这张SPI信号波形图的振铃是怎么回事",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "闭环验证这个修改",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "这张热成像图里高频区域是不是过热",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "这个元件在Farnell有没有货？",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "库存还够吗",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "做一个元件分类统计",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "DFN-10的焊盘尺寸是多少？",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "夜间模式怎么开",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "查一下这颗芯片的版本号是多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "整体布局有什么可以改进的地方",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "整体布局有什么可以改进的地方",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "这个原理图里有没有画错的地方",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "把画布缩放到合适大小",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "查一下缺料的元件",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "查一下比较器的规格书",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "PCB打样一般要多少钱？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "封装匹不匹配",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "写个函数做差分对检查",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "检查一下走线间距",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "输出HTML格式的BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "先看看这个PCB布局图有什么问题，看完之后输出一份分析文档",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "这个板子的实物照片，有什么问题？",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "打开文件",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "飞线是什么意思？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "这颗ESD保护管的耐压值标的是多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "把设计规则检查跑一下",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "查一下这颗ESP32的工作温度上限",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "这块板的电源设计好不好？",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "封装匹配检查",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "概览",
+    "text": "帮我把原理图画布放大一些",
     "intent": "LOCAL_ONLY"
   },
   {
@@ -4536,1047 +3664,63 @@
     "intent": "BOM_ANALYSIS"
   },
   {
-    "text": "回流焊和波峰焊有什么区别？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "看看有什么功能",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "打开PCB文件",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "这条规则的原理是什么",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "查看PCB状态",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "看看PCB状态",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "筛选出所有QFN-32封装的晶振",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "汇总信息",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "查询知识库里IPC-2221的载流规定",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "写一个自动检查热焊盘的函数",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "这个运放耐压多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "电容的选型要注意什么？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "帮我分析一下这张电路图",
+    "text": "分析这个PCB截图中的问题",
     "intent": "VISUAL"
-  },
-  {
-    "text": "概览",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "导出一份CSV的BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "检查一下元件的封装对不对",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "跑一下去耦电容检查",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "先把BOM里的同类元件合并一下，跑完之后看看哪些物料有停产风险",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "创建一个锐角走线检查规则",
-    "intent": "CODE_RULE_GEN"
   },
   {
     "text": "BOM查重",
     "intent": "BOM_ANALYSIS"
   },
   {
-    "text": "写一段代码来验证复位电路",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我看看这张开发板的原理图截图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "沉金和喷锡有什么区别？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "这个MOSFET太贵了，有没有便宜的？",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "电源板有没有什么问题？",
+    "text": "检查一下板边间距的参数是否满足规范要求",
     "intent": "RULE_CHECK"
   },
   {
-    "text": "推荐个9V的LDO",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "造一个自动比对两版BOM差异的脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "LDO的典型应用电路是什么？",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "看看首页页面的内容",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "看看BOM里有没有生命周期快结束的器件",
+    "text": "库存够吗",
     "intent": "BOM_HEALTH"
   },
   {
-    "text": "IPC标准对电源完整性有什么规定",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "沉金和喷锡有什么区别？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "先看看哪些元件快停产了，接着生成一份供应链风险报告",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "先导出一份违规清单，然后跑一遍DRC检查",
+    "text": "算一下按键的功耗是否超标",
     "intent": "RULE_CHECK"
-  },
-  {
-    "text": "DRC跑一遍",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "有没有断供风险的料帮我排查一下",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "先看看BOM缺不缺料，然后统计一下BOM里的元件数量",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "过滤出所有二极管",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "闭环验证这个修改",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "如何选择合适的LDO？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "帮我整理一下物料清单.csv",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "层叠设计合不合理",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "这张图里的丝印标反了没有",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "把这张布局截图放大帮我看看走线",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "在生成评审报告之前，先帮我看看这张3D渲染图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "多智能体审查一下这块板",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "帮我看看这张PCB的原理图截图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "定制一个检查项，专门看BOM里有没有漏登记的元件",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "显示网表.net的路径",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "差分对有没有等长",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "定制一条过孔密度的检查规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "整理一下物料清单",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "先看看这个PCB布局图有什么问题，看完之后输出一份分析文档",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "生成一份设计评审报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "帮助文档",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "帮我分析BOM中的元件类型分布",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "把界面切到报告页面",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "给我一份本次审查的报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "PCB加载好了吗",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "叠层有没有问题",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "为什么要在芯片旁边放去耦电容？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "系统什么状态",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "帮我看看这块PCB的地处理得好不好",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "合并相同的料号",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "哪些料已经EOL了",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "打开文件",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "帮我合并BOM中的同类元件",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "电源完整性方面有什么实用技巧",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "帮我放大看一下波形里的振铃",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "PCB走线拐直角有什么不好？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "这块板的层叠结构有问题吗？",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "定制一条过孔密度的检查规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "已经EOL的器件还留在BOM里要不要换掉",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "统计一下BOM的总价",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "看看DCDC电源板的Layout截图有什么问题",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "四层板和两层板有什么差别？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "关闭网表.net",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "看看我的PCB过EMC有没有问题",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "导出一份CSV的BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "导出一份BOM汇总",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "这个继电器的参数是什么？",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "造一个自动比对两版BOM差异的脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "这个三极管太贵了，有没有便宜的？",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "放大看看这张原理图的细节",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "PCB现在什么状态",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "走线宽度 10A",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "TF卡座的ESR是多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "这个物料有没有停产？",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "PCB走线拐直角有什么不好？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "看看高频信号的处理怎么样？",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "物料清单整理",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "看看走线是否合理",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "这版BOM一共用了多少种元件",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "介绍一下CH32V307的特点",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "生成一个检查信号完整性的脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我检查BOM的健康状况",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "生成HTML交互式BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "看看使用说明",
-    "intent": "LOCAL_ONLY"
   },
   {
     "text": "帮我写个自动化测试",
     "intent": "CODE_RULE_GEN"
   },
   {
-    "text": "查看系统信息",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "5A要用多宽的铜线",
+    "text": "PCB的电源网络能承载多大电流？",
     "intent": "PCB_ANALYSIS"
   },
   {
-    "text": "帮我挑一款TF卡座",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "PCB加载好了吗",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "导出当前的BOM数据",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "查看系统信息",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "当前什么状态",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "这个设计有什么隐患？",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "生成元件清单报表",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "过孔为什么要盖油？",
+    "text": "DCDC和LDO各有什么优缺点？",
     "intent": "TEXT_CHAT"
   },
   {
-    "text": "光耦的温度系数是多少",
+    "text": "这颗晶振的静态电流典型值多少",
     "intent": "COMPONENT_LOOKUP"
   },
   {
-    "text": "LDO的选型要注意什么？",
+    "text": "模拟地和数字地为什么要分开？",
     "intent": "TEXT_CHAT"
   },
   {
-    "text": "画布缩小一些",
+    "text": "把画布放大一点",
     "intent": "LOCAL_ONLY"
   },
   {
-    "text": "筛一下USB座",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "层叠结构有没有问题",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "DRC跑一遍",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "找一下封装兼容的替代料",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "合并相同的料号",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "看看帮助文档",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "波形怎么有振铃",
+    "text": "看看这张这块板子的布局截图",
     "intent": "VISUAL"
   },
   {
-    "text": "定制一个检查项，专门看BOM里有没有漏登记的元件",
+    "text": "看看使用说明",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "帮我搞一个规则检查BOM里的封装字段填没填错",
     "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我分析一下这张PCB截面图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "截图里有什么问题",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "帮我生成DCR检查代码",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "这个原理图里有没有画错的地方",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "2A信号线宽计算",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "料号查重",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "位号有重复吗",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "帮我看看这张DCDC电源板的原理图截图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "四层板和两层板有什么差别？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "如何改善散热能力",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "当前项目信息",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "解释一下这条规则的原理",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "帮我分析一下这张PCB截面图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "飞线是什么意思？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "检查一下电源完整性",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "这个布线方案合理吗？",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "差分对有没有等长",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "热焊盘有什么用？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "先筛选出所有0805封装的电阻，接着评估一下这批料的供货风险",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "帮我生成一份DRC报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "切到分析页面",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "查看PCB状态",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "生成元件清单报表",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "生成一份交互式BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "晶振的负载电容对吗？",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "切换到夜间模式",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "把DRC结果导出成报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "切换主题",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "生成一个电源树检查函数",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "当前什么状态",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "USB座的典型应用电路是什么？",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "帮我做一次完整的DRC检查",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "这个物料有没有停产？",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "这个ATmega328P有几个UART串口",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "跑一下BOM健康",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "帮我评估一下PCB设计质量",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "介绍一下STM32F407的特点",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "查一下开关的规格书",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "看看DCDC电源板的Layout截图有什么问题",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "有没有断供风险的料帮我排查一下",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "如何改善转换效率",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "查一下这颗GD32的工作温度上限",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "把主题换成深色模式",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "给我一份本次审查的报告",
-    "intent": "REPORT_GEN"
   },
   {
     "text": "统计元件类型分布",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "截图里有什么问题",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "GD32有多少个GPIO",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "帮我找更便宜的替代料",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "过孔会不会太密",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "帮我看看这个示波器截图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "看看哪些物料交期比较长",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "库存还够吗",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "帮我分析一下PCB布局",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "做一个元件分布统计",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "写一段代码计算走线载流量",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "封装匹配检查",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "先分析一下PCB的信号完整性，接着检查一下走线间距",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "系统状态怎么样",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "生成设计规则检查报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "生成网页版BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "帮我生成一份DRC报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "看看帮助文档",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "查一下这个料的价格",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "看看这张阻抗仿真曲线",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "看看这个Layout图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "清理一下搜索历史",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "先帮我分析一下这张原理图截图，然后把发现的问题整理成一份报告",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "生成自动化BOM校验脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "把画布缩放到合适大小",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "帮我审查一下PCB设计",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "查一下这几颗料是不是断供了",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "整体布局有什么可以改进的地方",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "0603封装的电阻功率一般是多少？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "沉金和喷锡有什么区别？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "输出HTML格式的BOM",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "走线设计得合理吗",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "生成BOM统计报表",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "查看当前状态",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "帮我计算5A电流的走线宽度",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "供应链风险评估",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "把DRC结果导出成报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "晶振的负载电容怎么选？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "合并相同的料号",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "生成自动化BOM校验脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "过孔为什么要盖油？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "先查一下这颗MOSFET的参数，然后给我介绍一下MOSFET的选型要点",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "跑一下BOM健康",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "查一下这颗芯片的版本号是多少",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "怎么把可靠性做得更好",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "切到帮助页面",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "说说你对接地设计的理解",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "定制一条过孔密度的检查规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我算一下1.5A的走线要多宽",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "导出物料清单",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "帮我生成一个检查脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我生成DCR检查代码",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "看看关键信号的回流路径",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "先看看哪些元件快停产了，接着生成一份供应链风险报告",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "PCB导入了吗",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "先看看哪些元件快停产了，接着生成一份供应链风险报告",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "哪种料采购最紧迫",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "先出一份违规汇总，然后帮我看看这张热成像图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "有没有提升散热能力的办法",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "这几个元件哪家有现货？",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "看看这个3D图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "做一个元件分布统计",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "这几个元件哪家有现货？",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "跑一下晶振负载电容检查",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "帮我算一下5A的走线要多宽",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "这个层叠方案可以吗？",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "先出一份违规汇总，然后帮我看看这张热成像图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "帮我搜一下电感的替代型号",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "这个型号最近货期多长",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "规则全跑一遍",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "怎么把EMC性能做得更好",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "帮我造一个检查BOM里料号重复的规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "查一下有没有直角走线",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "电源线宽度够不够",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "AIR32F103有多少个GPIO",
-    "intent": "COMPONENT_LOOKUP"
-  },
-  {
-    "text": "去耦电容位置合理吗",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "看看帮助文档",
-    "intent": "LOCAL_ONLY"
-  },
-  {
-    "text": "0.5A走多宽的线",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "运行一下DRC",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "看看BOM里有没有生命周期快结束的器件",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "看看这个3D图",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "帮我整一个自动检查丝印方向的脚本",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "帮我分析BOM中的元件类型分布",
-    "intent": "BOM_ANALYSIS"
-  },
-  {
-    "text": "什么情况下需要加散热孔？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "给我一个元件统计摘要",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "DO-214AC按键的功率一般是多少",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "规则全跑一遍",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "有没有元件快停产了？",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "生成元件清单报表",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "为什么要在芯片旁边放去耦电容？",
-    "intent": "TEXT_CHAT"
-  },
-  {
-    "text": "查一下规范里过孔密度的要求",
-    "intent": "PCB_ANALYSIS"
-  },
-  {
-    "text": "每个IC都有去耦电容吗？",
-    "intent": "RULE_CHECK"
-  },
-  {
-    "text": "这个板子的实物照片，有什么问题？",
-    "intent": "VISUAL"
-  },
-  {
-    "text": "生成设计规则检查报告",
-    "intent": "REPORT_GEN"
-  },
-  {
-    "text": "帮我定制一条焊盘对称性规则",
-    "intent": "CODE_RULE_GEN"
-  },
-  {
-    "text": "这个元件在Farnell有没有货？",
-    "intent": "BOM_HEALTH"
-  },
-  {
-    "text": "生成一份交互式BOM",
     "intent": "REPORT_GEN"
   },
   {
@@ -5584,11 +3728,1747 @@
     "intent": "CODE_RULE_GEN"
   },
   {
-    "text": "定制一个检查项，专门看BOM里有没有漏登记的元件",
-    "intent": "CODE_RULE_GEN"
+    "text": "TF卡座的温度系数是多少",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "切到分析页面",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "先把差分信号的优点讲清楚，然后帮我查这颗CAN收发器的规格",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "看看BOM中哪些电阻可以合并",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "虚焊一般是什么原因引起的？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "帮我生成一份DRC报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "AI智能合并元件",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "先查一下这颗MOSFET的参数，然后给我介绍一下MOSFET的选型要点",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "查一下ATmega328P的Flash容量",
+    "intent": "COMPONENT_LOOKUP"
   },
   {
     "text": "合并相同的料号",
     "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "整一个校验BOM封装匹配的检查函数",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "截图里的走线有问题吗？",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "把原理图画布放大一点",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "已经EOL的器件还留在BOM里要不要换掉",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "物料清单整理",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "估算BOM总成本",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "电路板的电源线宽度够不够",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "帮我评估一下PCB设计质量",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "写一个检查位号连续性的脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "生成一份设计评审报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "生成交互式物料清单",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "当前什么状态",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "分析这个PCB截图中的问题",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "估一下物料总成本",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "输出HTML格式的BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "这块板的层叠结构有问题吗？",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "在生成检测报告之前，先检查一下板边间距够不够",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "看看BOM里有没有生命周期快结束的器件",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "看看这个3D图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我查STM32F407的主频",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "写一个自动检查模拟数字分离的函数",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "铜厚一般选多少？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "看看这颗MCU的固件版本是多少",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "回流焊和波峰焊有什么区别？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "帮我把原理图画布放大一些",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "BOM里有多少个ESD保护管",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "刷新统计页面",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "把工程信息显示出来",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "有没有锐角走线？",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "画布缩小一些",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "哪种料采购最紧迫",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "检查BOM里开关的封装对不对",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "PCB散热怎么样？",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "蜂鸣器的典型应用电路是什么？",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "截图里的走线有问题吗？",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我搜一下光耦的替代型号",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "先看看哪些元件快停产了，接着生成一份供应链风险报告",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "先帮我分析一下这块板的布局，然后跑一遍设计规则检查",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "检查BOM中哪些元件缺货",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "料号查重",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "模拟地和数字地为什么要分开？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "DFN-10的焊盘尺寸是多少？",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "GD32有多少个GPIO",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "汇总信息",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "生成一个运放的验证规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "介绍一下CH32V307的特点",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "定制一条过孔密度的检查规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "生成一段校验代码",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "电源线宽达标吗",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "把分析结果导出",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "模拟数字地要不要分开",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "查一下比较器的规格书",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "帮我生成DCR检查代码",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "创建自定义的PCB检查项",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "TO-220的二极管耐压一般是多少",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "过孔为什么要盖油？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "帮我查AIR32F103的主频",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "还缺料吗",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "用Python写个BOM编码规范检查",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "先出一份元件统计摘要，然后评估一下整个BOM的供货风险",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "切换主题",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "电源部分的布局合理吗",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "这个型号最近货期多长",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "统计元件类型分布",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "查一下这个料的价格",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "模数地需不需要分开",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "PCB走线拐直角有什么不好？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "帮我搞一个自动统计BOM耗用数量的小工具",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "飞线是什么意思？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "原理图画布缩小一点",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "导出一份CSV的BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "把物料清单整理一下",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "看看BOM缺不缺料",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "做一个元件分布统计",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "这个板子的实物照片，有什么问题？",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "报表生成完之后，再帮我找找有没有更便宜的替代料",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "把违规明细导出成表格",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "帮我造一个检查BOM里料号重复的规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "现在软件是什么版本",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "用Python写个BOM编码规范检查",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "刷新一下界面",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "物料够不够",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "PCB打样一般要多少钱？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "什么封装的电阻适合手焊？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "把BOM导出成Excel",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "给我一份完整的评估报表",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "先导出一份违规清单，然后跑一遍DRC检查",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "把成本高的元件都标出来",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "这块PCB的3D渲染图帮我看看",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "这块板的电源设计好不好？",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "验证一下这条修改建议",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "看看哪些物料交期比较长",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "先出一份元件统计摘要，然后评估一下整个BOM的供货风险",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "评估一下这块板的EMC表现",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "哪些料已经EOL了",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "TVS管的存储温度范围是多少",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "做一个元件分类统计",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "BOM导出为Excel",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "比较器的封装尺寸是多少",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "库存够吗",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "把相同型号的器件合并到一起",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "有没有锐角走线？",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "怎么优化EMC",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "先出一份违规汇总，然后帮我看看这张热成像图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "导出这块板子的分析报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "生成一个ESD保护管的验证规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "只看0402封装的TVS管",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "筛选所有0402电容",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "先分析一下PCB的信号完整性，接着检查一下走线间距",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "有没有9V转3.3V的LDO",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "显示版本信息",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "推荐一些LED的替代料",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "估算一下所有元件的总成本",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "生成HTML交互式BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "检查一下TF卡座的封装尺寸是否满足安装要求",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "帮我看看这块板的3D渲染图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "把TVS管都筛选出来",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "查知识库里去耦电容的规定",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "帮我把这张画布居中",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "核对一下BOM里元件的封装",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "信号完整性方面有什么实用技巧",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "帮我搞一个自动统计BOM耗用数量的小工具",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "查一下这个料的价格",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "模数地需不需要分开",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "列出所有可用的操作",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "核查一下GD32的供电电压裕量够不够",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "输出HTML格式的BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "帮我跑一下所有DRC规则",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "帮我搞一个自动统计BOM耗用数量的小工具",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "查一下立创商城的库存",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "生成144脚芯片的去耦电容规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "核对一下电感的实际取值跟计算值对不对得上",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "层叠结构有没有问题",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "帮我看看这张这块板子的原理图截图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "把工程信息显示出来",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "帮我分析一下PCB布局",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "飞线是什么意思？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "检查一下锐角走线的参数是否满足规范要求",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "写一个自动检查热焊盘的函数",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "PCB加载好了吗",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "找一款5V转3.3V的LDO",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "这个CH32V307有几个UART串口",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "PCB加载好了吗",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "电源部分的布局合理吗",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "把主题换成夜间模式",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "生成网页版BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "PCB画布缩小一点",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "用Python写个BOM编码规范检查",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "帮我看看这个示波器截图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "查看当前状态",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "讲讲差分信号的好处",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "介绍一下STM32F407的特点",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "显示帮助",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "如何选择合适的LDO？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "帮我看看这张STM32开发板的原理图截图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "把DRC结果导出成报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "看看这个PCB布局图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我总体评价一下这次设计",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "怎么把EMI抑制做得更好",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "沉金和喷锡有什么区别？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "SC-70的晶振耐压一般是多少",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "先筛选出所有0805封装的电阻，接着评估一下这批料的供货风险",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "这个元件的引脚定义是什么？",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "筛选出所有QFN-32封装的排针",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "报表生成完之后，再帮我找找有没有更便宜的替代料",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "计算10A需要的线宽",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "算一下运放的功耗是否超标",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "查一下缺料的元件",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "查一下0805封装的功率能到多少",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "这个ATmega328P有几个UART串口",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "规则全跑一遍",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "把工程信息显示出来",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "造一个校验元件值范围的校验函数",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "把工程信息显示出来",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "PCB打样一般要多少钱？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "整一个校验BOM封装匹配的检查函数",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "DRC检查",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "这块板的电源设计好不好？",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "IPC标准对热管理有什么规定",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "检查BOM里电容的封装对不对",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "统计一下元件分布",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "原理图画布缩小一点",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "查一下这个物料的库存",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "检查BOM健康状态",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "怎么优化稳定性",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "这个ATmega328P有几个UART串口",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "这张SPI信号波形图的振铃是怎么回事",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "看看这个PCB布局图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我生成DCR检查代码",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "帮我搞一个规则检查BOM里的封装字段填没填错",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "概览",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "截图里有什么问题",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "这颗继电器的静态电流典型值多少",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "检查BOM健康状态",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "在生成检测报告之前，先检查一下板边间距够不够",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "看看对比页面的内容",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "帮我看看这块PCB的地处理得好不好",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "PCB打样一般要多少钱？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "什么情况下需要加散热孔？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "帮我检查BOM的健康状况",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "把磁珠都筛选出来",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "看看BOM里有没有生命周期快结束的器件",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "帮我分析BOM中的元件类型分布",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "先看看这个PCB布局图有什么问题，看完之后输出一份分析文档",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "检查走线有没有问题",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "先把差分信号的优点讲清楚，然后帮我查这颗CAN收发器的规格",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "导出这块板子的分析报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "这个电感的工作频率是多少？",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "生成一份设计评审报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "关闭物料清单.csv",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "这个原理图截图帮我看看",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "把PCB画布放大一些",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "检查一下复位电路是否完整",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "这张元器件布局怎么样？",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "写一个检查位号连续性的脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "生成网页版BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "帮我写个脚本检查晶振负载电容",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "生成144脚芯片的去耦电容规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "显示当前文件路径",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "先帮我分析一下这张原理图截图，然后把发现的问题整理成一份报告",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我写个自动化测试",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "PCB加载好了吗",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "这块板的信号完整性风险大不大",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "去耦电容位置合理吗",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "封装匹不匹配",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "这个原理图截图帮我看看",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "回流焊和波峰焊有什么区别？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "看看PCB状态",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "生成一份交互式BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "先分析一下PCB的信号完整性，接着检查一下走线间距",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "把规则检查跑完之后，再评估一下这块板的EMC表现",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "现在系统什么状态",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "帮我计算500mA电流的走线宽度",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "筛选0402封装的比较器",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "看看这颗二极管的存储温度裕量是否达标",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "这个元件的生命周期状态是什么？",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "把DRC结果导出成报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "这颗三极管的静态电流典型值多少",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "这个物料有没有停产？",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "列出BOM里的运放",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "从截图分析一下PCB的问题",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "哪些料已经EOL了",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "帮我搞一个规则检查BOM里的封装字段填没填错",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "看看这颗电感的存储温度裕量是否达标",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "查一下立创商城的库存",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "讲讲差分信号的好处",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "把DRC结果导出成报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "这个元件在华秋有没有货？",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "切到分析页面",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "版图画布居中显示",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "导出一份CSV的BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "检查磁珠的摆放位置",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "显示版本信息",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "用Python写个BOM编码规范检查",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "核对一下BOM里元件的封装",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "位号有重复吗",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "BOM查重",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "帮我生成一段过孔密度统计代码",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "帮我分析BOM中的元件类型分布",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "这几个元件哪家有现货？",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "先出一份违规汇总，然后帮我看看这张热成像图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "统计一下元件分布",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "看看走线是否合理",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "100mA电流需要多大载流能力",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "把ESD保护管都筛选出来",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "沉金和喷锡有什么区别？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "帮我分析一下这张电路图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "这块板的电源设计好不好？",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "分析一下这个热成像图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "PCB走线拐直角有什么不好？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "帮我生成一个检查脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "导出当前分析结果",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "算一下CH32V307的耗散功率裕量够不够",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "波形怎么有振铃",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我搞一个自动统计BOM耗用数量的小工具",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "这块板的层叠结构有问题吗？",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "看看这个元件有没有RoHS认证",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "帮我分析这个时钟信号的示波器波形",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "刷新设置页面",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "先跑一遍全板DRC，跑完之后把违规项整理成报告",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "把清单里的料号去重统计一下",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "模拟数字地要不要分开",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "定制一个检查项，专门看BOM里有没有漏登记的元件",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "知识库查询锐角走线",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "清单上有没有快停产的料需要盯一下",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "检查BOM中哪些元件缺货",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "筛选出SOP-8的TVS管",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "检查一下模数地分离",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "波形怎么有振铃",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "生成一份交互式BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "过孔为什么要盖油？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "怎么把EMC性能做得更好",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "查一下这个料的工作温度范围",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "估算一下所有元件的总成本",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "看看BOM里有没有生命周期快结束的器件",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "查看系统信息",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "用Python写个BOM编码规范检查",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "导出当前分析结果",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "帮我查这颗TF卡座的额定电压",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "给个电容选型建议",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "光耦放的位置对不对",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "造一个自动比对两版BOM差异的脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "打开设置页面",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "帮我查一下这个型号的硬件版本号",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "写个规则检查晶振负载电容",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "切到帮助页面",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "查一下有没有直角走线",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "设计指南里阻抗匹配怎么说的",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "BOM中有没有采购风险的元件？",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "把物料清单整理一下",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "先出一份违规汇总，然后帮我看看这张热成像图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "查一下这几颗料是不是断供了",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "帮我分析一下这张PCB截面图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "写一个自动检查晶振负载电容的函数",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "查一下这颗芯片的版本号是多少",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "帮我生成一个检查脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "检查一下元件的封装对不对",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "看看这个波形有什么问题",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "这张UART波形波形图的振铃是怎么回事",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "导出一份CSV的BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "虚焊一般是什么原因引起的？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "跑一下过孔密度检查",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "0603封装的尺寸是多少？",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "去耦电容位置合理吗",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "看看这个波形有什么问题",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "显示BOM统计信息",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "生成一个TF卡座的验证规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "给我一份完整的评估报表",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "看看BOM缺不缺料",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "这块板的层叠结构有问题吗？",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "看看这个PCB布局图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "数一下BOM里的按键",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "找一下封装兼容的替代料",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "看看BOM里元件封装有没有错的",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "统计一下用了哪些封装",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "知识库里怎么规定PDN目标阻抗",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "概览",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "写个规则检查阻抗匹配",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "把画布放大一点",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "看下帮助",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "把相同型号的器件合并到一起",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "检查一下差分等长",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "DRC跑一遍",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "这个波形是不是振铃了",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "导出物料清单",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "重码检查",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "UART波形波形怎么有振铃",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "输出HTML格式的BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "生成交互式物料清单",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "帮我生成一份DRC报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "把DRC全跑一遍",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "显示版本信息",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "BOM中TO-220封装的元件有几个",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "帮我看看这个示波器截图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我写个脚本检查板边间距",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "虚焊一般是什么原因引起的？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "校验BOM中的封装型号是否匹配",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "生成一份交互式BOM",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "把这张布局截图放大帮我看看走线",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "如何降低EMI干扰？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "创建自定义的PCB检查项",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "整体布局有什么可以改进的地方",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "看看这张PCB截图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "把成本高的元件都标出来",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "给我一份本次审查的报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "帮忙推荐个电感型号",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "SOD-323DC-DC的功率一般是多少",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "BOM健康检查",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "帮我写一个Python脚本来分析BOM",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "电源线宽达标吗",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "哪种料采购最紧迫",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "过滤出所有排针",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "检查BOM健康状态",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "DRC跑一遍",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "帮我查STM32F407的主频",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "这张元器件布局怎么样？",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "过孔为什么要盖油？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "安规间距一般要求多少？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "BOM里二极管占了多少",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "帮我造一个检查BOM里料号重复的规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "推荐一些运放的替代料",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "做一个元件分类统计",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "先把BOM里的同类元件合并一下，跑完之后看看哪些物料有停产风险",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "查一下晶振的规格书",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "估一下物料总成本",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "生成144脚芯片的去耦电容规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "DO-214AC运放的功率一般是多少",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "帮我挑一款三极管",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "查一下规范里电源线宽的要求",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "查一下RP2040的工作电压范围",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "看看有什么功能",
+    "intent": "LOCAL_ONLY"
+  },
+  {
+    "text": "造一个自动比对两版BOM差异的脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "定制一条过孔密度的检查规则",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "PCB设计中有哪些常见问题？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "如何改善转换效率",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "先筛选出所有0805封装的电阻，接着评估一下这批料的供货风险",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "看看这个PCB布局图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我评估一下供货风险",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "封装匹不匹配",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "帮我核对BOM的封装信息",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "帮我看看这截图里的焊盘",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "合并相同的料号",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "多智能体审查一下这块板",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "这个原理图里有没有画错的地方",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "造一个校验元件值范围的校验函数",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "帮我评估一下供货风险",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "帮我写个自动化测试",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "这条规则的原理是什么",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "差分阻抗检查一下",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "PCB设计中有哪些常见问题？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "帮我整一个自动检查丝印方向的脚本",
+    "intent": "CODE_RULE_GEN"
+  },
+  {
+    "text": "在检查物料库存之前，先把BOM按封装分组统计一下",
+    "intent": "BOM_ANALYSIS"
+  },
+  {
+    "text": "这块PCB的3D渲染图帮我看看",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "生成一份设计评审报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "查一下ESD保护管的规格书",
+    "intent": "COMPONENT_LOOKUP"
+  },
+  {
+    "text": "如何降低EMI干扰？",
+    "intent": "TEXT_CHAT"
+  },
+  {
+    "text": "差分对达标吗",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "当前PCB的状态",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "导入PCB文件",
+    "intent": "PCB_ANALYSIS"
+  },
+  {
+    "text": "跑一下晶振负载电容检查",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "给我一份本次审查的报告",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "查一下缺料的元件",
+    "intent": "BOM_HEALTH"
+  },
+  {
+    "text": "做一个元件分布统计",
+    "intent": "REPORT_GEN"
+  },
+  {
+    "text": "所有规则都检查一遍",
+    "intent": "RULE_CHECK"
+  },
+  {
+    "text": "先出一份违规汇总，然后帮我看看这张热成像图",
+    "intent": "VISUAL"
+  },
+  {
+    "text": "帮我做一次完整的DRC检查",
+    "intent": "RULE_CHECK"
   }
 ]

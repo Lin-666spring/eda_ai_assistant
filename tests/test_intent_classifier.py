@@ -389,17 +389,18 @@ class TestNLUEngineIntegration:
         return NLUEngine()
 
     def test_engine_uses_local_model_if_available(self, engine):
-        """如果本地模型可用（BERT 或 TextCNN 兜底），engine 应优先使用"""
+        """如果本地模型可用（BERT 主 / char-SVC 后备），engine 应优先使用"""
+        # a13 批：TextCNN 兜底退役，后备标签 local_textcnn → local_char_svc
         has_bert = Path("data/models/intent_bert/model.onnx").exists()
-        has_textcnn = os.path.exists("data/intent_model.pt")
-        if not (has_bert or has_textcnn):
+        has_svc = os.path.exists("data/models/intent_svc/model.joblib")
+        if not (has_bert or has_svc):
             pytest.skip("本地模型产物不存在")
 
         intent, confidence, debug = engine.classify("检查电源走线")
         model_used = debug.get("model", "")
         # 2026-10-14 BERT 批：标签由预测器自带（local_bert_onnx 优先，
-        # TextCNN 兜底 local_textcnn）；回退路径带 + 后缀
-        assert model_used.split("+")[0] in ("local_bert_onnx", "local_textcnn"), (
+        # a13 起后备 char-SVC local_char_svc）；回退路径带 + 后缀
+        assert model_used.split("+")[0] in ("local_bert_onnx", "local_char_svc"), (
             f"应使用本地模型，实际: {model_used}"
         )
 

@@ -1326,7 +1326,8 @@ class AppController:
 
         元件分类 TextCNN（torch 导入 + 权重，首次 DRC 的一次性大头）+
         意图模型 rbt3 ONNX（BERT，onnxruntime 加载 ~秒级，首次对话分类路径；
-        缺产物时回退 TextCNN）。懒加载内部均有双检锁，与用户
+        a13 批起 BERT 缺产物/缺依赖时回退 char-SVC（torch-free），
+        TextCNN 已退役不再加载）。懒加载内部均有双检锁，与用户
         操作并发安全；预热完成后首次分析即走稳态。
 
         Returns:
@@ -1403,6 +1404,10 @@ class AppController:
         Stage 2: 实体抽取 + 命令解析 → 操作分发
         """
         try:
+            from src.agent.nlu_engine import (
+                confidence_gate_intercept_svc as nlu_svc_gate,
+            )
+
             nlu = self._get_nlu_engine()
             if nlu is not None:
                 # a12 批：复合句分句兜底 — 在整句意图路由前识别双动作
@@ -1429,8 +1434,16 @@ class AppController:
                     # a12 批：OOD 置信门 — 执行带内低于可配置阈值且（默认）
                     # 无关键词佐证的输入不再按原意图直接执行，转澄清/降级。
                     # 阈值依据见 src/config.py:NLUConfig 注释。
-                    if LLMRouter.confidence_gate_intercept(
-                        user_input, intent.name, confidence,
+                    # a13-B：char-SVC 后备路径（margin 归一口径）走独立阈值
+                    # intent_confidence_gate_svc（0.90），BERT 主路径 0.98 不动；
+                    # 判定实现见 nlu_engine.confidence_gate_intercept_svc。
+                    model_tag = (_debug or {}).get("model", "")
+                    if (
+                        nlu_svc_gate(user_input, intent.name, confidence)
+                        if model_tag.startswith("local_char_svc")
+                        else LLMRouter.confidence_gate_intercept(
+                            user_input, intent.name, confidence,
+                        )
                     ):
                         return self._degrade_by_confidence_gate(
                             user_input, intent, confidence, nlu,
@@ -1466,9 +1479,18 @@ class AppController:
                 return None
 
             clause_results = []
+            from src.agent.nlu_engine import confidence_gate_intercept_svc
+
             for clause in clauses:
                 intent_name, conf, _dbg = nlu.classify(clause)
-                gated = _Router.confidence_gate_intercept(clause, intent_name, conf)
+                # a13-B：SVC 后备路径（margin 归一口径）走独立阈值，其余走
+                # router 门（BERT 主路径 0.98 语义不动）。
+                if (_dbg or {}).get("model", "").startswith("local_char_svc"):
+                    gated = confidence_gate_intercept_svc(
+                        clause, intent_name, conf)
+                else:
+                    gated = _Router.confidence_gate_intercept(
+                        clause, intent_name, conf)
                 clause_results.append({
                     "text": clause,
                     "intent": intent_name,

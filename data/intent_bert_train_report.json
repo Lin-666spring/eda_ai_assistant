@@ -1,6 +1,6 @@
 {
   "model": "IntentBertClassifier (hfl/rbt3 ONNX)",
-  "timestamp": "2026-11-13T10:46:13.960689",
+  "timestamp": "2026-11-14T09:23:41.535664",
   "config": {
     "epochs": 20,
     "batch_size": 16,
@@ -18,108 +18,126 @@
     "history": [
       {
         "epoch": 1,
-        "train_loss": 2.3639,
-        "val_loss": 2.2999,
-        "val_acc": 0.1529
+        "train_loss": 2.2911,
+        "val_loss": 2.1749,
+        "val_acc": 0.2222
       },
       {
         "epoch": 2,
-        "train_loss": 2.0182,
-        "val_loss": 1.7914,
-        "val_acc": 0.4522
+        "train_loss": 1.9941,
+        "val_loss": 1.7372,
+        "val_acc": 0.5205
       },
       {
         "epoch": 3,
-        "train_loss": 1.3948,
-        "val_loss": 1.2324,
-        "val_acc": 0.6624
+        "train_loss": 1.3522,
+        "val_loss": 1.1544,
+        "val_acc": 0.6491
       },
       {
         "epoch": 4,
-        "train_loss": 0.817,
-        "val_loss": 0.8548,
-        "val_acc": 0.758
+        "train_loss": 0.7586,
+        "val_loss": 0.73,
+        "val_acc": 0.8538
       },
       {
         "epoch": 5,
-        "train_loss": 0.437,
-        "val_loss": 0.5932,
-        "val_acc": 0.828
+        "train_loss": 0.3748,
+        "val_loss": 0.4625,
+        "val_acc": 0.8889
       },
       {
         "epoch": 6,
-        "train_loss": 0.2112,
-        "val_loss": 0.4655,
-        "val_acc": 0.8726
+        "train_loss": 0.1862,
+        "val_loss": 0.3494,
+        "val_acc": 0.9123
       },
       {
         "epoch": 7,
-        "train_loss": 0.101,
-        "val_loss": 0.3981,
-        "val_acc": 0.8726
+        "train_loss": 0.0887,
+        "val_loss": 0.3053,
+        "val_acc": 0.9123
       },
       {
         "epoch": 8,
-        "train_loss": 0.0475,
-        "val_loss": 0.3664,
-        "val_acc": 0.8917
+        "train_loss": 0.0467,
+        "val_loss": 0.2678,
+        "val_acc": 0.9181
       },
       {
         "epoch": 9,
-        "train_loss": 0.0254,
-        "val_loss": 0.3391,
-        "val_acc": 0.9108
+        "train_loss": 0.0278,
+        "val_loss": 0.23,
+        "val_acc": 0.9532
       },
       {
         "epoch": 10,
-        "train_loss": 0.0161,
-        "val_loss": 0.3427,
-        "val_acc": 0.8917
+        "train_loss": 0.0208,
+        "val_loss": 0.2346,
+        "val_acc": 0.9532
       },
       {
         "epoch": 11,
-        "train_loss": 0.0121,
-        "val_loss": 0.3548,
-        "val_acc": 0.8917
+        "train_loss": 0.0124,
+        "val_loss": 0.2231,
+        "val_acc": 0.9474
       },
       {
         "epoch": 12,
-        "train_loss": 0.0093,
-        "val_loss": 0.3411,
-        "val_acc": 0.8917
+        "train_loss": 0.0112,
+        "val_loss": 0.2178,
+        "val_acc": 0.9591
       },
       {
         "epoch": 13,
-        "train_loss": 0.0076,
-        "val_loss": 0.319,
-        "val_acc": 0.9045
+        "train_loss": 0.009,
+        "val_loss": 0.2175,
+        "val_acc": 0.9474
       },
       {
         "epoch": 14,
-        "train_loss": 0.0069,
-        "val_loss": 0.3285,
-        "val_acc": 0.9045
+        "train_loss": 0.0086,
+        "val_loss": 0.223,
+        "val_acc": 0.9591
       },
       {
         "epoch": 15,
-        "train_loss": 0.0061,
-        "val_loss": 0.3281,
-        "val_acc": 0.8981
+        "train_loss": 0.0066,
+        "val_loss": 0.215,
+        "val_acc": 0.9532
+      },
+      {
+        "epoch": 16,
+        "train_loss": 0.0058,
+        "val_loss": 0.2176,
+        "val_acc": 0.9591
+      },
+      {
+        "epoch": 17,
+        "train_loss": 0.0058,
+        "val_loss": 0.2199,
+        "val_acc": 0.9591
+      },
+      {
+        "epoch": 18,
+        "train_loss": 0.0052,
+        "val_loss": 0.2196,
+        "val_acc": 0.9591
       }
     ],
-    "best_epoch": 9,
-    "best_val_acc": 0.9108,
+    "best_epoch": 12,
+    "best_val_acc": 0.9591,
     "stopped_early": true
   },
   "calibration": {
-    "temperature": 0.96,
-    "temperature_nll": 1.05,
-    "ece_before": 0.0438,
-    "ece_after": 0.038
+    "temperature": 1.1,
+    "temperature_nll": 1.1,
+    "ece_before": 0.0265,
+    "ece_after": 0.024
   },
   "results": {
-    "val_acc": 0.9108,
-    "eval_acc": 0.9464,
+    "val_acc": 0.9591,
+    "eval_acc": 0.9196,
     "eval_total": 112,
     "per_class": {
       "BOM_ANALYSIS": {
@@ -127,19 +145,19 @@
         "total": 12
       },
       "BOM_HEALTH": {
-        "correct": 10,
+        "correct": 9,
         "total": 11
       },
       "CODE_RULE_GEN": {
-        "correct": 9,
+        "correct": 10,
         "total": 10
       },
       "COMPONENT_LOOKUP": {
-        "correct": 11,
+        "correct": 10,
         "total": 11
       },
       "LOCAL_ONLY": {
-        "correct": 11,
+        "correct": 10,
         "total": 11
       },
       "PCB_ANALYSIS": {
@@ -147,7 +165,7 @@
         "total": 12
       },
       "REPORT_GEN": {
-        "correct": 11,
+        "correct": 10,
         "total": 11
       },
       "RULE_CHECK": {
@@ -155,11 +173,11 @@
         "total": 11
       },
       "TEXT_CHAT": {
-        "correct": 10,
+        "correct": 11,
         "total": 11
       },
       "VISUAL": {
-        "correct": 12,
+        "correct": 11,
         "total": 12
       }
     },
@@ -168,46 +186,64 @@
         "text": "板框周围的禁布区留够了吗",
         "expected": "RULE_CHECK",
         "predicted": "PCB_ANALYSIS",
-        "confidence": 0.8681
+        "confidence": 0.7207
       },
       {
         "text": "帮我数一下板子上用了多少颗电容",
         "expected": "BOM_ANALYSIS",
         "predicted": "COMPONENT_LOOKUP",
-        "confidence": 0.5464
+        "confidence": 0.7831
       },
       {
         "text": "看看这份BOM的构成合不合理",
         "expected": "BOM_ANALYSIS",
         "predicted": "PCB_ANALYSIS",
-        "confidence": 0.7495
+        "confidence": 0.8935
+      },
+      {
+        "text": "这颗料最近价格走势怎么样",
+        "expected": "BOM_HEALTH",
+        "predicted": "PCB_ANALYSIS",
+        "confidence": 0.489
       },
       {
         "text": "推荐几个性价比高的替代方案",
         "expected": "BOM_HEALTH",
         "predicted": "TEXT_CHAT",
-        "confidence": 0.8263
+        "confidence": 0.4856
       },
       {
-        "text": "用脚本实现对电源网络连通性的检查",
-        "expected": "CODE_RULE_GEN",
+        "text": "查查这颗运放的带宽和压摆率",
+        "expected": "COMPONENT_LOOKUP",
         "predicted": "RULE_CHECK",
-        "confidence": 0.6685
+        "confidence": 0.5085
       },
       {
-        "text": "差分线为什么要做等长处理",
-        "expected": "TEXT_CHAT",
+        "text": "做一份违规项的汇总清单",
+        "expected": "REPORT_GEN",
+        "predicted": "CODE_RULE_GEN",
+        "confidence": 0.6155
+      },
+      {
+        "text": "当前文件的保存状态是什么",
+        "expected": "LOCAL_ONLY",
         "predicted": "PCB_ANALYSIS",
-        "confidence": 0.9733
+        "confidence": 0.5103
+      },
+      {
+        "text": "示波器里看到的振铃该怎么分析",
+        "expected": "VISUAL",
+        "predicted": "TEXT_CHAT",
+        "confidence": 0.7432
       }
     ]
   },
   "artifacts": {
     "model": "C:\\Users\\ASUS\\Desktop\\eda_ai_assistant\\data\\models\\intent_bert\\model.onnx",
     "parity": {
-      "n_samples": 269,
+      "n_samples": 283,
       "argmax_agreement": 1.0,
-      "max_prob_diff": 0.002002,
+      "max_prob_diff": 0.001766,
       "precision": "fp16"
     }
   }
