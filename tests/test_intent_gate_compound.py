@@ -6,8 +6,8 @@
 - G1 复合指令严格 acc 仅 0.50，尾句偏置 40-45%。
 
 工程侧修复（a12-B）：
-- src/config.py:NLUConfig — 可配置置信门（默认 0.98，依据见注释与
-  experiment_results/a12_intent_2026_11_13/engineering/threshold_curve.json）
+- src/config.py:NLUConfig — 可配置置信门（默认 0.97，a14 重定，依据见注释
+  与 experiment_results/a14_intent_2026_11_15/DECISION_gate_2026-11-15.md）
 - src/agent/router.py — confidence_gate_intercept / keyword_has_evidence /
   split_compound_input / format_compound_reply
 - src/core/controller.py — _try_ai 接线（分句前置 + 执行带内门拦截降级）
@@ -58,7 +58,7 @@ class _FakeNLU:
 
 @pytest.fixture
 def gate_on():
-    """默认开启的置信门（evidence-only，阈值 0.98）"""
+    """默认开启的置信门（evidence-only，阈值 0.97，a14 重定）"""
     saved = app_config.nlu
     app_config.nlu = NLUConfig()
     yield app_config.nlu
@@ -72,7 +72,7 @@ class TestNLUConfig:
     def test_defaults(self):
         cfg = NLUConfig()
         assert cfg.intent_confidence_gate_enabled is True
-        assert cfg.intent_confidence_gate == pytest.approx(0.98)
+        assert cfg.intent_confidence_gate == pytest.approx(0.97)
         assert cfg.intent_confidence_gate_evidence_only is True
         assert cfg.compound_split_enabled is True
 
@@ -120,7 +120,7 @@ class TestConfidenceGateIntercept:
 
     def test_conf_at_gate_passes(self, gate_on):
         assert LLMRouter.confidence_gate_intercept(
-            "现在ruan件开的是哪个wenjian哦", "LOCAL_ONLY", 0.98,
+            "现在ruan件开的是哪个wenjian哦", "LOCAL_ONLY", 0.97,
         ) is False
 
     def test_conf_above_gate_passes(self, gate_on):
@@ -285,7 +285,7 @@ class TestFormatCompoundReply:
     def _results(self):
         return [
             {"text": "跑一遍全板的规则检查", "intent": "RULE_CHECK",
-             "confidence": 0.98, "gated": False},
+             "confidence": 0.97, "gated": False},
             {"text": "把违规项导出成一份清单", "intent": "REPORT_GEN",
              "confidence": 0.91, "gated": True},
         ]
@@ -306,7 +306,7 @@ class TestFormatCompoundReply:
 
     def test_confidence_formatted(self):
         reply = format_compound_reply(self._results())
-        assert "0.98" in reply and "0.91" in reply
+        assert "0.97" in reply and "0.91" in reply
 
 
 # ——— controller 接线 ———
@@ -370,7 +370,7 @@ class TestControllerCompoundFallback:
 class TestControllerGateDegradation:
     def test_gate_intercept_clarifies(self, controller, gate_on):
         """执行带内无佐证低阈输入 → 澄清，不执行"""
-        fake = _FakeNLU([("LOCAL_ONLY", 0.97, {})])
+        fake = _FakeNLU([("LOCAL_ONLY", 0.95, {})])
         controller._nlu_engine, controller._nlu_ready = fake, True
         controller._execute_with_intent = lambda *a, **k: "EXECUTED_MARKER"
         out = controller._try_ai("现在ruan件开的是哪个wenjian哦")
@@ -381,7 +381,7 @@ class TestControllerGateDegradation:
         saved = app_config.nlu
         app_config.nlu = NLUConfig(intent_confidence_gate_enabled=False)
         try:
-            fake = _FakeNLU([("LOCAL_ONLY", 0.97, {})])
+            fake = _FakeNLU([("LOCAL_ONLY", 0.95, {})])
             controller._nlu_engine, controller._nlu_ready = fake, True
             controller._execute_with_intent = lambda *a, **k: "EXECUTED_MARKER"
             out = controller._try_ai("现在ruan件开的是哪个wenjian哦")
@@ -411,3 +411,47 @@ class TestControllerGateDegradation:
             "随便什么输入", TaskIntent.VISUAL, 0.95, nlu=fake,
         )
         assert "CLARIFY_MARKER" in out
+# ——— a14 回归锚：0.97 门重定的档间差异锁 ———
+
+
+class TestGate097MarginalAnchor:
+    """a14 批回归锚（experiment_results/a14_intent_2026_11_15/
+    DECISION_gate_2026-11-15.md）
+
+    a13 模型上「查一下这颗电容的容值和精度」BERT conf=0.9756、无关键词
+    佐证（a13 gate_eval_records.json bert_main，evidence=false）：0.97 门
+    放行执行，0.98 门拦截转澄清——这句是 0.98→0.97 重定唯一的行为差异句
+    （0.98 档多拦的唯一 eval 正确句）。参数化锁住档间差异，防止回漂。
+    """
+
+    MARGINAL_TEXT = "查一下这颗电容的容值和精度"
+    MARGINAL_CONF = 0.9756
+    MARGINAL_INTENT = "COMPONENT_LOOKUP"
+
+    @pytest.mark.parametrize(
+        ("gate", "expect_intercept"),
+        [(0.97, False), (0.98, True)],
+        ids=["gate097_marginal_executes", "gate098_marginal_intercepts"],
+    )
+    def test_gate_097_marginal_sentence_executes(
+        self, controller, gate, expect_intercept,
+    ):
+        saved = app_config.nlu
+        app_config.nlu = NLUConfig(intent_confidence_gate=gate)
+        try:
+            # 前置：该句确无关键词佐证（门走 evidence-only 拦截口径）
+            assert LLMRouter.keyword_has_evidence(self.MARGINAL_TEXT) is False
+            assert LLMRouter.confidence_gate_intercept(
+                self.MARGINAL_TEXT, self.MARGINAL_INTENT, self.MARGINAL_CONF,
+            ) is expect_intercept
+            fake = _FakeNLU([(self.MARGINAL_INTENT, self.MARGINAL_CONF, {})])
+            controller._nlu_engine, controller._nlu_ready = fake, True
+            controller._execute_with_intent = lambda *a, **k: "EXECUTED_MARKER"
+            out = controller._try_ai(self.MARGINAL_TEXT)
+            if expect_intercept:
+                assert out != "EXECUTED_MARKER"
+                assert "CLARIFY_MARKER" in out
+            else:
+                assert out == "EXECUTED_MARKER"
+        finally:
+            app_config.nlu = saved

@@ -9,7 +9,7 @@
   （BERT 主路径在场时）；两者全缺 → embedding+关键词；
 - TextCNN 不再出现在任何加载路径（IntentPredictor.from_path 哨兵断言）；
 - SVC margin 归一口径（sigmoid(margin/tau=0.4)）与独立置信门阈值
-  （intent_confidence_gate_svc=0.90，BERT 主路径 0.98 不动）。
+  （intent_confidence_gate_svc=0.90，BERT 主路径门 a14 起 0.97）。
 """
 
 import importlib.util
@@ -275,7 +275,7 @@ class TestMarginNorm:
         assert debug["model"].startswith("local_char_svc")
 
     def test_bert_path_conf_untouched(self, engine_cls):
-        """BERT 主路径 softmax 口径不做 margin 归一（0.98 门语义不动）。"""
+        """BERT 主路径 softmax 口径不做 margin 归一（BERT 门 a14 起 0.97）。"""
         eng = engine_cls()
         eng._local_predictor = _FakeSvc()
         eng._local_predictor.classify = lambda text: (
@@ -300,7 +300,7 @@ class TestSvcGate:
 
     def test_default_threshold_090(self, gate_on):
         assert app_config.nlu.intent_confidence_gate_svc == pytest.approx(0.90)
-        assert app_config.nlu.intent_confidence_gate == pytest.approx(0.98)
+        assert app_config.nlu.intent_confidence_gate == pytest.approx(0.97)
 
     def test_env_override(self, monkeypatch):
         monkeypatch.setenv("NLU_CONFIDENCE_GATE_THRESHOLD_SVC", "0.93")
@@ -345,13 +345,13 @@ class TestSvcGate:
             app_config.nlu = saved
 
     def test_bert_main_gate_semantics_unchanged(self, gate_on):
-        """对照：BERT 主路径 0.98 门不动——同一输入 0.95 在 SVC 门放行、BERT 门拦截。"""
+        """对照：BERT 主路径门（a14 起 0.97）——同一输入 0.95 在 SVC 门放行、BERT 门拦截。"""
         from src.agent.nlu_engine import confidence_gate_intercept_svc
         from src.agent.router import LLMRouter
 
         text, intent, conf = "现在ruan件开的是哪个wenjian哦", "LOCAL_ONLY", 0.95
         assert confidence_gate_intercept_svc(text, intent, conf) is False  # SVC 0.90
-        assert LLMRouter.confidence_gate_intercept(text, intent, conf) is True  # BERT 0.98
+        assert LLMRouter.confidence_gate_intercept(text, intent, conf) is True  # BERT 0.97
 
 
 # ——— controller 接线：按模型标签分流 ———
@@ -406,7 +406,7 @@ class TestControllerWiring:
         assert "CLARIFY_MARKER" in out
 
     def test_bert_tag_still_router_gate(self, controller, gate_on):
-        """BERT 标签同输入 0.95：router 门 0.98 拦截 → 澄清（语义不动）。"""
+        """BERT 标签同输入 0.95：router 门 0.97 拦截 → 澄清。"""
         self._attach(controller, [("LOCAL_ONLY", 0.95,
                                    {"model": "local_bert_onnx"})])
         controller._execute_with_intent = lambda *a, **k: "EXECUTED_MARKER"

@@ -1435,7 +1435,7 @@ class AppController:
                     # 无关键词佐证的输入不再按原意图直接执行，转澄清/降级。
                     # 阈值依据见 src/config.py:NLUConfig 注释。
                     # a13-B：char-SVC 后备路径（margin 归一口径）走独立阈值
-                    # intent_confidence_gate_svc（0.90），BERT 主路径 0.98 不动；
+                    # intent_confidence_gate_svc（0.90），BERT 主路径门 a14 起 0.97；
                     # 判定实现见 nlu_engine.confidence_gate_intercept_svc。
                     model_tag = (_debug or {}).get("model", "")
                     if (
@@ -1484,7 +1484,7 @@ class AppController:
             for clause in clauses:
                 intent_name, conf, _dbg = nlu.classify(clause)
                 # a13-B：SVC 后备路径（margin 归一口径）走独立阈值，其余走
-                # router 门（BERT 主路径 0.98 语义不动）。
+                # router 门（BERT 主路径门 a14 起 0.97）。
                 if (_dbg or {}).get("model", "").startswith("local_char_svc"):
                     gated = confidence_gate_intercept_svc(
                         clause, intent_name, conf)

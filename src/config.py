@@ -184,12 +184,19 @@ class NLUConfig:
 
     - intent_confidence_gate: 置信门阈值。路由执行带（conf≥0.70）中低于该值
       且满足 evidence_only 条件的输入不再按原意图直接执行，转澄清/降级。
-      默认 0.98 依据：a12 离线量化（a12_intent_2026_11_13/engineering/
-      threshold_curve.json，当前生产模型实测）——evidence-only 口径下
-      0.98 是 eval 正确句误拦率 <3% 约束的最后可行点（BERT 1/103=0.97%、
-      TextCNN 0/94=0.00%），0.99 起 BERT 误拦 4/103=3.88% 违约；该约束下
-      0.98 同时给出最大拦截窗口（压力集 conf≥0.9 错误拦截 BERT 1/4、
-      TextCNN 1/7）。
+      默认 0.97（a14 批 2026-11-15 重定）依据：
+      experiment_results/a14_intent_2026_11_15/DECISION_gate_2026-11-15.md，
+      数据源 a13_intent_2026_11_14/engineering/svc_gate_curve.json 的
+      bert_main 段（a13 模型换代后重跑的真实管线量化，evidence-only 口径）
+      ——a13 模型上 0.98 档 eval 正确句误拦 4/103=3.88%，违约 <3% 约束
+      （a12 模型时代 0.98 误拦 1/103=0.97% 守约，阈值证据基础已随模型换代
+      失效）；0.97 档误拦 3/103=2.91% 恢复守约，且拦截保护与 0.98 档完全
+      一致（压力 band 错句拦截 1/8、conf≥0.9 错句拦截 1/4 不变）——0.98 档
+      多拦的唯一正确句是 conf=0.9756 的无佐证句「查一下这颗电容的容值和
+      精度」。band 内无佐证正确句 conf 分布 0.9647 / [空] / 0.9756 / [空] /
+      0.9892，任意 T∈(0.9647, 0.9756] 行为逐句等价，细网格无更优点，0.97
+      即该等价类代表点。沿革：a12 批设 0.98（a12_intent_2026_11_13/
+      engineering/threshold_curve.json，当时生产模型），a14 依上证据重定。
     - intent_confidence_gate_evidence_only: True 时门只拦"无关键词佐证"的
       输入（纯 OOD 收紧）。False 时退化为普通低置信门——离线量化表明
       plain 口径下满足 <3% 误拦的阈值（BERT 仅 T≤0.81）对 conf≥0.9 错误
@@ -198,7 +205,8 @@ class NLUConfig:
     - compound_split_enabled: 复合句分句兜底开关（先…然后/再/接着/之后 等
       双动作连接词输入先分句逐句分类，多意图按序返回子任务识别结果）。
     - intent_confidence_gate_svc: char-SVC 后备路径专用置信门阈值（a13-B 批
-      2026-11-14，BERT 主路径 0.98 不动）。SVC decision_function 非概率，
+      2026-11-14 设置 0.90；BERT 主路径门 a14 起改 0.97）。SVC
+      decision_function 非概率，
       NLUEngine 侧按 margin 归一 conf=sigmoid(margin/tau=0.4)（尺度依据见
       nlu_engine.SVC_MARGIN_SCALE_TAU 注）后 0.98 语义不可沿用——真实管线
       量化（experiment_results/a13_intent_2026_11_14/engineering/
@@ -213,7 +221,7 @@ class NLUConfig:
         default_factory=lambda: _env("NLU_INTENT_CONFIDENCE_GATE", "1") == "1"
     )
     intent_confidence_gate: float = field(
-        default_factory=lambda: float(_env("NLU_CONFIDENCE_GATE_THRESHOLD", "0.98"))
+        default_factory=lambda: float(_env("NLU_CONFIDENCE_GATE_THRESHOLD", "0.97"))
     )
     intent_confidence_gate_evidence_only: bool = field(
         default_factory=lambda: _env("NLU_CONFIDENCE_GATE_EVIDENCE_ONLY", "1") == "1"

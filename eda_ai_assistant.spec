@@ -33,6 +33,14 @@ a = Analysis(
         ('data/models/intent_bert/model.onnx', 'data/models/intent_bert'),
         ('data/models/intent_bert/vocab.txt', 'data/models/intent_bert'),
         ('data/models/intent_bert/intent_config.json', 'data/models/intent_bert'),
+        # a14 批（2026-11-15）：char-SVC 后备随包 —— nlu_engine 以 by-path
+        # 方式载入 src/ml/svc_predictor.py，其 joblib 惰性导入 + sklearn 产物
+        # 反序列化对 PyInstaller 静态分析不可见，故下方 hiddenimports 须显式
+        # 声明 sklearn/joblib 运行时。SVC 产物缺失时引擎对该段优雅降级
+        # embedding+关键词（缺文件不致命）。
+        ('data/models/intent_svc/model.joblib', 'data/models/intent_svc'),
+        ('data/models/intent_svc/vectorizer.joblib', 'data/models/intent_svc'),
+        ('data/models/intent_svc/meta.json', 'data/models/intent_svc'),
         # 一键演示的内置样例 —— main.py / src/api/endpoints.py 都按
         # 「根目录/tests/」找这两个文件，不打包则打包版演示必然失败
         ('tests/sample_bom_bad.csv', 'tests'),
@@ -59,6 +67,14 @@ a = Analysis(
         # 二者是 chromadb 的传递依赖但走懒加载，不显式声明 PyInstaller 分析不到。
         'onnxruntime',
         'tokenizers',
+        # a14 批（2026-11-15）：char-SVC 后备运行时栈 —— svc_predictor.py 的
+        # joblib 惰性导入、sklearn 经产物 pickle 反序列化隐式需要，PyInstaller
+        # 静态分析全看不到，须显式声明；pickle 重建需要精确模块路径（sklearn
+        # 其余子模块由 pyinstaller-hooks-contrib 的 sklearn hook 收集）。
+        'joblib',
+        'sklearn',
+        'sklearn.feature_extraction.text',
+        'sklearn.svm._classes',
         # sentence_transformers 已删（2026-10-10 依赖批）：全仓库零 import、
         # requirements 亦无此包，纯 spec 漂移。
         # 托盘/全局热键（system_bridge.py 内的函数级导入，显式声明防漏）
@@ -81,7 +97,15 @@ a = Analysis(
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=[],
+    excludes=[
+        # a14（2026-11-15）：sklearn→scipy 的 vendored array_api_compat 顶层裸
+        # import torch（scipy/_external/array_api_compat/torch/_aliases.py:9，
+        # sklearn/externals/array_api_compat 同款守卫引用），静态分析顺藤把
+        # torch 全家（371MB + huggingface_hub/safetensors 等卫星）收进包，踩
+        # 「torch 不进 exe」红线。这些 vendored torch 分支仅在真用 torch 时
+        # 触发，排除无运行时副作用（torch 卫星包随 torch 出图）。
+        'torch',
+    ],
     noarchive=False,
 )
 
