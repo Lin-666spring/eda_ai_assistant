@@ -1,0 +1,185 @@
+{
+  "source_files": {
+    "main79": "experiment_results\\run_thing_full_glm53\\results.json",
+    "drc17": "experiment_results\\run_2026-09-08_drc17\\results.json",
+    "mm20_deepseek": "experiment_results\\mm20_deepseek_20261019_184759\\results.json",
+    "mm20_qwen": "experiment_results\\mm20_qwen_20261019_190826\\results.json",
+    "arm_A": "experiment_results\\ablation2x2_A_full_20261020_124328\\results.json",
+    "arm_B": "experiment_results\\ablation2x2_B_noguid_20261020_124328\\results.json",
+    "arm_C": "experiment_results\\ablation2x2_C_norevert_20261020_124328\\results.json",
+    "arm_D": "experiment_results\\ablation2x2_D_neither_20261020_124328\\results.json"
+  },
+  "J12": {
+    "pre_exp_17_boards": 0,
+    "eval_79_boards": 79,
+    "intersection_17_79": [],
+    "subset21_in_79": true,
+    "subset21_size": 21
+  },
+  "J4": {
+    "denominator_nonempty": 120,
+    "hosts_first_round_blocking": 23,
+    "host_blocking_events": 80,
+    "first_round_new_violations_total_events": 94,
+    "single_gate_any_severity": {
+      "rejected": 31,
+      "adopted": 89,
+      "adopt_rate_pct": 74.2
+    },
+    "single_gate_blocking_only": {
+      "rejected": 23,
+      "adopted": 97,
+      "adopt_rate_pct": 80.8,
+      "blocking_residue_among_adopted": 0,
+      "info_residue_landed_unmarked": 8,
+      "landing": 97
+    },
+    "closed_loop": {
+      "converged": 113,
+      "converge_rate_pct": 94.2,
+      "landing": 81,
+      "landing_keep": 74,
+      "landing_unconverged_marked": 7,
+      "host_reverts": 23,
+      "score_gate_reverts": 16
+    },
+    "closed_vs_blocking_only": {
+      "convergence_gap_pp": 13.3,
+      "gap_suggestions": 16,
+      "landing_fewer": 16,
+      "landing_fewer_equals_score_gate_reverts": true
+    },
+    "score_gate_revert_first_round_drops": [
+      2.7,
+      2.8,
+      3.4,
+      6.6,
+      2.8,
+      5.7,
+      4.7,
+      4.7,
+      3.4,
+      3.8,
+      5.7,
+      5.7,
+      3.3,
+      3.4,
+      2.6,
+      4.0
+    ],
+    "score_gate_all_drops_gt_tau2": true,
+    "unconverged_categories": {
+      "optimization": 7
+    }
+  },
+  "J5": {
+    "glm_main_79full_subset21_slice": {
+      "label": "GLM 主实验·21板切片",
+      "boards": 21,
+      "entries": 105,
+      "non_safe": 84,
+      "proposals_nonempty": 29,
+      "proposal_rate_pct": 34.5,
+      "zero_change_rate_pct": 65.5,
+      "hosts_blocking": 6,
+      "converged": 28,
+      "converge_rate_pct": 96.6,
+      "fully_reverted": 10,
+      "kept": 18,
+      "unconverged": 1
+    },
+    "glm_ablation_armA_same_subset": {
+      "label": "GLM 消融A臂重跑·同21板",
+      "boards": 21,
+      "entries": 105,
+      "non_safe": 84,
+      "proposals_nonempty": 69,
+      "proposal_rate_pct": 82.1,
+      "zero_change_rate_pct": 17.9,
+      "hosts_blocking": 21,
+      "converged": 67,
+      "converge_rate_pct": 97.1,
+      "fully_reverted": 19,
+      "kept": 48,
+      "unconverged": 2
+    },
+    "deepseek_21": {
+      "label": "DeepSeek-V4.1-Flash·21板",
+      "boards": 21,
+      "entries": 105,
+      "non_safe": 84,
+      "proposals_nonempty": 63,
+      "proposal_rate_pct": 75.0,
+      "zero_change_rate_pct": 25.0,
+      "hosts_blocking": 22,
+      "converged": 62,
+      "converge_rate_pct": 98.4,
+      "fully_reverted": 21,
+      "kept": 41,
+      "unconverged": 1
+    },
+    "qwen_21": {
+      "label": "Qwen3.8-max·21板",
+      "boards": 21,
+      "entries": 105,
+      "non_safe": 84,
+      "proposals_nonempty": 54,
+      "proposal_rate_pct": 64.3,
+      "zero_change_rate_pct": 35.7,
+      "hosts_blocking": 17,
+      "converged": 54,
+      "converge_rate_pct": 100.0,
+      "fully_reverted": 20,
+      "kept": 34,
+      "unconverged": 0
+    },
+    "note": "拒答率=非安全类零变更率（含解析失败）；宿主=首轮新增blocking>0 的非空建议"
+  },
+  "J13": {
+    "method": "设计聚类配对bootstrap：重抽单元=板（21板），B=2000，百分位法，种子=20261115",
+    "arm_rates_pct": {
+      "A": 98.1,
+      "B": 98.1,
+      "C": 86.7,
+      "D": 82.9
+    },
+    "paired_diffs": {
+      "A-B": {
+        "point_pp": 0.0,
+        "ci95": [
+          -3.8,
+          3.8
+        ],
+        "paired_records": 105,
+        "clusters_boards": 21
+      },
+      "A-C": {
+        "point_pp": 11.4,
+        "ci95": [
+          5.7,
+          18.1
+        ],
+        "paired_records": 105,
+        "clusters_boards": 21
+      },
+      "B-D": {
+        "point_pp": 15.2,
+        "ci95": [
+          8.6,
+          21.9
+        ],
+        "paired_records": 105,
+        "clusters_boards": 21
+      },
+      "C-D": {
+        "point_pp": 3.8,
+        "ci95": [
+          -2.9,
+          9.5
+        ],
+        "paired_records": 105,
+        "clusters_boards": 21
+      }
+    }
+  }
+}

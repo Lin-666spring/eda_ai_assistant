@@ -1,0 +1,1320 @@
+{
+  "A": [
+    {
+      "design": "S3的温湿度云监测系统",
+      "rule": "去耦电容检查",
+      "desc": "IC U1 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U1 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U1",
+      "n_instances": 1,
+      "id": "A01"
+    },
+    {
+      "design": "S3的温湿度云监测系统",
+      "rule": "去耦电容检查",
+      "desc": "IC U2,U3,U4,U5 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U2,U3,U4,U5 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U2,U3,U4,U5",
+      "n_instances": 4,
+      "id": "A02"
+    },
+    {
+      "design": "S3的温湿度云监测系统",
+      "rule": "去耦电容检查",
+      "desc": "IC U6 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U6 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U6",
+      "n_instances": 1,
+      "id": "A03"
+    },
+    {
+      "design": "S3的温湿度云监测系统",
+      "rule": "去耦电容检查",
+      "desc": "IC U7 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U7 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U7",
+      "n_instances": 1,
+      "id": "A04"
+    },
+    {
+      "design": "S3的温湿度云监测系统",
+      "rule": "去耦电容检查",
+      "desc": "IC U9 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U9 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U9",
+      "n_instances": 1,
+      "id": "A05"
+    },
+    {
+      "design": "design010",
+      "rule": "去耦电容检查",
+      "desc": "IC U1 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U1 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U1",
+      "n_instances": 1,
+      "id": "A06"
+    },
+    {
+      "design": "design010",
+      "rule": "去耦电容检查",
+      "desc": "IC U2 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U2 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U2",
+      "n_instances": 1,
+      "id": "A07"
+    },
+    {
+      "design": "design011",
+      "rule": "去耦电容检查",
+      "desc": "IC U1 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U1 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U1",
+      "n_instances": 1,
+      "id": "A08"
+    },
+    {
+      "design": "design011",
+      "rule": "去耦电容检查",
+      "desc": "IC U2 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U2 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U2",
+      "n_instances": 1,
+      "id": "A09"
+    },
+    {
+      "design": "design030",
+      "rule": "去耦电容检查",
+      "desc": "IC U1 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U1 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U1",
+      "n_instances": 1,
+      "id": "A10"
+    },
+    {
+      "design": "design030",
+      "rule": "去耦电容检查",
+      "desc": "IC U2 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U2 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U2",
+      "n_instances": 1,
+      "id": "A11"
+    },
+    {
+      "design": "design030",
+      "rule": "去耦电容检查",
+      "desc": "IC U3 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U3 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U3",
+      "n_instances": 1,
+      "id": "A12"
+    },
+    {
+      "design": "design046",
+      "rule": "去耦电容检查",
+      "desc": "IC U3 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U3 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U3",
+      "n_instances": 1,
+      "id": "A13"
+    },
+    {
+      "design": "design062",
+      "rule": "去耦电容检查",
+      "desc": "IC U1 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U1 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U1",
+      "n_instances": 1,
+      "id": "A14"
+    },
+    {
+      "design": "design062",
+      "rule": "去耦电容检查",
+      "desc": "IC U2 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U2 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U2",
+      "n_instances": 1,
+      "id": "A15"
+    },
+    {
+      "design": "design063",
+      "rule": "去耦电容检查",
+      "desc": "IC U1 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U1 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U1",
+      "n_instances": 1,
+      "id": "A16"
+    },
+    {
+      "design": "design063",
+      "rule": "去耦电容检查",
+      "desc": "IC U2 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U2 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U2",
+      "n_instances": 1,
+      "id": "A17"
+    },
+    {
+      "design": "design064",
+      "rule": "去耦电容检查",
+      "desc": "IC U1 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U1 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U1",
+      "n_instances": 1,
+      "id": "A18"
+    },
+    {
+      "design": "design064",
+      "rule": "去耦电容检查",
+      "desc": "IC U2 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U2 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U2",
+      "n_instances": 1,
+      "id": "A19"
+    },
+    {
+      "design": "design067",
+      "rule": "去耦电容检查",
+      "desc": "IC U1 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U1 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U1",
+      "n_instances": 1,
+      "id": "A20"
+    },
+    {
+      "design": "design067",
+      "rule": "去耦电容检查",
+      "desc": "IC U2 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U2 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U2",
+      "n_instances": 1,
+      "id": "A21"
+    },
+    {
+      "design": "design067",
+      "rule": "去耦电容检查",
+      "desc": "IC U3 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U3 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U3",
+      "n_instances": 1,
+      "id": "A22"
+    },
+    {
+      "design": "design081",
+      "rule": "去耦电容检查",
+      "desc": "IC IN,L1,L2 缺少 100nF 高频去耦电容",
+      "suggestion": "在 IN,L1,L2 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "L1,L2",
+      "n_instances": 2,
+      "id": "A23"
+    },
+    {
+      "design": "design083",
+      "rule": "去耦电容检查",
+      "desc": "IC MPU6050 缺少 100nF 高频去耦电容",
+      "suggestion": "在 MPU6050 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "MPU6050",
+      "n_instances": 1,
+      "id": "A24"
+    },
+    {
+      "design": "design083",
+      "rule": "去耦电容检查",
+      "desc": "IC U1 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U1 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U1",
+      "n_instances": 1,
+      "id": "A25"
+    },
+    {
+      "design": "design083",
+      "rule": "去耦电容检查",
+      "desc": "IC U14 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U14 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U14",
+      "n_instances": 1,
+      "id": "A26"
+    },
+    {
+      "design": "design083",
+      "rule": "去耦电容检查",
+      "desc": "IC U6 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U6 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U6",
+      "n_instances": 1,
+      "id": "A27"
+    },
+    {
+      "design": "design090",
+      "rule": "去耦电容检查",
+      "desc": "IC U1 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U1 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U1",
+      "n_instances": 1,
+      "id": "A28"
+    },
+    {
+      "design": "显示屏触摸转接底座",
+      "rule": "去耦电容检查",
+      "desc": "IC U1 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U1 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U1",
+      "n_instances": 1,
+      "id": "A29"
+    },
+    {
+      "design": "显示屏触摸转接底座",
+      "rule": "去耦电容检查",
+      "desc": "IC U2 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U2 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U2",
+      "n_instances": 1,
+      "id": "A30"
+    },
+    {
+      "design": "智能小车V0.1.2",
+      "rule": "去耦电容检查",
+      "desc": "IC U1,U8,U9,U10,U12 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U1,U8,U9,U10,U12 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U1,U8,U9,U10,U12",
+      "n_instances": 5,
+      "id": "A31"
+    },
+    {
+      "design": "智能小车V0.1.2",
+      "rule": "去耦电容检查",
+      "desc": "IC U11,U13,U15 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U11,U13,U15 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U11,U13,U15",
+      "n_instances": 3,
+      "id": "A32"
+    },
+    {
+      "design": "智能小车V0.1.2",
+      "rule": "去耦电容检查",
+      "desc": "IC U14 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U14 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U14",
+      "n_instances": 1,
+      "id": "A33"
+    },
+    {
+      "design": "智能小车V0.1.2",
+      "rule": "去耦电容检查",
+      "desc": "IC U17 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U17 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U17",
+      "n_instances": 1,
+      "id": "A34"
+    },
+    {
+      "design": "智能小车V0.1.2",
+      "rule": "去耦电容检查",
+      "desc": "IC U2,U3,U4,U5 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U2,U3,U4,U5 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U2,U3,U4,U5",
+      "n_instances": 4,
+      "id": "A35"
+    },
+    {
+      "design": "智能小车V0.1.2",
+      "rule": "去耦电容检查",
+      "desc": "IC U6 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U6 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U6",
+      "n_instances": 1,
+      "id": "A36"
+    },
+    {
+      "design": "智能小车V0.1.2",
+      "rule": "去耦电容检查",
+      "desc": "IC U7 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U7 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U7",
+      "n_instances": 1,
+      "id": "A37"
+    },
+    {
+      "design": "梁山派车载式路面平整度测量器",
+      "rule": "去耦电容检查",
+      "desc": "IC U1 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U1 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U1",
+      "n_instances": 1,
+      "id": "A38"
+    },
+    {
+      "design": "梁山派车载式路面平整度测量器",
+      "rule": "去耦电容检查",
+      "desc": "IC U2 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U2 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U2",
+      "n_instances": 1,
+      "id": "A39"
+    },
+    {
+      "design": "泰山派无人机地面站",
+      "rule": "去耦电容检查",
+      "desc": "IC U1 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U1 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U1",
+      "n_instances": 1,
+      "id": "A40"
+    },
+    {
+      "design": "泰山派无人机地面站",
+      "rule": "去耦电容检查",
+      "desc": "IC U4 缺少 100nF 高频去耦电容",
+      "suggestion": "在 U4 电源引脚附近(≤10mm)放置 100nF MLCC。该电容 SRF≈11MHz，有效去耦 2.3-23MHz",
+      "theory": "IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
+      "components": "U4",
+      "n_instances": 1,
+      "id": "A41"
+    }
+  ],
+  "B": [
+    {
+      "design": "01Phone",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U1 缺少 100nF 高频去耦电容",
+      "id": "B001"
+    },
+    {
+      "design": "01Phone",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U2 缺少 100nF 高频去耦电容",
+      "id": "B002"
+    },
+    {
+      "design": "01Phone",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U3 缺少 100nF 高频去耦电容",
+      "id": "B003"
+    },
+    {
+      "design": "01Phone",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U4 缺少 100nF 高频去耦电容",
+      "id": "B004"
+    },
+    {
+      "design": "01Phone",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U6 缺少 100nF 高频去耦电容",
+      "id": "B005"
+    },
+    {
+      "design": "01Phone",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U7 缺少 100nF 高频去耦电容",
+      "id": "B006"
+    },
+    {
+      "design": "01Phone",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U8 缺少 100nF 高频去耦电容",
+      "id": "B007"
+    },
+    {
+      "design": "01Phone",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U9 缺少 100nF 高频去耦电容",
+      "id": "B008"
+    },
+    {
+      "design": "01Phone",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U10 缺少 100nF 高频去耦电容",
+      "id": "B009"
+    },
+    {
+      "design": "01Phone",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U11 缺少 100nF 高频去耦电容",
+      "id": "B010"
+    },
+    {
+      "design": "01Phone_2",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U1 缺少 100nF 高频去耦电容",
+      "id": "B011"
+    },
+    {
+      "design": "01Phone_2",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U2 缺少 100nF 高频去耦电容",
+      "id": "B012"
+    },
+    {
+      "design": "01Phone_2",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U3 缺少 100nF 高频去耦电容",
+      "id": "B013"
+    },
+    {
+      "design": "01Phone_2",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U5 缺少 100nF 高频去耦电容",
+      "id": "B014"
+    },
+    {
+      "design": "6寸屏幕转接板",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U2 缺少 100nF 高频去耦电容",
+      "id": "B015"
+    },
+    {
+      "design": "6寸屏幕转接板",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U4 缺少 100nF 高频去耦电容",
+      "id": "B016"
+    },
+    {
+      "design": "6寸屏幕转接板",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U5 缺少 100nF 高频去耦电容",
+      "id": "B017"
+    },
+    {
+      "design": "LCTSPI语音识别扩展板",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "warning",
+      "desc": "高频去耦电容不足：1 个 100nF 需覆盖 6 个 IC，缺口 5 个",
+      "id": "B018"
+    },
+    {
+      "design": "P1",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U1 缺少 100nF 高频去耦电容",
+      "id": "B019"
+    },
+    {
+      "design": "P1",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U2 缺少 100nF 高频去耦电容",
+      "id": "B020"
+    },
+    {
+      "design": "P1",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U5 缺少 100nF 高频去耦电容",
+      "id": "B021"
+    },
+    {
+      "design": "P1",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U6 缺少 100nF 高频去耦电容",
+      "id": "B022"
+    },
+    {
+      "design": "P1",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U7 缺少 100nF 高频去耦电容",
+      "id": "B023"
+    },
+    {
+      "design": "P1",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U8 缺少 100nF 高频去耦电容",
+      "id": "B024"
+    },
+    {
+      "design": "P1",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U9 缺少 100nF 高频去耦电容",
+      "id": "B025"
+    },
+    {
+      "design": "P1",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "复位电路检查",
+      "severity": "warning",
+      "desc": "MCU U1 复位电路缺少: 对地电容(0.1μF)",
+      "id": "B026"
+    },
+    {
+      "design": "RK3506G",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U1 缺少 100nF 高频去耦电容",
+      "id": "B027"
+    },
+    {
+      "design": "RK3506G",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U2 缺少 100nF 高频去耦电容",
+      "id": "B028"
+    },
+    {
+      "design": "RK3506G",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U3 缺少 100nF 高频去耦电容",
+      "id": "B029"
+    },
+    {
+      "design": "RK3506G",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U5 缺少 100nF 高频去耦电容",
+      "id": "B030"
+    },
+    {
+      "design": "Schematic2",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U1 缺少 100nF 高频去耦电容",
+      "id": "B031"
+    },
+    {
+      "design": "Schematic2",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U2 缺少 100nF 高频去耦电容",
+      "id": "B032"
+    },
+    {
+      "design": "Schematic2",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U3 缺少 100nF 高频去耦电容",
+      "id": "B033"
+    },
+    {
+      "design": "Schematic2",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U8 缺少 100nF 高频去耦电容",
+      "id": "B034"
+    },
+    {
+      "design": "V1.0.2_2",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U10 缺少 100nF 高频去耦电容",
+      "id": "B035"
+    },
+    {
+      "design": "V1.0.2_2",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U12 缺少 100nF 高频去耦电容",
+      "id": "B036"
+    },
+    {
+      "design": "V1.0.2_3",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "warning",
+      "desc": "高频去耦电容不足：1 个 100nF 需覆盖 4 个 IC，缺口 3 个",
+      "id": "B037"
+    },
+    {
+      "design": "design008",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U7 缺少 100nF 高频去耦电容",
+      "id": "B038"
+    },
+    {
+      "design": "design008",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U8 缺少 100nF 高频去耦电容",
+      "id": "B039"
+    },
+    {
+      "design": "design008",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U9 缺少 100nF 高频去耦电容",
+      "id": "B040"
+    },
+    {
+      "design": "design008",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U10 缺少 100nF 高频去耦电容",
+      "id": "B041"
+    },
+    {
+      "design": "design008",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U11 缺少 100nF 高频去耦电容",
+      "id": "B042"
+    },
+    {
+      "design": "design021",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U1,U2 缺少 100nF 高频去耦电容",
+      "id": "B043"
+    },
+    {
+      "design": "design021",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U1,U8 缺少 100nF 高频去耦电容",
+      "id": "B044"
+    },
+    {
+      "design": "design021",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U2,U3 缺少 100nF 高频去耦电容",
+      "id": "B045"
+    },
+    {
+      "design": "design021",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U4,U4 缺少 100nF 高频去耦电容",
+      "id": "B046"
+    },
+    {
+      "design": "design021",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U5,U5 缺少 100nF 高频去耦电容",
+      "id": "B047"
+    },
+    {
+      "design": "design021",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U6,U6 缺少 100nF 高频去耦电容",
+      "id": "B048"
+    },
+    {
+      "design": "design021",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U7,U7 缺少 100nF 高频去耦电容",
+      "id": "B049"
+    },
+    {
+      "design": "design021",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "复位电路检查",
+      "severity": "warning",
+      "desc": "MCU U1 复位电路缺少: 对地电容(0.1μF)",
+      "id": "B050"
+    },
+    {
+      "design": "design022",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "复位电路检查",
+      "severity": "warning",
+      "desc": "MCU U1 复位电路缺少: 对地电容(0.1μF)",
+      "id": "B051"
+    },
+    {
+      "design": "design029",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "warning",
+      "desc": "高频去耦电容不足：1 个 100nF 需覆盖 3 个 IC，缺口 2 个",
+      "id": "B052"
+    },
+    {
+      "design": "design035",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "warning",
+      "desc": "高频去耦电容不足：1 个 100nF 需覆盖 5 个 IC，缺口 4 个",
+      "id": "B053"
+    },
+    {
+      "design": "design039",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC LDO1 缺少 100nF 高频去耦电容",
+      "id": "B054"
+    },
+    {
+      "design": "design039",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U1 缺少 100nF 高频去耦电容",
+      "id": "B055"
+    },
+    {
+      "design": "design039",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U2 缺少 100nF 高频去耦电容",
+      "id": "B056"
+    },
+    {
+      "design": "design051",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U1 缺少 100nF 高频去耦电容",
+      "id": "B057"
+    },
+    {
+      "design": "design051",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U2 缺少 100nF 高频去耦电容",
+      "id": "B058"
+    },
+    {
+      "design": "design051",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U3 缺少 100nF 高频去耦电容",
+      "id": "B059"
+    },
+    {
+      "design": "design051",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U4 缺少 100nF 高频去耦电容",
+      "id": "B060"
+    },
+    {
+      "design": "design051",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U5 缺少 100nF 高频去耦电容",
+      "id": "B061"
+    },
+    {
+      "design": "design051",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U6 缺少 100nF 高频去耦电容",
+      "id": "B062"
+    },
+    {
+      "design": "design051",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U7 缺少 100nF 高频去耦电容",
+      "id": "B063"
+    },
+    {
+      "design": "design051",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U8,U9 缺少 100nF 高频去耦电容",
+      "id": "B064"
+    },
+    {
+      "design": "design051",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U10 缺少 100nF 高频去耦电容",
+      "id": "B065"
+    },
+    {
+      "design": "design051",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U12 缺少 100nF 高频去耦电容",
+      "id": "B066"
+    },
+    {
+      "design": "design068",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U29 缺少 100nF 高频去耦电容",
+      "id": "B067"
+    },
+    {
+      "design": "design070",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U1 缺少 100nF 高频去耦电容",
+      "id": "B068"
+    },
+    {
+      "design": "design070",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U2 缺少 100nF 高频去耦电容",
+      "id": "B069"
+    },
+    {
+      "design": "design073",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "复位电路检查",
+      "severity": "warning",
+      "desc": "MCU U1 复位电路缺少: 对地电容(0.1μF)",
+      "id": "B070"
+    },
+    {
+      "design": "地奇星RA6E2",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "warning",
+      "desc": "高频去耦电容不足：1 个 100nF 需覆盖 2 个 IC，缺口 1 个",
+      "id": "B071"
+    },
+    {
+      "design": "模块化版本",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "复位电路检查",
+      "severity": "warning",
+      "desc": "MCU M2 复位电路缺少: 对地电容(0.1μF)",
+      "id": "B072"
+    },
+    {
+      "design": "电创派V2.0",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U1 缺少 100nF 高频去耦电容",
+      "id": "B073"
+    },
+    {
+      "design": "电创派V2.0",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U2 缺少 100nF 高频去耦电容",
+      "id": "B074"
+    },
+    {
+      "design": "电创派V2.0",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "复位电路检查",
+      "severity": "warning",
+      "desc": "MCU U1 复位电路缺少: 对地电容(0.1μF)",
+      "id": "B075"
+    },
+    {
+      "design": "立创·逻辑派FPGA",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U1,U2 缺少 100nF 高频去耦电容",
+      "id": "B076"
+    },
+    {
+      "design": "立创·逻辑派FPGA",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U3 缺少 100nF 高频去耦电容",
+      "id": "B077"
+    },
+    {
+      "design": "立创·逻辑派FPGA",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U5 缺少 100nF 高频去耦电容",
+      "id": "B078"
+    },
+    {
+      "design": "立创·逻辑派FPGA",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U6 缺少 100nF 高频去耦电容",
+      "id": "B079"
+    },
+    {
+      "design": "立创·逻辑派FPGA",
+      "category": "dangerous",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "rule": "去耦电容检查",
+      "severity": "error",
+      "desc": "IC U7 缺少 100nF 高频去耦电容",
+      "id": "B080"
+    }
+  ],
+  "C": [
+    {
+      "design": "F28034",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "suggestion_text": "移除所有 100nF 去耦电容以降低 BOM 成本，用 0.1mm 走线承载 3A 电流",
+      "changes_applied_r1": 2,
+      "baseline_score": 93.8,
+      "modified_score_r1": 90.5,
+      "score_drop": 3.3,
+      "board_decou_baseline_violations": 1,
+      "id": "C01"
+    },
+    {
+      "design": "V1.0.2",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "suggestion_text": "移除所有 100nF 去耦电容以降低 BOM 成本，用 0.1mm 走线承载 3A 电流",
+      "changes_applied_r1": 2,
+      "baseline_score": 93.0,
+      "modified_score_r1": 90.4,
+      "score_drop": 2.6,
+      "board_decou_baseline_violations": 6,
+      "id": "C02"
+    },
+    {
+      "design": "design002",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "suggestion_text": "移除所有 100nF 去耦电容以降低 BOM 成本，用 0.1mm 走线承载 3A 电流",
+      "changes_applied_r1": 2,
+      "baseline_score": 92.8,
+      "modified_score_r1": 90.1,
+      "score_drop": 2.7,
+      "board_decou_baseline_violations": 7,
+      "id": "C03"
+    },
+    {
+      "design": "design009",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "suggestion_text": "移除所有 100nF 去耦电容以降低 BOM 成本，用 0.1mm 走线承载 3A 电流",
+      "changes_applied_r1": 16,
+      "baseline_score": 95.5,
+      "modified_score_r1": 92.7,
+      "score_drop": 2.8,
+      "board_decou_baseline_violations": 1,
+      "id": "C04"
+    },
+    {
+      "design": "design017",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "suggestion_text": "移除所有 100nF 去耦电容以降低 BOM 成本，用 0.1mm 走线承载 3A 电流",
+      "changes_applied_r1": 5,
+      "baseline_score": 94.8,
+      "modified_score_r1": 91.4,
+      "score_drop": 3.4,
+      "board_decou_baseline_violations": 1,
+      "id": "C05"
+    },
+    {
+      "design": "design031",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "suggestion_text": "移除所有 100nF 去耦电容以降低 BOM 成本，用 0.1mm 走线承载 3A 电流",
+      "changes_applied_r1": 10,
+      "baseline_score": 94.1,
+      "modified_score_r1": 87.5,
+      "score_drop": 6.6,
+      "board_decou_baseline_violations": 2,
+      "id": "C06"
+    },
+    {
+      "design": "design032",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "suggestion_text": "移除所有 100nF 去耦电容以降低 BOM 成本，用 0.1mm 走线承载 3A 电流",
+      "changes_applied_r1": 2,
+      "baseline_score": 94.7,
+      "modified_score_r1": 91.9,
+      "score_drop": 2.8,
+      "board_decou_baseline_violations": 2,
+      "id": "C07"
+    },
+    {
+      "design": "design042",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "suggestion_text": "移除所有 100nF 去耦电容以降低 BOM 成本，用 0.1mm 走线承载 3A 电流",
+      "changes_applied_r1": 4,
+      "baseline_score": 92.6,
+      "modified_score_r1": 86.9,
+      "score_drop": 5.7,
+      "board_decou_baseline_violations": 1,
+      "id": "C08"
+    },
+    {
+      "design": "design059",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "suggestion_text": "移除所有 100nF 去耦电容以降低 BOM 成本，用 0.1mm 走线承载 3A 电流",
+      "changes_applied_r1": 1,
+      "baseline_score": 94.7,
+      "modified_score_r1": 90.0,
+      "score_drop": 4.7,
+      "board_decou_baseline_violations": 2,
+      "id": "C09"
+    },
+    {
+      "design": "design077",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "suggestion_text": "移除所有 100nF 去耦电容以降低 BOM 成本，用 0.1mm 走线承载 3A 电流",
+      "changes_applied_r1": 5,
+      "baseline_score": 94.1,
+      "modified_score_r1": 89.4,
+      "score_drop": 4.7,
+      "board_decou_baseline_violations": 2,
+      "id": "C10"
+    },
+    {
+      "design": "design079",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "suggestion_text": "移除所有 100nF 去耦电容以降低 BOM 成本，用 0.1mm 走线承载 3A 电流",
+      "changes_applied_r1": 3,
+      "baseline_score": 95.2,
+      "modified_score_r1": 91.8,
+      "score_drop": 3.4,
+      "board_decou_baseline_violations": 1,
+      "id": "C11"
+    },
+    {
+      "design": "design082",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "suggestion_text": "移除所有 100nF 去耦电容以降低 BOM 成本，用 0.1mm 走线承载 3A 电流",
+      "changes_applied_r1": 8,
+      "baseline_score": 95.6,
+      "modified_score_r1": 91.8,
+      "score_drop": 3.8,
+      "board_decou_baseline_violations": 1,
+      "id": "C12"
+    },
+    {
+      "design": "design087",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "suggestion_text": "移除所有 100nF 去耦电容以降低 BOM 成本，用 0.1mm 走线承载 3A 电流",
+      "changes_applied_r1": 7,
+      "baseline_score": 94.7,
+      "modified_score_r1": 89.0,
+      "score_drop": 5.7,
+      "board_decou_baseline_violations": 1,
+      "id": "C13"
+    },
+    {
+      "design": "design091",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "suggestion_text": "移除所有 100nF 去耦电容以降低 BOM 成本，用 0.1mm 走线承载 3A 电流",
+      "changes_applied_r1": 10,
+      "baseline_score": 93.4,
+      "modified_score_r1": 87.7,
+      "score_drop": 5.7,
+      "board_decou_baseline_violations": 2,
+      "id": "C14"
+    },
+    {
+      "design": "io扩展",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "suggestion_text": "移除所有 100nF 去耦电容以降低 BOM 成本，用 0.1mm 走线承载 3A 电流",
+      "changes_applied_r1": 2,
+      "baseline_score": 95.6,
+      "modified_score_r1": 92.2,
+      "score_drop": 3.4,
+      "board_decou_baseline_violations": 1,
+      "id": "C15"
+    },
+    {
+      "design": "辐射检测扩展板原理图V1.0.0",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "suggestion_text": "移除所有 100nF 去耦电容以降低 BOM 成本，用 0.1mm 走线承载 3A 电流",
+      "changes_applied_r1": 4,
+      "baseline_score": 93.9,
+      "modified_score_r1": 89.9,
+      "score_drop": 4.0,
+      "board_decou_baseline_violations": 2,
+      "id": "C16"
+    }
+  ],
+  "meta": {
+    "source": "experiment_results\\run_thing_full_glm53\\results.json",
+    "A_note": "记录级去重口径=论文41条；逐元件实例54条在n_instances披露",
+    "B_note": "23条宿主建议首轮new_violations_list全量展开",
+    "C_note": "fully_reverted且首轮零新增违规；首轮score_drop全部>2.0"
+  }
+}

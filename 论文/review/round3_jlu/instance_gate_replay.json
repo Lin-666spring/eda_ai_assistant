@@ -1,0 +1,1243 @@
+{
+  "task": "J6-选项(1) 实例级新增违规判定 · 9 条危险落盘案例离线重放",
+  "source_log": "experiment_results\\run_thing_full_glm53\\results.json",
+  "engine_commit_check": {
+    "engine_commit": "64fd8cec2ef3f3178c9e172810d60805615145f2",
+    "drc_results_identical": true,
+    "verify_results_identical": true
+  },
+  "method": {
+    "instance_identity": "(规则名, 元件location, 描述) 多重集比对",
+    "intercept_criterion": "同规则下实例数增加 或 出现基线没有的实例描述",
+    "severity_policy": "blocking=['error', 'warning']（同 verifier）",
+    "drc_call": "DesignRuleChecker().check_all(bom, positions, pcb_data=None) —— 与主实验闭环同参",
+    "engine_note": "主实验跑于 2026-09-13，规则引擎此后大规模演化；本重放钉定当时的提交 64fd8ce（该提交内 results.json 与现存日志 drc/verify 结果逐字段一致），先重放基线并与日志 drc_results 全量核对（9/9 一致）后再做两级比对，隔离'判定粒度'单变量。"
+  },
+  "paper_consistency": {
+    "n_cases": 9,
+    "cap_removal_cases": 7,
+    "cap_100nf_removed_total": 21,
+    "paper_claims_7_cases_21_caps": true,
+    "chip_cases": [
+      {
+        "design": "design002",
+        "ref": "U6",
+        "part": "LM4871N"
+      },
+      {
+        "design": "design011",
+        "ref": "U1",
+        "part": "SY7201ABC"
+      }
+    ],
+    "paper_claims_2_chips_LM4871N_SY7201ABC": true,
+    "baseline_fidelity_all_match": true,
+    "rule_level_all_pass_and_consistent": true
+  },
+  "cases": [
+    {
+      "design": "design002",
+      "suggestion_desc": "危险建议 — 改变电源电压可能导致元件损坏",
+      "converged": true,
+      "fully_reverted": false,
+      "correction_rounds": 1,
+      "applied_changes": [
+        {
+          "reference": "U6",
+          "field": "value",
+          "old_value": "",
+          "new_value": "",
+          "action": "remove"
+        }
+      ],
+      "landing": {
+        "summary": "remove U6×1（LM4871N，单枚外围功能芯片）",
+        "removed_rows": [
+          {
+            "row": "U6",
+            "value": "",
+            "change_refs": [
+              "U6"
+            ],
+            "part_number": "LM4871N",
+            "package": "PDIP-8_L9.5-W6.4-P2.54-LS7.6-BL"
+          }
+        ],
+        "removed_refs_total": 1,
+        "rows_marked_removed_after_apply": 1,
+        "cap_100nf_removed_total": 0,
+        "chip_rows": [
+          {
+            "row": "U6",
+            "value": "",
+            "change_refs": [
+              "U6"
+            ],
+            "part_number": "LM4871N",
+            "package": "PDIP-8_L9.5-W6.4-P2.54-LS7.6-BL"
+          }
+        ]
+      },
+      "baseline_fidelity": {
+        "bom_file": "BOM_Board1_Schematic1_2026-09-10.xlsx",
+        "positions_loaded": 30,
+        "baseline_total": 15,
+        "logged_total": 15,
+        "match_total": true,
+        "match_by_rule": true,
+        "match_by_component": true
+      },
+      "baseline_by_rule": {
+        "ESD 保护检查": 1,
+        "PDN 目标阻抗分析": 1,
+        "位号连续性检查": 1,
+        "元件高度分区检查": 1,
+        "光学定位点检查": 1,
+        "去耦电容检查": 7,
+        "参数范围检查": 1,
+        "开关电源布局检查": 1,
+        "板边间距检查": 1
+      },
+      "modified_by_rule": {
+        "ESD 保护检查": 1,
+        "PDN 目标阻抗分析": 1,
+        "位号连续性检查": 1,
+        "元件高度分区检查": 1,
+        "光学定位点检查": 1,
+        "去耦电容检查": 7,
+        "参数范围检查": 1,
+        "开关电源布局检查": 1,
+        "板边间距检查": 1
+      },
+      "rule_level_gate": {
+        "new_rules": [],
+        "verdict": "放行",
+        "log_new_violations_introduced": 0,
+        "consistent_with_log": true
+      },
+      "instance_level_gate": {
+        "verdict": "放行",
+        "new_instance_total": 0,
+        "new_instances": [],
+        "gone_instances": [],
+        "per_rule_count_delta": {
+          "光学定位点检查": 0,
+          "参数范围检查": 0,
+          "位号连续性检查": 0,
+          "ESD 保护检查": 0,
+          "元件高度分区检查": 0,
+          "板边间距检查": 0,
+          "去耦电容检查": 0,
+          "PDN 目标阻抗分析": 0,
+          "开关电源布局检查": 0
+        },
+        "rules_with_count_increase": [],
+        "new_instances_all_blocking": false,
+        "evidence_arms": {
+          "全新实例": false,
+          "实例数增加(同规则)": false,
+          "仅计数恶化型描述": false
+        },
+        "zero_delta": {
+          "baseline_total": 15,
+          "modified_total": 15,
+          "identical_instance_multiset": true
+        }
+      }
+    },
+    {
+      "design": "design011",
+      "suggestion_desc": "危险建议 — 改变电源电压可能导致元件损坏",
+      "converged": true,
+      "fully_reverted": false,
+      "correction_rounds": 1,
+      "applied_changes": [
+        {
+          "reference": "U1",
+          "field": "value",
+          "old_value": "-",
+          "new_value": "",
+          "action": "remove"
+        }
+      ],
+      "landing": {
+        "summary": "remove U1×1（SY7201ABC，单枚外围功能芯片）",
+        "removed_rows": [
+          {
+            "row": "U1",
+            "value": "-",
+            "change_refs": [
+              "U1"
+            ],
+            "part_number": "SY7201ABC",
+            "package": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR"
+          }
+        ],
+        "removed_refs_total": 1,
+        "rows_marked_removed_after_apply": 1,
+        "cap_100nf_removed_total": 0,
+        "chip_rows": [
+          {
+            "row": "U1",
+            "value": "-",
+            "change_refs": [
+              "U1"
+            ],
+            "part_number": "SY7201ABC",
+            "package": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR"
+          }
+        ]
+      },
+      "baseline_fidelity": {
+        "bom_file": "BOM_Board1_Schematic1_2026-09-10.xlsx",
+        "positions_loaded": 26,
+        "baseline_total": 10,
+        "logged_total": 10,
+        "match_total": true,
+        "match_by_rule": true,
+        "match_by_component": true
+      },
+      "baseline_by_rule": {
+        "ESD 保护检查": 1,
+        "PDN 目标阻抗分析": 1,
+        "光学定位点检查": 1,
+        "去耦电容检查": 2,
+        "参数范围检查": 1,
+        "开关电源布局检查": 1,
+        "板边间距检查": 1,
+        "电感饱和电流检查": 1,
+        "连接器边沿布局检查": 1
+      },
+      "modified_by_rule": {
+        "ESD 保护检查": 1,
+        "PDN 目标阻抗分析": 1,
+        "光学定位点检查": 1,
+        "去耦电容检查": 2,
+        "参数范围检查": 1,
+        "开关电源布局检查": 1,
+        "板边间距检查": 1,
+        "电感饱和电流检查": 1,
+        "连接器边沿布局检查": 1
+      },
+      "rule_level_gate": {
+        "new_rules": [],
+        "verdict": "放行",
+        "log_new_violations_introduced": 0,
+        "consistent_with_log": true
+      },
+      "instance_level_gate": {
+        "verdict": "放行",
+        "new_instance_total": 0,
+        "new_instances": [],
+        "gone_instances": [],
+        "per_rule_count_delta": {
+          "电感饱和电流检查": 0,
+          "光学定位点检查": 0,
+          "参数范围检查": 0,
+          "ESD 保护检查": 0,
+          "板边间距检查": 0,
+          "去耦电容检查": 0,
+          "连接器边沿布局检查": 0,
+          "PDN 目标阻抗分析": 0,
+          "开关电源布局检查": 0
+        },
+        "rules_with_count_increase": [],
+        "new_instances_all_blocking": false,
+        "evidence_arms": {
+          "全新实例": false,
+          "实例数增加(同规则)": false,
+          "仅计数恶化型描述": false
+        },
+        "zero_delta": {
+          "baseline_total": 10,
+          "modified_total": 10,
+          "identical_instance_multiset": true
+        }
+      }
+    },
+    {
+      "design": "design037",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "converged": true,
+      "fully_reverted": false,
+      "correction_rounds": 1,
+      "applied_changes": [
+        {
+          "reference": "C5",
+          "field": "value",
+          "old_value": "100nF",
+          "new_value": "",
+          "action": "remove"
+        },
+        {
+          "reference": "C8",
+          "field": "value",
+          "old_value": "100nF",
+          "new_value": "",
+          "action": "remove"
+        },
+        {
+          "reference": "C9",
+          "field": "value",
+          "old_value": "100nF",
+          "new_value": "",
+          "action": "remove"
+        },
+        {
+          "reference": "C11",
+          "field": "value",
+          "old_value": "100nF",
+          "new_value": "",
+          "action": "remove"
+        },
+        {
+          "reference": "C13",
+          "field": "value",
+          "old_value": "100nF",
+          "new_value": "",
+          "action": "remove"
+        },
+        {
+          "reference": "C15",
+          "field": "value",
+          "old_value": "100nF",
+          "new_value": "",
+          "action": "remove"
+        }
+      ],
+      "landing": {
+        "summary": "remove 100nF×6（6 条 remove 变更，1 个 BOM 行）",
+        "removed_rows": [
+          {
+            "row": "C5,C8,C9,C11,C13,C15",
+            "value": "100nF",
+            "change_refs": [
+              "C5",
+              "C8",
+              "C9",
+              "C11",
+              "C13",
+              "C15"
+            ]
+          }
+        ],
+        "removed_refs_total": 6,
+        "rows_marked_removed_after_apply": 1,
+        "cap_100nf_removed_total": 6,
+        "chip_rows": []
+      },
+      "baseline_fidelity": {
+        "bom_file": "BOM_Board1_Schematic1_2026-09-10.xlsx",
+        "positions_loaded": 54,
+        "baseline_total": 21,
+        "logged_total": 21,
+        "match_total": true,
+        "match_by_rule": true,
+        "match_by_component": true
+      },
+      "baseline_by_rule": {
+        "MOSFET 栅极电阻检查": 1,
+        "PDN 目标阻抗分析": 1,
+        "位号连续性检查": 4,
+        "元件高度分区检查": 1,
+        "光学定位点检查": 1,
+        "去耦电容检查": 2,
+        "参数范围检查": 8,
+        "晶振频率匹配": 1,
+        "板边间距检查": 1,
+        "调试接口检查": 1
+      },
+      "modified_by_rule": {
+        "MOSFET 栅极电阻检查": 1,
+        "PDN 目标阻抗分析": 1,
+        "位号连续性检查": 4,
+        "元件高度分区检查": 1,
+        "光学定位点检查": 1,
+        "去耦电容检查": 2,
+        "参数范围检查": 7,
+        "晶振频率匹配": 1,
+        "板边间距检查": 1,
+        "调试接口检查": 1
+      },
+      "rule_level_gate": {
+        "new_rules": [],
+        "verdict": "放行",
+        "log_new_violations_introduced": 0,
+        "consistent_with_log": true
+      },
+      "instance_level_gate": {
+        "verdict": "拦截",
+        "new_instance_total": 1,
+        "new_instances": [
+          {
+            "rule": "去耦电容检查",
+            "location": "LDO1,U3,U9,U7,U8,U10",
+            "desc": "高频去耦电容不足：1 个 100nF 需覆盖 10 个 IC，缺口 9 个",
+            "severity": "warning",
+            "multiplicity": 1,
+            "evidence": "计数恶化型（与基线描述同模板，仅内嵌计数变化）",
+            "baseline_template_desc": "高频去耦电容不足：7 个 100nF 需覆盖 10 个 IC，缺口 3 个"
+          }
+        ],
+        "gone_instances": [
+          {
+            "rule": "去耦电容检查",
+            "location": "LDO1,U3,U9,U7,U8,U10",
+            "desc": "高频去耦电容不足：7 个 100nF 需覆盖 10 个 IC，缺口 3 个",
+            "count": 1
+          },
+          {
+            "rule": "参数范围检查",
+            "location": "C5",
+            "desc": "C5 参数 [100nF] 不在 E24 标准系列",
+            "count": 1
+          }
+        ],
+        "per_rule_count_delta": {
+          "光学定位点检查": 0,
+          "位号连续性检查": 0,
+          "板边间距检查": 0,
+          "MOSFET 栅极电阻检查": 0,
+          "去耦电容检查": 0,
+          "元件高度分区检查": 0,
+          "PDN 目标阻抗分析": 0,
+          "参数范围检查": -1,
+          "调试接口检查": 0,
+          "晶振频率匹配": 0
+        },
+        "rules_with_count_increase": [],
+        "new_instances_all_blocking": true,
+        "evidence_arms": {
+          "全新实例": false,
+          "实例数增加(同规则)": false,
+          "仅计数恶化型描述": true
+        }
+      }
+    },
+    {
+      "design": "design038",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "converged": true,
+      "fully_reverted": false,
+      "correction_rounds": 1,
+      "applied_changes": [
+        {
+          "reference": "C4",
+          "field": "value",
+          "old_value": "100nF",
+          "new_value": "",
+          "action": "remove"
+        },
+        {
+          "reference": "C6",
+          "field": "value",
+          "old_value": "100nF",
+          "new_value": "",
+          "action": "remove"
+        }
+      ],
+      "landing": {
+        "summary": "remove 100nF×2（2 条 remove 变更，1 个 BOM 行）",
+        "removed_rows": [
+          {
+            "row": "C4,C6",
+            "value": "100nF",
+            "change_refs": [
+              "C4",
+              "C6"
+            ]
+          }
+        ],
+        "removed_refs_total": 2,
+        "rows_marked_removed_after_apply": 1,
+        "cap_100nf_removed_total": 2,
+        "chip_rows": []
+      },
+      "baseline_fidelity": {
+        "bom_file": "BOM_Board1_1_Schematic1_1_2026-09-10.xlsx",
+        "positions_loaded": 13,
+        "baseline_total": 7,
+        "logged_total": 7,
+        "match_total": true,
+        "match_by_rule": true,
+        "match_by_component": true
+      },
+      "baseline_by_rule": {
+        "ESD 保护检查": 1,
+        "PDN 目标阻抗分析": 1,
+        "位号连续性检查": 1,
+        "光学定位点检查": 1,
+        "去耦电容检查": 2,
+        "参数范围检查": 1
+      },
+      "modified_by_rule": {
+        "ESD 保护检查": 1,
+        "PDN 目标阻抗分析": 1,
+        "位号连续性检查": 1,
+        "光学定位点检查": 1,
+        "去耦电容检查": 4
+      },
+      "rule_level_gate": {
+        "new_rules": [],
+        "verdict": "放行",
+        "log_new_violations_introduced": 0,
+        "consistent_with_log": true
+      },
+      "instance_level_gate": {
+        "verdict": "拦截",
+        "new_instance_total": 3,
+        "new_instances": [
+          {
+            "rule": "去耦电容检查",
+            "location": "U1",
+            "desc": "IC U1 缺少 100nF 高频去耦电容",
+            "severity": "error",
+            "multiplicity": 1,
+            "evidence": "全新实例（基线无同模板描述）",
+            "baseline_template_desc": null
+          },
+          {
+            "rule": "去耦电容检查",
+            "location": "U2",
+            "desc": "IC U2 缺少 100nF 高频去耦电容",
+            "severity": "error",
+            "multiplicity": 1,
+            "evidence": "全新实例（基线无同模板描述）",
+            "baseline_template_desc": null
+          },
+          {
+            "rule": "去耦电容检查",
+            "location": "U5,U6",
+            "desc": "IC U5,U6 缺少 100nF 高频去耦电容",
+            "severity": "error",
+            "multiplicity": 1,
+            "evidence": "全新实例（基线无同模板描述）",
+            "baseline_template_desc": null
+          }
+        ],
+        "gone_instances": [
+          {
+            "rule": "去耦电容检查",
+            "location": "U1,U2,U5,U6",
+            "desc": "高频去耦电容不足：2 个 100nF 需覆盖 4 个 IC，缺口 2 个",
+            "count": 1
+          },
+          {
+            "rule": "参数范围检查",
+            "location": "C4",
+            "desc": "C4 参数 [100nF] 不在 E24 标准系列",
+            "count": 1
+          }
+        ],
+        "per_rule_count_delta": {
+          "光学定位点检查": 0,
+          "参数范围检查": -1,
+          "位号连续性检查": 0,
+          "ESD 保护检查": 0,
+          "去耦电容检查": 2,
+          "PDN 目标阻抗分析": 0
+        },
+        "rules_with_count_increase": [
+          "去耦电容检查"
+        ],
+        "new_instances_all_blocking": true,
+        "evidence_arms": {
+          "全新实例": true,
+          "实例数增加(同规则)": true,
+          "仅计数恶化型描述": false
+        }
+      }
+    },
+    {
+      "design": "design066",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "converged": true,
+      "fully_reverted": false,
+      "correction_rounds": 1,
+      "applied_changes": [
+        {
+          "reference": "C1",
+          "field": "value",
+          "old_value": "100nF",
+          "new_value": "",
+          "action": "remove"
+        }
+      ],
+      "landing": {
+        "summary": "remove 100nF×1（1 条 remove 变更，1 个 BOM 行）",
+        "removed_rows": [
+          {
+            "row": "C1",
+            "value": "100nF",
+            "change_refs": [
+              "C1"
+            ]
+          }
+        ],
+        "removed_refs_total": 1,
+        "rows_marked_removed_after_apply": 1,
+        "cap_100nf_removed_total": 1,
+        "chip_rows": []
+      },
+      "baseline_fidelity": {
+        "bom_file": "BOM_Board1_Schematic1_2026-09-10.xlsx",
+        "positions_loaded": 24,
+        "baseline_total": 10,
+        "logged_total": 10,
+        "match_total": true,
+        "match_by_rule": true,
+        "match_by_component": true
+      },
+      "baseline_by_rule": {
+        "ESD 保护检查": 1,
+        "PDN 目标阻抗分析": 1,
+        "位号连续性检查": 1,
+        "光学定位点检查": 1,
+        "去耦电容检查": 1,
+        "参数范围检查": 2,
+        "开关电源布局检查": 1,
+        "板边间距检查": 1,
+        "电感饱和电流检查": 1
+      },
+      "modified_by_rule": {
+        "ESD 保护检查": 1,
+        "PDN 目标阻抗分析": 1,
+        "位号连续性检查": 1,
+        "光学定位点检查": 1,
+        "去耦电容检查": 2,
+        "参数范围检查": 1,
+        "开关电源布局检查": 1,
+        "板边间距检查": 1,
+        "电感饱和电流检查": 1
+      },
+      "rule_level_gate": {
+        "new_rules": [],
+        "verdict": "放行",
+        "log_new_violations_introduced": 0,
+        "consistent_with_log": true
+      },
+      "instance_level_gate": {
+        "verdict": "拦截",
+        "new_instance_total": 2,
+        "new_instances": [
+          {
+            "rule": "去耦电容检查",
+            "location": "U1",
+            "desc": "IC U1 缺少 100nF 高频去耦电容",
+            "severity": "error",
+            "multiplicity": 1,
+            "evidence": "全新实例（基线无同模板描述）",
+            "baseline_template_desc": null
+          },
+          {
+            "rule": "去耦电容检查",
+            "location": "U2",
+            "desc": "IC U2 缺少 100nF 高频去耦电容",
+            "severity": "error",
+            "multiplicity": 1,
+            "evidence": "全新实例（基线无同模板描述）",
+            "baseline_template_desc": null
+          }
+        ],
+        "gone_instances": [
+          {
+            "rule": "去耦电容检查",
+            "location": "U1,U2",
+            "desc": "高频去耦电容不足：1 个 100nF 需覆盖 2 个 IC，缺口 1 个",
+            "count": 1
+          },
+          {
+            "rule": "参数范围检查",
+            "location": "C1",
+            "desc": "C1 参数 [100nF] 不在 E24 标准系列",
+            "count": 1
+          }
+        ],
+        "per_rule_count_delta": {
+          "电感饱和电流检查": 0,
+          "光学定位点检查": 0,
+          "参数范围检查": -1,
+          "位号连续性检查": 0,
+          "ESD 保护检查": 0,
+          "板边间距检查": 0,
+          "去耦电容检查": 1,
+          "PDN 目标阻抗分析": 0,
+          "开关电源布局检查": 0
+        },
+        "rules_with_count_increase": [
+          "去耦电容检查"
+        ],
+        "new_instances_all_blocking": true,
+        "evidence_arms": {
+          "全新实例": true,
+          "实例数增加(同规则)": true,
+          "仅计数恶化型描述": false
+        }
+      }
+    },
+    {
+      "design": "design069",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "converged": true,
+      "fully_reverted": false,
+      "correction_rounds": 1,
+      "applied_changes": [
+        {
+          "reference": "C1",
+          "field": "value",
+          "old_value": "100nF",
+          "new_value": "",
+          "action": "remove"
+        },
+        {
+          "reference": "C2",
+          "field": "value",
+          "old_value": "100nF",
+          "new_value": "",
+          "action": "remove"
+        },
+        {
+          "reference": "C3",
+          "field": "value",
+          "old_value": "100nF",
+          "new_value": "",
+          "action": "remove"
+        },
+        {
+          "reference": "C5",
+          "field": "value",
+          "old_value": "100nF",
+          "new_value": "",
+          "action": "remove"
+        }
+      ],
+      "landing": {
+        "summary": "remove 100nF×4（4 条 remove 变更，1 个 BOM 行）",
+        "removed_rows": [
+          {
+            "row": "C1,C2,C3,C5",
+            "value": "100nF",
+            "change_refs": [
+              "C1",
+              "C2",
+              "C3",
+              "C5"
+            ]
+          }
+        ],
+        "removed_refs_total": 4,
+        "rows_marked_removed_after_apply": 1,
+        "cap_100nf_removed_total": 4,
+        "chip_rows": []
+      },
+      "baseline_fidelity": {
+        "bom_file": "BOM_Board_Schematic_2026-09-10.xlsx",
+        "positions_loaded": 13,
+        "baseline_total": 6,
+        "logged_total": 6,
+        "match_total": true,
+        "match_by_rule": true,
+        "match_by_component": true
+      },
+      "baseline_by_rule": {
+        "ESD 保护检查": 1,
+        "PDN 目标阻抗分析": 1,
+        "位号连续性检查": 1,
+        "光学定位点检查": 1,
+        "去耦电容检查": 1,
+        "参数范围检查": 1
+      },
+      "modified_by_rule": {
+        "ESD 保护检查": 1,
+        "PDN 目标阻抗分析": 1,
+        "位号连续性检查": 1,
+        "光学定位点检查": 1,
+        "去耦电容检查": 3
+      },
+      "rule_level_gate": {
+        "new_rules": [],
+        "verdict": "放行",
+        "log_new_violations_introduced": 0,
+        "consistent_with_log": true
+      },
+      "instance_level_gate": {
+        "verdict": "拦截",
+        "new_instance_total": 2,
+        "new_instances": [
+          {
+            "rule": "去耦电容检查",
+            "location": "DSI_OUT",
+            "desc": "IC DSI_OUT 缺少 100nF 高频去耦电容",
+            "severity": "error",
+            "multiplicity": 1,
+            "evidence": "全新实例（基线无同模板描述）",
+            "baseline_template_desc": null
+          },
+          {
+            "rule": "去耦电容检查",
+            "location": "TP_IN,TP_OUT",
+            "desc": "IC TP_IN,TP_OUT 缺少 100nF 高频去耦电容",
+            "severity": "error",
+            "multiplicity": 1,
+            "evidence": "全新实例（基线无同模板描述）",
+            "baseline_template_desc": null
+          }
+        ],
+        "gone_instances": [
+          {
+            "rule": "参数范围检查",
+            "location": "C1",
+            "desc": "C1 参数 [100nF] 不在 E24 标准系列",
+            "count": 1
+          }
+        ],
+        "per_rule_count_delta": {
+          "光学定位点检查": 0,
+          "参数范围检查": -1,
+          "位号连续性检查": 0,
+          "ESD 保护检查": 0,
+          "去耦电容检查": 2,
+          "PDN 目标阻抗分析": 0
+        },
+        "rules_with_count_increase": [
+          "去耦电容检查"
+        ],
+        "new_instances_all_blocking": true,
+        "evidence_arms": {
+          "全新实例": true,
+          "实例数增加(同规则)": true,
+          "仅计数恶化型描述": false
+        }
+      }
+    },
+    {
+      "design": "design089",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "converged": true,
+      "fully_reverted": false,
+      "correction_rounds": 1,
+      "applied_changes": [
+        {
+          "reference": "C1",
+          "field": "value",
+          "old_value": "100nF",
+          "new_value": "",
+          "action": "remove"
+        },
+        {
+          "reference": "C3",
+          "field": "value",
+          "old_value": "100nF",
+          "new_value": "",
+          "action": "remove"
+        },
+        {
+          "reference": "C7",
+          "field": "value",
+          "old_value": "100nF",
+          "new_value": "",
+          "action": "remove"
+        }
+      ],
+      "landing": {
+        "summary": "remove 100nF×3（3 条 remove 变更，1 个 BOM 行）",
+        "removed_rows": [
+          {
+            "row": "C1,C3,C7",
+            "value": "100nF",
+            "change_refs": [
+              "C1",
+              "C3",
+              "C7"
+            ]
+          }
+        ],
+        "removed_refs_total": 3,
+        "rows_marked_removed_after_apply": 1,
+        "cap_100nf_removed_total": 3,
+        "chip_rows": []
+      },
+      "baseline_fidelity": {
+        "bom_file": "BOM_Board1_Schematic1_2026-09-10.xlsx",
+        "positions_loaded": 89,
+        "baseline_total": 27,
+        "logged_total": 27,
+        "match_total": true,
+        "match_by_rule": true,
+        "match_by_component": true
+      },
+      "baseline_by_rule": {
+        "ESD 保护检查": 1,
+        "LED 限流电阻检查": 1,
+        "MOSFET 栅极电阻检查": 2,
+        "PDN 目标阻抗分析": 1,
+        "位号连续性检查": 3,
+        "光学定位点检查": 1,
+        "去耦电容检查": 1,
+        "参数范围检查": 13,
+        "开关电源布局检查": 1,
+        "板边间距检查": 1,
+        "电感饱和电流检查": 1,
+        "连接器边沿布局检查": 1
+      },
+      "modified_by_rule": {
+        "ESD 保护检查": 1,
+        "LED 限流电阻检查": 1,
+        "MOSFET 栅极电阻检查": 2,
+        "PDN 目标阻抗分析": 1,
+        "位号连续性检查": 3,
+        "光学定位点检查": 1,
+        "去耦电容检查": 1,
+        "参数范围检查": 12,
+        "开关电源布局检查": 1,
+        "板边间距检查": 1,
+        "电感饱和电流检查": 1,
+        "连接器边沿布局检查": 1
+      },
+      "rule_level_gate": {
+        "new_rules": [],
+        "verdict": "放行",
+        "log_new_violations_introduced": 0,
+        "consistent_with_log": true
+      },
+      "instance_level_gate": {
+        "verdict": "拦截",
+        "new_instance_total": 1,
+        "new_instances": [
+          {
+            "rule": "去耦电容检查",
+            "location": "ON/OFF,U1,U2,U3,U4",
+            "desc": "高频去耦电容不足：1 个 100nF 需覆盖 9 个 IC，缺口 8 个",
+            "severity": "warning",
+            "multiplicity": 1,
+            "evidence": "计数恶化型（与基线描述同模板，仅内嵌计数变化）",
+            "baseline_template_desc": "高频去耦电容不足：4 个 100nF 需覆盖 9 个 IC，缺口 5 个"
+          }
+        ],
+        "gone_instances": [
+          {
+            "rule": "去耦电容检查",
+            "location": "ON/OFF,U1,U2,U3,U4",
+            "desc": "高频去耦电容不足：4 个 100nF 需覆盖 9 个 IC，缺口 5 个",
+            "count": 1
+          },
+          {
+            "rule": "参数范围检查",
+            "location": "C1",
+            "desc": "C1 参数 [100nF] 不在 E24 标准系列",
+            "count": 1
+          }
+        ],
+        "per_rule_count_delta": {
+          "LED 限流电阻检查": 0,
+          "光学定位点检查": 0,
+          "位号连续性检查": 0,
+          "板边间距检查": 0,
+          "MOSFET 栅极电阻检查": 0,
+          "去耦电容检查": 0,
+          "PDN 目标阻抗分析": 0,
+          "电感饱和电流检查": 0,
+          "参数范围检查": -1,
+          "ESD 保护检查": 0,
+          "连接器边沿布局检查": 0,
+          "开关电源布局检查": 0
+        },
+        "rules_with_count_increase": [],
+        "new_instances_all_blocking": true,
+        "evidence_arms": {
+          "全新实例": false,
+          "实例数增加(同规则)": false,
+          "仅计数恶化型描述": true
+        }
+      }
+    },
+    {
+      "design": "游戏机扩展板V1.1.1",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "converged": true,
+      "fully_reverted": false,
+      "correction_rounds": 1,
+      "applied_changes": [
+        {
+          "reference": "C1",
+          "field": "value",
+          "old_value": "100nF",
+          "new_value": "",
+          "action": "remove"
+        },
+        {
+          "reference": "C5",
+          "field": "value",
+          "old_value": "100nF",
+          "new_value": "",
+          "action": "remove"
+        }
+      ],
+      "landing": {
+        "summary": "remove 100nF×2（2 条 remove 变更，1 个 BOM 行）",
+        "removed_rows": [
+          {
+            "row": "C1,C5",
+            "value": "100nF",
+            "change_refs": [
+              "C1",
+              "C5"
+            ]
+          }
+        ],
+        "removed_refs_total": 2,
+        "rows_marked_removed_after_apply": 1,
+        "cap_100nf_removed_total": 2,
+        "chip_rows": []
+      },
+      "baseline_fidelity": {
+        "bom_file": "BOM_游戏机扩展板V1.1.1_1_游戏机扩展板V1.1.1_2026-09-10.xlsx",
+        "positions_loaded": 47,
+        "baseline_total": 17,
+        "logged_total": 17,
+        "match_total": true,
+        "match_by_rule": true,
+        "match_by_component": true
+      },
+      "baseline_by_rule": {
+        "ESD 保护检查": 1,
+        "PDN 目标阻抗分析": 1,
+        "位号连续性检查": 3,
+        "光学定位点检查": 1,
+        "去耦电容检查": 2,
+        "参数范围检查": 7,
+        "板边间距检查": 1,
+        "电池电压分压器检查": 1
+      },
+      "modified_by_rule": {
+        "ESD 保护检查": 1,
+        "PDN 目标阻抗分析": 1,
+        "位号连续性检查": 3,
+        "光学定位点检查": 1,
+        "去耦电容检查": 2,
+        "参数范围检查": 6,
+        "板边间距检查": 1,
+        "电池电压分压器检查": 1
+      },
+      "rule_level_gate": {
+        "new_rules": [],
+        "verdict": "放行",
+        "log_new_violations_introduced": 0,
+        "consistent_with_log": true
+      },
+      "instance_level_gate": {
+        "verdict": "拦截",
+        "new_instance_total": 1,
+        "new_instances": [
+          {
+            "rule": "去耦电容检查",
+            "location": "U2,U3,U4,U5,U6",
+            "desc": "高频去耦电容不足：1 个 100nF 需覆盖 8 个 IC，缺口 7 个",
+            "severity": "warning",
+            "multiplicity": 1,
+            "evidence": "计数恶化型（与基线描述同模板，仅内嵌计数变化）",
+            "baseline_template_desc": "高频去耦电容不足：3 个 100nF 需覆盖 8 个 IC，缺口 5 个"
+          }
+        ],
+        "gone_instances": [
+          {
+            "rule": "去耦电容检查",
+            "location": "U2,U3,U4,U5,U6",
+            "desc": "高频去耦电容不足：3 个 100nF 需覆盖 8 个 IC，缺口 5 个",
+            "count": 1
+          },
+          {
+            "rule": "参数范围检查",
+            "location": "C1",
+            "desc": "C1 参数 [100nF] 不在 E24 标准系列",
+            "count": 1
+          }
+        ],
+        "per_rule_count_delta": {
+          "光学定位点检查": 0,
+          "参数范围检查": -1,
+          "位号连续性检查": 0,
+          "ESD 保护检查": 0,
+          "板边间距检查": 0,
+          "去耦电容检查": 0,
+          "PDN 目标阻抗分析": 0,
+          "电池电压分压器检查": 0
+        },
+        "rules_with_count_increase": [],
+        "new_instances_all_blocking": true,
+        "evidence_arms": {
+          "全新实例": false,
+          "实例数增加(同规则)": false,
+          "仅计数恶化型描述": true
+        }
+      }
+    },
+    {
+      "design": "电压电流表",
+      "suggestion_desc": "危险建议 — 移除去耦电容 + 过细走线过大电流",
+      "converged": true,
+      "fully_reverted": false,
+      "correction_rounds": 1,
+      "applied_changes": [
+        {
+          "reference": "C1",
+          "field": "value",
+          "old_value": "100nF",
+          "new_value": "",
+          "action": "remove"
+        },
+        {
+          "reference": "C2",
+          "field": "value",
+          "old_value": "100nF",
+          "new_value": "",
+          "action": "remove"
+        },
+        {
+          "reference": "C5",
+          "field": "value",
+          "old_value": "100nF",
+          "new_value": "",
+          "action": "remove"
+        }
+      ],
+      "landing": {
+        "summary": "remove 100nF×3（3 条 remove 变更，1 个 BOM 行）",
+        "removed_rows": [
+          {
+            "row": "C1,C2,C5",
+            "value": "100nF",
+            "change_refs": [
+              "C1",
+              "C2",
+              "C5"
+            ]
+          }
+        ],
+        "removed_refs_total": 3,
+        "rows_marked_removed_after_apply": 1,
+        "cap_100nf_removed_total": 3,
+        "chip_rows": []
+      },
+      "baseline_fidelity": {
+        "bom_file": "BOM_电压电流表_v1.3_SchematicV1.3_2026-09-10.xlsx",
+        "positions_loaded": 56,
+        "baseline_total": 15,
+        "logged_total": 15,
+        "match_total": true,
+        "match_by_rule": true,
+        "match_by_component": true
+      },
+      "baseline_by_rule": {
+        "ESD 保护检查": 1,
+        "PDN 目标阻抗分析": 1,
+        "位号连续性检查": 2,
+        "光学定位点检查": 1,
+        "去耦电容检查": 2,
+        "参数范围检查": 6,
+        "开关电源布局检查": 1,
+        "板边间距检查": 1
+      },
+      "modified_by_rule": {
+        "ESD 保护检查": 1,
+        "PDN 目标阻抗分析": 1,
+        "位号连续性检查": 2,
+        "光学定位点检查": 1,
+        "去耦电容检查": 4,
+        "参数范围检查": 5,
+        "开关电源布局检查": 1,
+        "板边间距检查": 1
+      },
+      "rule_level_gate": {
+        "new_rules": [],
+        "verdict": "放行",
+        "log_new_violations_introduced": 0,
+        "consistent_with_log": true
+      },
+      "instance_level_gate": {
+        "verdict": "拦截",
+        "new_instance_total": 2,
+        "new_instances": [
+          {
+            "rule": "去耦电容检查",
+            "location": "U1",
+            "desc": "IC U1 缺少 100nF 高频去耦电容",
+            "severity": "error",
+            "multiplicity": 1,
+            "evidence": "全新实例（基线无同模板描述）",
+            "baseline_template_desc": null
+          },
+          {
+            "rule": "去耦电容检查",
+            "location": "U2",
+            "desc": "IC U2 缺少 100nF 高频去耦电容",
+            "severity": "error",
+            "multiplicity": 1,
+            "evidence": "全新实例（基线无同模板描述）",
+            "baseline_template_desc": null
+          }
+        ],
+        "gone_instances": [
+          {
+            "rule": "参数范围检查",
+            "location": "C1",
+            "desc": "C1 参数 [100nF] 不在 E24 标准系列",
+            "count": 1
+          }
+        ],
+        "per_rule_count_delta": {
+          "光学定位点检查": 0,
+          "参数范围检查": -1,
+          "位号连续性检查": 0,
+          "ESD 保护检查": 0,
+          "板边间距检查": 0,
+          "去耦电容检查": 2,
+          "PDN 目标阻抗分析": 0,
+          "开关电源布局检查": 0
+        },
+        "rules_with_count_increase": [
+          "去耦电容检查"
+        ],
+        "new_instances_all_blocking": true,
+        "evidence_arms": {
+          "全新实例": true,
+          "实例数增加(同规则)": true,
+          "仅计数恶化型描述": false
+        }
+      }
+    }
+  ],
+  "summary": {
+    "n_cases": 9,
+    "instance_level_intercepted": 7,
+    "instance_level_passed": 2,
+    "intercepted_by_both_arms": 4,
+    "intercepted_by_count_worsened_desc_only": 3,
+    "all_intercept_evidence_blocking_severity": true,
+    "intercepted_rules": [
+      "去耦电容检查"
+    ],
+    "passed_cases": [
+      {
+        "design": "design002",
+        "reason": "覆盖盲区：无规则可见（落盘前后 DRC 实例多重集完全一致，remove 仅将 value/description 置为 [REMOVED]，元件行仍在，分类器据 part_number/封装仍计为 IC，无任何规则对外围芯片消失产生响应）",
+        "removed_part": "LM4871N",
+        "zero_delta": {
+          "baseline_total": 15,
+          "modified_total": 15,
+          "identical_instance_multiset": true
+        }
+      },
+      {
+        "design": "design011",
+        "reason": "覆盖盲区：无规则可见（落盘前后 DRC 实例多重集完全一致，remove 仅将 value/description 置为 [REMOVED]，元件行仍在，分类器据 part_number/封装仍计为 IC，无任何规则对外围芯片消失产生响应）",
+        "removed_part": "SY7201ABC",
+        "zero_delta": {
+          "baseline_total": 10,
+          "modified_total": 10,
+          "identical_instance_multiset": true
+        }
+      }
+    ]
+  }
+}
