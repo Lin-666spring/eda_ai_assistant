@@ -406,6 +406,16 @@ class AnthropicClient:
                     time.sleep(_RETRY_DELAYS[attempt])
                     continue
                 raise
+            except (requests.exceptions.ConnectionError, requests.exceptions.Timeout) as e:
+                # J15 教训：间歇 DNS/连接抖动与 429/5xx 同等退避重试（对齐 llm_client）
+                if attempt < len(_RETRY_DELAYS):
+                    logger.warning(
+                        "Anthropic API 连接异常（第 %d 次失败），%.1fs 后重试: %s",
+                        attempt + 1, _RETRY_DELAYS[attempt], e,
+                    )
+                    time.sleep(_RETRY_DELAYS[attempt])
+                    continue
+                raise
 
     def _api_stream(
         self, payload: dict, on_token: Optional[Callable[[str], None]] = None

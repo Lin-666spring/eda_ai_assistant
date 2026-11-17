@@ -616,6 +616,15 @@ class LLMClient:
                     return retry
                 logger.error("LLM API 请求失败 (%s): %s — %s", self.base_url, error, detail)
                 raise
+            except (requests.exceptions.ConnectionError, requests.exceptions.Timeout) as error:
+                # J15 教训：间歇 DNS/连接抖动（NameResolutionError 属 ConnectionError）
+                # 曾把整轮 105 条降级为 parse_error 废轮 —— 与 429/5xx 同等退避重试
+                if attempt < len(_RETRY_DELAYS):
+                    logger.warning("LLM API 连接异常（第 %d 次失败），%.1fs 后重试: %s",
+                                   self.base_url, attempt + 1, _RETRY_DELAYS[attempt], error)
+                    time.sleep(_RETRY_DELAYS[attempt])
+                    continue
+                raise
             except requests.RequestException as error:
                 logger.error("LLM API 请求失败 (%s): %s", self.base_url, error)
                 raise
