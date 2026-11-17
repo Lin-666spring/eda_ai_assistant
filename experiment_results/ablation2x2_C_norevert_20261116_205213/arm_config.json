@@ -1,0 +1,10 @@
+{
+  "arm": "C_norevert",
+  "flags": {
+    "guidance": true,
+    "revert": false
+  },
+  "model": "glm-5.3-flash",
+  "designs": 21,
+  "started": "2026-11-16T20:52:13.329563"
+}

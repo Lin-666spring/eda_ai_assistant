@@ -1,0 +1,17 @@
+Qwen: 3轮 OK（含存量）
+  mm20_qwen_20261116_120035: 收敛69/69 calls=229
+  mm20_qwen_20261116_150800: 收敛67/67 calls=228
+  mm20_qwen_20261117_090632: 收敛66/66 calls=122
+DeepSeek: 3轮 OK（含存量）
+  mm20_deepseek_20261116_183122: 收敛78/78 calls=243
+  mm20_deepseek_20261117_121250: 收敛78/78 calls=242
+  mm20_deepseek_20261117_124058: 收敛78/78 calls=242
+GLM-A_full: 3轮 OK（含存量）
+  ablation2x2_A_full_20261116_191313: 收敛78/78 calls=133
+  ablation2x2_A_full_20261116_193207: 收敛77/78 calls=138
+  ablation2x2_A_full_20261116_194937: 收敛78/78 calls=135
+GLM-C_norevert: 3轮 OK（含存量）
+  ablation2x2_C_norevert_20261116_200809: 收敛63/76 calls=152
+  ablation2x2_C_norevert_20261116_205213: 收敛66/75 calls=148
+  ablation2x2_C_norevert_20261116_213923: 收敛64/75 calls=145
+[完成于 11-17 13:07]
