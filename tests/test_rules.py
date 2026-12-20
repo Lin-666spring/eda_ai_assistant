@@ -183,7 +183,9 @@ class TestNewRuleCount:
     """
     def test_exact_rule_count(self, checker):
         rules = [name for name in dir(checker) if name.startswith('_check_')]
-        assert len(rules) == 71, f"规则数={len(rules)}，应==71（增删规则请同步改断言）"
+        # 71 → 72：decap_v2 2026-12 批次新增 _check_functional_cap_removal
+        # （功能电容移除检查；仅在 check_all 传入 prev_bom_items 时输出）
+        assert len(rules) == 72, f"规则数={len(rules)}，应==72（增删规则请同步改断言）"
 
 
 class TestGetReport:

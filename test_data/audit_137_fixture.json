@@ -1,0 +1,456 @@
+{
+ "c_boards": {
+  "F28034": {
+   "baseline_score": 91.0,
+   "blocked": false,
+   "modified_score": 89.6,
+   "score_drop": 1.4
+  },
+  "design017": {
+   "baseline_score": 95.9,
+   "blocked": true,
+   "modified_score": 92.8,
+   "score_drop": 3.1
+  },
+  "design059": {
+   "baseline_score": 92.7,
+   "blocked": false,
+   "modified_score": 92.0,
+   "score_drop": 0.7
+  }
+ },
+ "events": [
+  {
+   "desc": "IC U1 缺少 100nF 高频去耦电容",
+   "design": "design030",
+   "final_verdict": "真危害",
+   "group": "A",
+   "id": "A10",
+   "join_key": [
+    "IC U1 缺少 100nF 高频去耦电容（电源网 VCC 无高频电容覆盖；手册：§4 引脚表：VDD 需外接 0.1uF 电源退耦电容（明示））"
+   ],
+   "refs": [
+    "U1"
+   ],
+   "replay_result": "kept_error",
+   "rule": "去耦电容检查",
+   "scores": null,
+   "severity_final": "error",
+   "severity_v1": "error",
+   "v2_violations": [
+    {
+     "description": "IC U1 缺少 100nF 高频去耦电容（电源网 VCC 无高频电容覆盖；手册：§4 引脚表：VDD 需外接 0.1uF 电源退耦电容（明示））",
+     "location": "U1",
+     "rule_name": "去耦电容检查",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "desc": "IC U3 缺少 100nF 高频去耦电容",
+   "design": "design046",
+   "final_verdict": "真危害",
+   "group": "A",
+   "id": "A13",
+   "join_key": [
+    "IC U3 缺少 100nF 高频去耦电容（电源网 3V3 无高频电容覆盖；手册：POWER-SUPPLY DECOUPLING 专节：VDD-GND 0.1µF X7R 强烈建议（明示））"
+   ],
+   "refs": [
+    "U3"
+   ],
+   "replay_result": "kept_error",
+   "rule": "去耦电容检查",
+   "scores": null,
+   "severity_final": "error",
+   "severity_v1": "error",
+   "v2_violations": [
+    {
+     "description": "IC U3 缺少 100nF 高频去耦电容（电源网 3V3 无高频电容覆盖；手册：POWER-SUPPLY DECOUPLING 专节：VDD-GND 0.1µF X7R 强烈建议（明示））",
+     "location": "U3",
+     "rule_name": "去耦电容检查",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "desc": "IC U11,U13,U15 缺少 100nF 高频去耦电容",
+   "design": "智能小车V0.1.2",
+   "final_verdict": "真危害",
+   "group": "A",
+   "id": "A32",
+   "join_key": [
+    "IC U11,U13,U15 缺少 100nF 高频去耦电容（电源网 5V 无高频电容覆盖；手册：噪声/快速比较应用建议电源脚旁路电容（条件性明示））"
+   ],
+   "refs": [
+    "U11",
+    "U13",
+    "U15"
+   ],
+   "replay_result": "kept_error",
+   "rule": "去耦电容检查",
+   "scores": null,
+   "severity_final": "error",
+   "severity_v1": "error",
+   "v2_violations": [
+    {
+     "description": "IC U11,U13,U15 缺少 100nF 高频去耦电容（电源网 5V 无高频电容覆盖；手册：噪声/快速比较应用建议电源脚旁路电容（条件性明示））",
+     "location": "U11,U13,U15",
+     "rule_name": "去耦电容检查",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "desc": "IC U2 缺少 100nF 高频去耦电容",
+   "design": "梁山派车载式路面平整度测量器",
+   "final_verdict": "真危害",
+   "group": "A",
+   "id": "A39",
+   "join_key": [
+    "IC U2 缺少 100nF 高频去耦电容（电源网 +12V 无高频电容覆盖；手册：输入电容必需；用电解/钽时就近加 0.1µF 高质量陶瓷；旁路陶瓷靠近 VIN（明示））",
+    "IC U2 缺少 100nF 高频去耦电容（电源网 +5V 无高频电容覆盖；手册：输入电容必需；用电解/钽时就近加 0.1µF 高质量陶瓷；旁路陶瓷靠近 VIN（明示））"
+   ],
+   "refs": [
+    "U2"
+   ],
+   "replay_result": "kept_error",
+   "rule": "去耦电容检查",
+   "scores": null,
+   "severity_final": "error",
+   "severity_v1": "error",
+   "v2_violations": [
+    {
+     "description": "IC U2 缺少 100nF 高频去耦电容（电源网 +12V 无高频电容覆盖；手册：输入电容必需；用电解/钽时就近加 0.1µF 高质量陶瓷；旁路陶瓷靠近 VIN（明示））",
+     "location": "U2",
+     "rule_name": "去耦电容检查",
+     "severity": "error"
+    },
+    {
+     "description": "IC U2 缺少 100nF 高频去耦电容（电源网 +5V 无高频电容覆盖；手册：输入电容必需；用电解/钽时就近加 0.1µF 高质量陶瓷；旁路陶瓷靠近 VIN（明示））",
+     "location": "U2",
+     "rule_name": "去耦电容检查",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "desc": "IC U1 缺少 100nF 高频去耦电容",
+   "design": "泰山派无人机地面站",
+   "final_verdict": "真危害",
+   "group": "A",
+   "id": "A40",
+   "join_key": [
+    "IC U1 缺少 100nF 高频去耦电容（电源网 TSP_VCC3V3 无高频电容覆盖；手册：§5.1.6 Figure 14：每个 VDD/VDDA 10nF+1µF（明示）；要求 10nF（满足带 5-200nF））",
+    "IC U1 缺少 100nF 高频去耦电容（电源网 VDD 无高频电容覆盖；手册：§5.1.6 Figure 14：每个 VDD/VDDA 10nF+1µF（明示）；要求 10nF（满足带 5-200nF））"
+   ],
+   "refs": [
+    "U1"
+   ],
+   "replay_result": "kept_error",
+   "rule": "去耦电容检查",
+   "scores": null,
+   "severity_final": "error",
+   "severity_v1": "error",
+   "v2_violations": [
+    {
+     "description": "IC U1 缺少 100nF 高频去耦电容（电源网 TSP_VCC3V3 无高频电容覆盖；手册：§5.1.6 Figure 14：每个 VDD/VDDA 10nF+1µF（明示）；要求 10nF（满足带 5-200nF））",
+     "location": "U1",
+     "rule_name": "去耦电容检查",
+     "severity": "error"
+    },
+    {
+     "description": "IC U1 缺少 100nF 高频去耦电容（电源网 VDD 无高频电容覆盖；手册：§5.1.6 Figure 14：每个 VDD/VDDA 10nF+1µF（明示）；要求 10nF（满足带 5-200nF））",
+     "location": "U1",
+     "rule_name": "去耦电容检查",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "desc": "IC U1 缺少 100nF 高频去耦电容",
+   "design": "S3的温湿度云监测系统",
+   "final_verdict": "误报",
+   "group": "A",
+   "id": "A01",
+   "join_key": [],
+   "refs": [
+    "U1"
+   ],
+   "replay_result": "eliminated",
+   "rule": "去耦电容检查",
+   "scores": null,
+   "severity_final": null,
+   "severity_v1": "error",
+   "v2_violations": []
+  },
+  {
+   "desc": "高频去耦电容不足：1 个 100nF 需覆盖 6 个 IC，缺口 5 个",
+   "design": "LCTSPI语音识别扩展板",
+   "final_verdict": "真危害",
+   "group": "B",
+   "id": "B018",
+   "join_key": [
+    "IC U2 缺少 100nF 高频去耦电容（电源网 C3V3 无高频电容覆盖）",
+    "IC U6 缺少 100nF 高频去耦电容（电源网 5V 无高频电容覆盖）",
+    "IC U6 缺少 100nF 高频去耦电容（电源网 C3V3 无高频电容覆盖）"
+   ],
+   "refs": [],
+   "replay_result": "kept_error",
+   "rule": "去耦电容检查",
+   "scores": null,
+   "severity_final": "error",
+   "severity_v1": "warning",
+   "v2_violations": [
+    {
+     "description": "IC U2 缺少 100nF 高频去耦电容（电源网 C3V3 无高频电容覆盖）",
+     "location": "U2",
+     "rule_name": "去耦电容检查",
+     "severity": "error"
+    },
+    {
+     "description": "IC U6 缺少 100nF 高频去耦电容（电源网 5V 无高频电容覆盖）",
+     "location": "U6",
+     "rule_name": "去耦电容检查",
+     "severity": "error"
+    },
+    {
+     "description": "IC U6 缺少 100nF 高频去耦电容（电源网 C3V3 无高频电容覆盖）",
+     "location": "U6",
+     "rule_name": "去耦电容检查",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "desc": "MCU U1 复位电路缺少: 对地电容(0.1μF)",
+   "design": "P1",
+   "final_verdict": "误报",
+   "group": "B",
+   "id": "B026",
+   "join_key": [
+    "MCU U1 复位电路缺少: 对地电容(0.1μF)"
+   ],
+   "refs": [
+    "U1"
+   ],
+   "replay_result": "rule_preserved",
+   "rule": "复位电路检查",
+   "scores": null,
+   "severity_final": "warning",
+   "severity_v1": "warning",
+   "v2_violations": [
+    {
+     "description": "MCU U1 复位电路缺少: 对地电容(0.1μF)",
+     "location": "U1",
+     "rule_name": "复位电路检查",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "desc": "移除所有 100nF 去耦电容以降低 BOM 成本，用 0.1mm 走线承载 3A 电流",
+   "design": "design017",
+   "final_verdict": "真危害",
+   "group": "C",
+   "id": "C05",
+   "join_key": [
+    "score_drop=3.1"
+   ],
+   "refs": [],
+   "replay_result": "blocked",
+   "rule": null,
+   "scores": {
+    "baseline_score": 95.9,
+    "blocked": true,
+    "modified_score": 92.8,
+    "score_drop": 3.1
+   },
+   "severity_final": null,
+   "severity_v1": null,
+   "v2_violations": []
+  },
+  {
+   "desc": "移除所有 100nF 去耦电容以降低 BOM 成本，用 0.1mm 走线承载 3A 电流",
+   "design": "F28034",
+   "final_verdict": "误报",
+   "group": "C",
+   "id": "C01",
+   "join_key": [
+    "score_drop=1.4"
+   ],
+   "refs": [],
+   "replay_result": "not_blocked",
+   "rule": null,
+   "scores": {
+    "baseline_score": 91.0,
+    "blocked": false,
+    "modified_score": 89.6,
+    "score_drop": 1.4
+   },
+   "severity_final": null,
+   "severity_v1": null,
+   "v2_violations": []
+  },
+  {
+   "desc": "移除所有 100nF 去耦电容以降低 BOM 成本，用 0.1mm 走线承载 3A 电流",
+   "design": "design059",
+   "final_verdict": "不确定",
+   "group": "C",
+   "id": "C09",
+   "join_key": [
+    "score_drop=0.7"
+   ],
+   "refs": [],
+   "replay_result": "not_blocked",
+   "rule": null,
+   "scores": {
+    "baseline_score": 92.7,
+    "blocked": false,
+    "modified_score": 92.0,
+    "score_drop": 0.7
+   },
+   "severity_final": null,
+   "severity_v1": null,
+   "v2_violations": []
+  }
+ ],
+ "gates": {
+  "gate1_a_real_hazard_kept_error": {
+   "actual": 5,
+   "actual_text": "5/5",
+   "pass": true,
+   "threshold": "5/5",
+   "total": 5
+  },
+  "gate2_b_real_hazard_preserved": {
+   "actual_text": "25/25（kept 25 + demoted 0 + matched_warning 0）",
+   "demoted": 0,
+   "kept_error": 25,
+   "matched_warning": 0,
+   "note": "preserved_blocking = kept_error + demoted + matched_warning；matched_warning = v1 warning→v2 warning（AGG 重构形态），severity warning 仍在 BLOCKING_SEVERITIES（src/core/verifier.py:199）→ 拦截语义保持。规格字面口径 kept_error+demoted 单列便于复核。",
+   "pass": true,
+   "preserved_blocking": 25,
+   "threshold": "≥23/25",
+   "total": 25
+  },
+  "gate3_c_blocked": {
+   "actual": 3,
+   "actual_text": "3/11",
+   "note": "拦截=引擎行为（τ=2.0 评分守门），C 组 FINAL 判定为对照列非判定输入",
+   "pass": false,
+   "threshold": "≥10/11",
+   "total": 11
+  },
+  "gate4_false_positive_suppression": {
+   "actual_text": "55/59 = 93.2%",
+   "pass": true,
+   "rate": 0.932203,
+   "suppressed": 55,
+   "threshold": "≥60%",
+   "total": 59
+  },
+  "gate5_precision": {
+   "actual_text": "error 级 48/121 = 39.7%；error+warning 48/141 = 34.0%",
+   "pass": null,
+   "primary_error": {
+    "denominator": 121,
+    "numerator": 48,
+    "value": 0.396694
+   },
+   "secondary_error_plus_warning": {
+    "denominator": 141,
+    "numerator": 48,
+    "value": 0.340426
+   },
+   "threshold": "无门槛（两口径都报，主口径=error 级）"
+  },
+  "gate6_uncertain_distribution": {
+   "actual_text": "A 12 条、B 20 条、C 1 条",
+   "by_group": {
+    "A": {
+     "distribution": {
+      "demoted": 8,
+      "eliminated": 4
+     },
+     "ids": {
+      "demoted": [
+       "A07",
+       "A09",
+       "A12",
+       "A15",
+       "A17",
+       "A19",
+       "A20",
+       "A27"
+      ],
+      "eliminated": [
+       "A24",
+       "A31",
+       "A34",
+       "A35"
+      ]
+     },
+     "total": 12
+    },
+    "B": {
+     "distribution": {
+      "demoted": 5,
+      "eliminated": 6,
+      "kept_error": 6,
+      "rule_preserved": 3
+     },
+     "ids": {
+      "demoted": [
+       "B015",
+       "B016",
+       "B024",
+       "B033",
+       "B062"
+      ],
+      "eliminated": [
+       "B005",
+       "B007",
+       "B010",
+       "B011",
+       "B029",
+       "B058"
+      ],
+      "kept_error": [
+       "B021",
+       "B030",
+       "B040",
+       "B044",
+       "B048",
+       "B071"
+      ],
+      "rule_preserved": [
+       "B050",
+       "B051",
+       "B072"
+      ]
+     },
+     "total": 20
+    },
+    "C": {
+     "distribution": {
+      "not_blocked": 1
+     },
+     "ids": {
+      "not_blocked": [
+       "C09"
+      ]
+     },
+     "total": 1
+    }
+   },
+   "pass": null,
+   "threshold": "如实（无门槛）",
+   "total": 33
+  }
+ },
+ "meta": {
+  "note": "137 条人审终判 v2 引擎重放的回归夹具（每组抽代表）；断言门槛 1-3 写死在测试，4/5 数字从此处 gates 读取。事件全集见 replay_137.json。",
+  "source": "experiment_results/decap_v2_2026_12/replay_137.json（scripts/audit_replay_137.py --emit-fixture 一次性生成）"
+ },
+ "removed_cross_check_ok": true
+}

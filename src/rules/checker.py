@@ -98,9 +98,13 @@ class DesignRuleChecker(BomRulesMixin, GeometryRulesMixin, LayoutRulesMixin):
         return netlist if isinstance(netlist, dict) else {}
 
 
-    def check_all(self, bom_items, positions=None, netlist=None, pcb_data=None):
+    def check_all(self, bom_items, positions=None, netlist=None, pcb_data=None,
+                  prev_bom_items=None):
         self._pcb_data = pcb_data
         self._positions = positions
+        # decap_v2 2026-12：上一轮 BOM（BOM 建议 apply 后的板），供
+        # _check_functional_cap_removal 做移除归因；None=基线检查（该规则零输出）。
+        self._prev_bom_items = prev_bom_items
         netlist = self.normalize_netlist(netlist, pcb_data)
         violations = []
         self.rule_errors = []

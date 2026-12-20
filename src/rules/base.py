@@ -501,12 +501,22 @@ _NON_IC_U_DESC_KW = ("连接器", "排针", "排母", "端子", "插座", "卡�
 
 
 def _is_module_not_ic(item) -> bool:
-    """U 前缀模组/连接器的描述二次否决：去耦规则的 IC 目标收集处专用。"""
+    """U 前缀模组/连接器的描述二次否决：去耦规则的 IC 目标收集处专用。
+
+    decap_v2 2026-12 批次扩展：描述关键词否决 OR KB 身份/前缀压制
+    （data/decap_kb.json：端子/连接器/开关/晶体/磁珠/排母/占位模型等非 IC 身份、
+    成品模组/核心板/开发板/显示屏模块，以及 LCKFB-/CONN 前缀模式；suppress=false
+    的身份反转条目——仍为 IC/不可查证——不压制）。KB 语义见 cap_function.py；
+    import 放函数体内避免模块级循环导入（cap_function 复用本模块的网判定辅助）。
+    """
     desc = (
         f"{getattr(item, 'part_number', '')} {getattr(item, 'description', '')} "
         f"{getattr(item, 'value', '')}"
     ).lower()
-    return _kw_hit(desc, _NON_IC_U_DESC_KW)
+    if _kw_hit(desc, _NON_IC_U_DESC_KW):
+        return True
+    from . import cap_function
+    return cap_function.is_suppressed_ic(item)
 
 
 def _is_power_or_ground_net(name: str) -> bool:

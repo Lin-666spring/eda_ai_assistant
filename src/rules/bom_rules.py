@@ -155,6 +155,17 @@ _MIXED_DOMAIN_NUMS = frozenset({3.3, 5.0, 1.8, 12.0, 24.0, 2.5, 1.2})
 _XVY_TOKEN_RE = re.compile(r"(?<![0-9.A-Z])(\d)V(\d)(?![A-Z0-9])")
 
 
+# ── decap_v2 2026-12 批次：网级去耦判定（_check_decoupling_caps 私有辅助）──
+
+# 体电容「近满足」比：0.45×要求值 ≤ IC 电源网最大电容 < 要求值 → WARNING（近满足）；
+# 低于 0.45× → ERROR（真缺口，A39 类全缺）。规格原文写 0.5×，但同段把「A05 的
+# AMS1117 22µF vs 板上 10µF」划为 WARNING 类（10/22≈0.455 < 0.5）且 S3 板验收
+# 要求零 ERROR——两处矛盾以影子判定语义为准，取 0.45（10µF ≥ 9.9µF → WARNING）。
+_UF_NEAR_RATIO = 0.45
+# µF 比较容差（=1pF）：容值解析是浮点（1e-7F → 0.09999…µF），边界落档防抖。
+_UF_EPS = 1e-6
+
+
 class BomRulesMixin:
     """方法集由 facade DesignRuleChecker 组合；此处无状态、无 __init__。"""
 
@@ -162,42 +173,226 @@ class BomRulesMixin:
     # ═══ BOM-only rules ═══
 
     def _check_decoupling_caps(self, bom_items, positions, netlist):
-        """去耦电容检查：每个 IC 应有匹配的去耦电容，基于 Z-F 分析。
+        """去耦电容检查 —— decap_v2 2026-12 网级判定（Phase 1 落地，签名不变）。
 
-        契合实际使用的设计（2026-08 重构）：
-        1. 元件分类基于位号前缀 + 描述关键词，而非仅描述关键词。
-           真实立创 BOM 的描述常只是值/型号（如 "100nF"、"4kHz"），旧逻辑
-           会把电容/二极管/连接器/蜂鸣器误判为 IC，产生大量虚假违规。
-        2. 去耦覆盖按"可用 100nF 总量 vs 需去耦 IC 数量"的供需关系判断，
-           而非"全 BOM 有一个就满足全部 / 一个没有就全部报错"。
-        3. 数量统计包含 quantity / 多位号数量，覆盖真实 BOM 的逗号分隔位号。
+        v1 背景（2026-08 重构保留的精神）：元件分类基于位号前缀+描述关键词而非
+        仅描述关键词；覆盖按供需关系判断而非"有一个满足全部/没有全报"。
+
+        v2 语义（Phase 0 影子判定已验证，experiment_results/decap_v2_2026_12/，
+        KB 唯一接口 data/decap_kb.json 经 src/rules/cap_function.py 访问）：
+        - 模式一（netlist 非空，主路径/实验重放口径）：
+          ① IC 只对自身电源网检查 hf 高频去耦——要求来自手册（value_nf，缺省
+            100nF；verified_absent 手册查无降级 WARNING；negate_hf/纯 uf 型
+            无 hf 要求）；网内存在满足带的电容即通过，否则逐网违规。
+          ② uf 体电容按手册明示值查：网上最大 ≥ 值 → 满足；全缺/低于近满足比
+            → ERROR（真缺口）；近满足带 → WARNING。
+          ③ v1 板级「需覆盖/缺口」供需警告改为按电源网聚合（shared）：网内
+            HF_CLASS_BAND 电容数 < 该网 hf 要求 IC 数且 ≥1 时发 WARNING。
+        - 模式二（netlist 为空，保守回退）：保留 v1 板级供需逻辑，打三处补丁：
+          ①容值统计走 cap_value_uf（value 失败回退 description，A04 修复）；
+          ②IC 收集含 KB 身份/前缀压制（_is_module_not_ic 扩展，自动生效）；
+          ③verified_absent / 手册无 hf 要求的 IC 不报 ERROR。
         """
         from src.pcb.calculator import analyze_decoupling_capacitor
+        from . import cap_function as cf
 
-        violations = []
+        ics, caps = self._decap_targets(bom_items)
+        if netlist:
+            return self._decap_net_level(ics, caps, netlist, cf, analyze_decoupling_capacitor)
+        return self._decap_board_fallback(ics, caps, cf, analyze_decoupling_capacitor)
+
+    # ── decap_v2 私有实现（签名/方法名仅本规则用） ──
+
+    @staticmethod
+    def _decap_targets(bom_items):
+        """IC/电容目标收集：v1 同路（分类 + 模组否决）。_is_module_not_ic 已
+        扩展 KB 身份/前缀压制（端子/模组/核心板/LCKFB-/CONN 等），两模式共用。
+        """
         ics, caps = [], []
         for item in bom_items:
             cls = _classify_component(item)
             if cls == "cap":
                 caps.append(item)
-            # 2026-10-13 判据批：U 前缀模组/连接器（OLED 显示屏、WAFER/XT30
-            # 连接器、麦克风）描述二次否决——U 前缀不在分类安全网内，ML 与
-            # 规则回退都会把它们当 IC，虚增去耦需求（金样实测 16 个假目标）
+            # 2026-10-13 判据批：U 前缀模组/连接器描述二次否决；decap_v2 起该
+            # 否决并入 KB 身份/前缀压制（base._is_module_not_ic，金样实测的
+            # 16 个假目标 + 人审实证的成品模组/核心板都在这里挡掉）
             elif cls == "ic" and not _is_module_not_ic(item):
                 ics.append(item)
+        return ics, caps
 
-        # ── 统计可用去耦电容总量（含数量）──
+    @staticmethod
+    def _hf_requirement(manual):
+        """手册条目 → (hf 要求容值 nF 或 None, 违规 severity)。
+
+        - 无条目：默认 {hf:100}，违规 ERROR（工程常识兜底）；
+        - requirements 含 hf：按 value_nf（缺省 100），违规 ERROR（手册明示）；
+        - negate_hf（手册明示不需 0.1µF By-pass）/ internal（模组内部已含）：
+          无 hf 要求 → (None, None)；
+        - 纯 uf 型（requirements 无 hf 且无 negate_hf）：无 hf 要求；
+        - verified_absent（requirements 为空，手册明示查无）：仍按默认带检查，
+          违规降级 WARNING（决策②：手册查无降级）。
+        """
+        if manual is None:
+            return 100.0, RuleSeverity.ERROR
+        reqs = manual.get("requirements") or []
+        types = {r.get("type") for r in reqs}
+        if "hf" in types:
+            for r in reqs:
+                if r.get("type") == "hf":
+                    return float(r.get("value_nf") or 100.0), RuleSeverity.ERROR
+        if "negate_hf" in types or "internal" in types:
+            return None, None
+        if not reqs:                       # verified_absent：查无 → 降级
+            return 100.0, RuleSeverity.WARNING
+        return None, None                  # 纯 uf 型：无 hf 要求
+
+    # v1 高频去耦违规的建议/理论文本（重放 join 兼容：desc 前缀与 suggestion/theory 均沿用）
+    _HF_SUGGESTION_TMPL = (
+        "在 {ref} 电源引脚附近(≤10mm)放置 100nF MLCC。"
+        "该电容 SRF≈{srf:.0f}MHz，有效去耦 {lo:.1f}-{hi:.0f}MHz"
+    )
+    _HF_THEORY = ("IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。"
+                  "100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。")
+
+    def _hf_violation(self, ic_ref, net, hf_sev, note_extra, analyzer):
+        """高频去耦缺失违规（desc 前缀保留 v1「IC {ref} 缺少 100nF 高频去耦电容」字样）。
+
+        net=None（空网表回退模式）时 desc 保持 v1 原文（无网级括注）。
+        """
+        result = analyzer(100e-9, "0603", "typical")
+        if net is None:
+            desc = f"IC {ic_ref} 缺少 100nF 高频去耦电容"
+        else:
+            desc = f"IC {ic_ref} 缺少 100nF 高频去耦电容（电源网 {net} 无高频电容覆盖{note_extra}）"
+        return RuleViolation(
+            rule_name="去耦电容检查",
+            description=desc,
+            severity=hf_sev,
+            location=ic_ref,
+            suggestion=self._HF_SUGGESTION_TMPL.format(
+                ref=ic_ref,
+                srf=result.self_resonant_freq_hz / 1e6,
+                lo=result.effective_freq_range[0] / 1e6,
+                hi=result.effective_freq_range[1] / 1e6,
+            ),
+            theory=self._HF_THEORY,
+        )
+
+    def _decap_net_level(self, ics, caps, netlist, cf, analyzer):
+        """模式一：网级逐 IC 判定（hf/uf）+ shared 按电源网聚合（AGG 替代）。"""
+        violations = []
+
+        # 位号 → 容值(µF)；网 → 网上电容 [(ref, uf)]（[REMOVED] 行解析失败自然不入）
+        ref_uf = {}
+        for c in caps:
+            uf = cf.cap_value_uf(c)
+            if uf is None:
+                continue
+            for ref in c.reference_list:
+                ref_uf[ref.upper()] = uf
+        net_caps = {}
+        for net, pins in netlist.items():
+            for p in pins or []:
+                ref = str(p).split(".")[0].upper()
+                if ref in ref_uf:
+                    net_caps.setdefault(net, []).append((ref, ref_uf[ref]))
+
+        def net_max_uf(net):
+            vals = [uf for _, uf in net_caps.get(net, ())]
+            return max(vals) if vals else 0.0
+
+        hf_req_refs_by_net = {}   # shared 聚合：网 → [hf 要求活跃的 IC 位号]
+
+        for ic in ics:
+            ic_ref = getattr(ic, "reference", "?")
+            pnets = cf.ic_power_nets(ic, netlist)
+            if not pnets:
+                continue  # 网名不可判（非电源名/缺网表）：诚实不报
+            manual = cf.lookup_manual(ic)
+            hf_nf, hf_sev = self._hf_requirement(manual)
+
+            # ── hf 高频去耦检查（逐电源网）──
+            if hf_nf is not None:
+                note = f"；手册：{manual['note']}" if manual else ""
+                # 满足带文本与 cap_function.hf_satisfies 同口径（2026-12-14 Phase 2 修正）
+                extra = note if abs(hf_nf - 100.0) < 1e-9 else (
+                    f"{note}；要求 {hf_nf:g}nF（满足带 {hf_nf * 0.5:g}-"
+                    f"{max(hf_nf * 2.0, 200.0):g}nF）")
+                for net in pnets:
+                    if any(cf.hf_satisfies(uf, hf_nf) for _, uf in net_caps.get(net, ())):
+                        continue
+                    violations.append(self._hf_violation(ic_ref, net, hf_sev, extra, analyzer))
+                for net in pnets:
+                    hf_req_refs_by_net.setdefault(net, []).append(ic_ref)
+
+            # ── uf 体电容检查（手册明示值；按 IC 聚合，desc 罗列缺口网）──
+            if manual is not None:
+                for req in manual.get("requirements", ()):
+                    if req.get("type") != "uf":
+                        continue
+                    req_uf = float(req.get("value_uf") or 0.0)
+                    if req_uf <= 0:
+                        continue
+                    best_max = max((net_max_uf(net) for net in pnets), default=0.0)
+                    if best_max >= req_uf - _UF_EPS:
+                        continue   # 某电源网已满足
+                    deficient = [net for net in pnets if net_max_uf(net) < req_uf - _UF_EPS]
+                    near = _UF_NEAR_RATIO * req_uf - _UF_EPS
+                    sev = RuleSeverity.WARNING if best_max >= near else RuleSeverity.ERROR
+                    violations.append(RuleViolation(
+                        rule_name="去耦电容检查",
+                        description=(f"IC {ic_ref} 电源网 {'、'.join(deficient)} 缺少手册要求的体电容"
+                                     f"（≥{req_uf:g}µF，手册 {manual['note']}）"),
+                        severity=sev,
+                        location=ic_ref,
+                        suggestion=(f"在 {ic_ref} 电源网就近(≤10mm)添加 ≥{req_uf:g}µF 体电容"
+                                    f"（低 ESR 陶瓷/钽）"),
+                        theory="体电容(µF 级)承担低频能量储备，高频去耦电容(100nF)处理高频瞬态；"
+                               "手册明示的体电容是频率补偿/纹波抑制必需件，缺失直接影响电源完整性。",
+                    ))
+
+        # ── shared 比检查（修正②，AGG 替代）：按电源网聚合供需比 ──
+        # hf_caps==0 的网不发（per-IC hf 违规已覆盖）；1 ≤ hf_caps < hf_req_ics → WARNING
+        for net, refs in hf_req_refs_by_net.items():
+            req_n = len(refs)
+            hf_caps_n = sum(1 for _, uf in net_caps.get(net, ()) if cf.in_hf_class_band(uf))
+            if 1 <= hf_caps_n < req_n:
+                gap = req_n - hf_caps_n
+                violations.append(RuleViolation(
+                    rule_name="去耦电容检查",
+                    description=(f"高频去耦电容不足：电源网 {net} 上 {hf_caps_n} 个 100nF "
+                                 f"需覆盖 {req_n} 个 IC，缺口 {gap} 个"),
+                    severity=RuleSeverity.WARNING,
+                    location=",".join(list(dict.fromkeys(refs))[:5]),
+                    suggestion=f"为缺口中的 {gap} 个 IC 各补充 1 个 100nF MLCC（≤10mm 靠近电源引脚）",
+                    theory="每颗 IC 的电源引脚都应有就近的高频去耦电容(100nF)，覆盖不足会导"
+                           "致 IC 供电瞬态跌落，影响信号完整性与 EMC。",
+                ))
+        return violations
+
+    def _decap_board_fallback(self, ics, caps, cf, analyzer):
+        """模式二：netlist 为空时的 v1 板级供需回退（补丁①②③见 _check_decoupling_caps）。"""
+        violations = []
         total_100nf = 0   # 50nF-500nF 高频去耦
         total_bulk = 0    # 1µF-100µF 体电容
         for c in caps:
             count = _component_count(c)
-            cap_f = _parse_capacitance(getattr(c, "value", ""))
-            if cap_f is None:
+            uf = cf.cap_value_uf(c)   # ① value 失败回退 description（A04 修复同样生效）
+            if uf is None:
                 continue
+            cap_f = uf * 1e-6
             if 50e-9 <= cap_f <= 500e-9:
                 total_100nf += count
             elif 1e-6 <= cap_f <= 100e-6:
                 total_bulk += count
+
+        # 每个 IC 的 hf 要求状态（③ negate_hf/纯 uf/internal 不占 100nF 名额）
+        ic_hf_state = []
+        for ic in ics:
+            manual = cf.lookup_manual(ic)
+            hf_nf, hf_sev = self._hf_requirement(manual)
+            ic_hf_state.append((ic, manual, hf_nf, hf_sev))
+        hf_active_count = sum(_component_count(ic) for ic, _, hf_nf, _ in ic_hf_state if hf_nf is not None)
 
         # IC 总数按位号统计（真实 BOM 常以逗号分隔多位号同行，如 "U1,U2,...,U29"）
         ic_count = sum(_component_count(i) for i in ics)
@@ -206,30 +401,21 @@ class BomRulesMixin:
 
         # ── 高频去耦 100nF 覆盖 ──
         if total_100nf == 0:
-            # 全板无任何高频去耦电容：逐 IC 报 ERROR（严重问题，便于定位）
-            for ic in ics:
+            # 全板无任何高频去耦电容：逐 IC 报（③ verified_absent 降 WARNING、
+            # 无 hf 要求的 IC 不报，其余 ERROR）
+            for ic, manual, hf_nf, hf_sev in ic_hf_state:
+                if hf_nf is None:
+                    continue
                 ic_ref = getattr(ic, "reference", "?")
-                result = analyze_decoupling_capacitor(100e-9, "0603", "typical")
-                violations.append(RuleViolation(
-                    rule_name="去耦电容检查",
-                    description=f"IC {ic_ref} 缺少 100nF 高频去耦电容",
-                    severity=RuleSeverity.ERROR,
-                    location=ic_ref,
-                    suggestion=(
-                        f"在 {ic_ref} 电源引脚附近(≤10mm)放置 100nF MLCC。"
-                        f"该电容 SRF≈{result.self_resonant_freq_hz/1e6:.0f}MHz，"
-                        f"有效去耦 {result.effective_freq_range[0]/1e6:.1f}-{result.effective_freq_range[1]/1e6:.0f}MHz"
-                    ),
-                    theory="IC 晶体管开关产生 di/dt 瞬态，PCB 走线寄生电感(~5-10nH/cm)导致 VDD 跌落(V=L×di/dt)。"
-                           "100nF MLCC Z 最低点在 SRF 附近(~10-15MHz)，有效覆盖数字电路主要噪声频段。",
-                ))
-        elif total_100nf < ic_count:
-            # 供需缺口：报一条汇总 WARNING，避免逐 IC 刷屏
-            gap = ic_count - total_100nf
+                violations.append(self._hf_violation(ic_ref, None, hf_sev, "", analyzer))
+        elif total_100nf < hf_active_count:
+            # 供需缺口：报一条汇总 WARNING（按 hf 活跃 IC 数计，避免无 hf 要求
+            # 的 IC 虚增缺口）
+            gap = hf_active_count - total_100nf
             violations.append(RuleViolation(
                 rule_name="去耦电容检查",
                 description=(
-                    f"高频去耦电容不足：{total_100nf} 个 100nF 需覆盖 {ic_count} 个 IC，"
+                    f"高频去耦电容不足：{total_100nf} 个 100nF 需覆盖 {hf_active_count} 个 IC，"
                     f"缺口 {gap} 个"
                 ),
                 severity=RuleSeverity.WARNING,
@@ -239,7 +425,7 @@ class BomRulesMixin:
                        "致 IC 供电瞬态跌落，影响信号完整性与 EMC。",
             ))
 
-        # ── 体电容 10µF 覆盖 ──
+        # ── 体电容 10µF 覆盖（v1 原样：体电容需求是通用的，不按手册细分）──
         if total_bulk == 0:
             for ic in ics:
                 ic_ref = getattr(ic, "reference", "?")
@@ -261,6 +447,74 @@ class BomRulesMixin:
                 suggestion=f"在电源入口处为缺口中的 {gap} 个 IC 补充 10µF 体电容",
                 theory="体电容(10µF 级)承担低频能量储备，高频去耦电容(100nF)处理高频瞬态，两者缺一不可。",
             ))
+        return violations
+
+    def _check_functional_cap_removal(self, bom_items, positions, netlist):
+        """功能电容移除检查（decap_v2 2026-12 新增规则）。
+
+        上一轮 BOM（check_all 的 prev_bom_items，基线检查为 None）中存在的电容
+        位号，本轮被 [REMOVED]（BOM 建议 apply 语义：value/description 置
+        "[REMOVED]"）或整行删除，且其在网表中的两引脚跨在 信号↔信号（SS）或
+        信号↔地（GS）网络 → 功能电容（耦合/定时缓冲）丧失风险，ERROR。
+        GP（电源↔地）是去耦电容，归 _check_decoupling_caps 网级覆盖管，不在此报；
+        网解析不到（?）留痕日志不报。基线/无网表 → 零漂移返回 []。
+        注意：netlist 不随 BOM 变更（独立解析），被移除电容的引脚仍在当前网表。
+        """
+        from . import cap_function as cf
+
+        prev = getattr(self, "_prev_bom_items", None)
+        if not prev or not netlist:
+            return []
+
+        # 一次建索引：引脚 → 网；位号 → 网表引脚；当前 BOM 位号 → 行
+        pin_nets = {}
+        for net, pins in netlist.items():
+            for p in pins or []:
+                pin_nets.setdefault(str(p), []).append(net)
+        ref_pins = {}
+        for pin in pin_nets:
+            ref_pins.setdefault(pin.split(".")[0].upper(), []).append(pin)
+        current_by_ref = {}
+        for it in bom_items:
+            for ref in it.reference_list:
+                current_by_ref[ref.upper()] = it
+
+        violations = []
+        unresolved = 0
+        for pitem in prev:
+            if _classify_component(pitem) != "cap":
+                continue
+            for ref in pitem.reference_list:
+                cur = current_by_ref.get(ref.upper())
+                removed = cur is None or "[REMOVED]" in (
+                    f"{getattr(cur, 'value', '')} {getattr(cur, 'description', '')}").upper()
+                if not removed:
+                    continue
+                pins = sorted(ref_pins.get(ref.upper(), ()))
+                if len(pins) < 2:
+                    unresolved += 1
+                    logger.info("功能电容移除 %s：网表引脚解析不足 2 个，无法判定，跳过", ref)
+                    continue
+                cls = cf.classify_cap_nets(pins[0], pins[1], netlist)
+                if cls not in ("SS", "GS"):
+                    # GP：去耦类缺口由去耦电容检查网级覆盖管；?：网名缺失留痕
+                    logger.info("功能电容移除 %s：分类 %s —— 不按功能电容移除报", ref, cls)
+                    continue
+                nets_joined = "、".join(dict.fromkeys(
+                    pin_nets.get(pins[0], []) + pin_nets.get(pins[1], [])))
+                func = "信号耦合" if cls == "SS" else "定时缓冲"
+                violations.append(RuleViolation(
+                    rule_name="功能电容移除检查",
+                    description=f"功能电容被移除：{ref}（{cls}：{nets_joined}）——{func}功能丧失风险",
+                    severity=RuleSeverity.ERROR,
+                    location=ref,
+                    suggestion=f"恢复 {ref} 或改用同容值/等效容值电容，并在原位置就近放置（不可省略）",
+                    theory=("电容跨在信号网之间承担交流耦合、隔直或 RC 定时/滤波功能：移除后两级直流"
+                            "工作点直通或时间常数消失，电路功能丧失。跨信号网的电容不是去耦电容，"
+                            "不能以「板上还有别的电容」豁免。"),
+                ))
+        if unresolved:
+            logger.info("功能电容移除检查：%d 个被移除位号在网表中无法解析，未判定", unresolved)
         return violations
 
 

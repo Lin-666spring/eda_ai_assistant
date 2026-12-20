@@ -78,9 +78,14 @@ def run_electrical_health_check(pcb, bom) -> str:
         PCBHealthReport,
         microstrip_impedance,
         ipc2221_current_capacity,
-        analyze_decoupling_capacitor,
         crosstalk_3w_rule_check,
         estimate_junction_temp,
+    )
+    from src.rules.cap_function import (
+        cap_value_uf,
+        in_hf_class_band,
+        is_suppressed_ic,
+        lookup_manual,
     )
 
     report = PCBHealthReport()
@@ -107,16 +112,24 @@ def run_electrical_health_check(pcb, bom) -> str:
                 )
 
     # 2. 去耦电容检查
-    voltage_guess = "3.3"  # 从 BOM 推断工作电压
+    # decap_v2 2026-12 对齐（与去耦电容检查主规则同口径，不重构）：
+    # ①模组/连接器/核心板（decap KB 身份/前缀压制）不触发「需要去耦」；
+    # ②「有去耦」判定从裸字符串子串改为容值带判定（HF_CLASS_BAND 50nF–500nF，
+    #   2026-12-14 Phase 2 上沿 1µF→500nF 同源修正；cap_value_uf 含 value 失败
+    #   回退 description 的解析，A04 同修）；
+    # ③手册明示查无去耦要求（verified_absent）的器件不触发。
     for item in bom:
         desc_upper = (item.description or "").upper() + (item.value or "").upper()
         if any(kw in desc_upper for kw in ("STM32", "MCU", "FPGA", "CPLD", "ARM", "单片机")):
-            # 微控制器需要去耦
+            if is_suppressed_ic(item):
+                continue  # ① 模组/连接器/核心板：去耦检查不适用
+            manual = lookup_manual(item)
+            if manual is not None and not manual.get("requirements"):
+                continue  # ③ verified_absent：手册明示查无去耦要求
             has_decoupling = False
             for other in bom:
-                other_desc = (other.description or "").upper() + (other.value or "").upper()
-                if any(kw in other_desc for kw in ("0.1UF", "100NF", "104", "0.1ΜF")):
-                    has_decoupling = True
+                if in_hf_class_band(cap_value_uf(other) or 0.0):
+                    has_decoupling = True   # ② 50nF–500nF 带内有电容即视为已去耦
                     break
             if not has_decoupling:
                 report.decoupling_issues.append(

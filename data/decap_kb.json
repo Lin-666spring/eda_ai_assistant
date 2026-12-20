@@ -1,0 +1,1885 @@
+{
+ "_meta": {
+  "batch": "decap_v2_2026_12",
+  "generated": "2026-12-14",
+  "manual_kind_counts": {
+   "compound": 18,
+   "hf": 23,
+   "internal": 2,
+   "negate_hf": 1,
+   "uf": 21,
+   "verified_absent": 14
+  },
+  "note": "identity 35 条（suppress=r1_eligible，False 条目引擎不得压制）/ excluded_parts 1 条 / prefix_patterns 2 条 / manual 79 条（requirements 类型化：hf/uf/negate_hf/compound/verified_absent/internal）。引擎唯一接口 src/rules/cap_function.py；禁止 import 实验脚本。所有 file:line + quote 由构建脚本逐条运行时校验。",
+  "source": "scripts/decap_v2_pilot.py KB 表转录（溯源 refpack）"
+ },
+ "excluded_parts": [
+  {
+   "match": "MPU6050六轴陀螺仪",
+   "reason": "BOM 仅「MPU6050六轴陀螺仪」无厂家型号；refpack 无对应该 BOM 串的身份/手册条目（batch6:101 GY-521 条目为通用二手资料，非官方手册）",
+   "src": "scripts/decap_v2_pilot.py:200 EXCLUDED_PARTS（refpack 论文/review/round3_jlu/human_audit_packet/refpack/batch6_sensors.md:101 GY-521 为通用二手资料，非官方手册）"
+  }
+ ],
+ "identity": [
+  {
+   "aliases": [],
+   "category": "3.81mm 插件接线端子（Screw terminal）",
+   "match": "KF128L-3.81-3P",
+   "note": "非 IC：端子",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/0_non_ic_notes.md",
+    "line": 11,
+    "quote": "| KF128L-3.81-3P | 3.81mm 插件接线端子（ Screw terminal ） | design081: IN, L1, L2 |"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [
+    "PZ254-2-20-Z-8.5"
+   ],
+   "category": "2.54mm 排针/排母连接器",
+   "match": "PM254-2-20-Z-8.5",
+   "note": "非 IC：排针/排母",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/0_non_ic_notes.md",
+    "line": 12,
+    "quote": "| PM254-2-20-Z-8.5 / PZ254-2-20-Z-8.5 | 2.54mm 排针/排母连接器 | 模块化版本: U1, U2；WAFER 类同 |"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [],
+   "category": "1.0mm wafer 线对板连接器",
+   "match": "WAFER-SH1.0-3PWB",
+   "note": "非 IC：连接器",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/0_non_ic_notes.md",
+    "line": 13,
+    "quote": "| WAFER-SH1.0-3PWB | 1.0mm waer 线对板连接器 | Schematic2: U8 |"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [],
+   "category": "PH2.0 连接器座",
+   "match": "BX-PH2.0-6PWZ",
+   "note": "非 IC：连接器",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/0_non_ic_notes.md",
+    "line": 14,
+    "quote": "| BX-PH2.0-6PWZ | PH2.0 连接器座 | — |"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [
+    "ZX-XH2.54-7PZZ"
+   ],
+   "category": "XH2.54 连接器座",
+   "match": "ZX-XH2.54-4PZZ",
+   "note": "非 IC：连接器",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/0_non_ic_notes.md",
+    "line": 15,
+    "quote": "| ZX-XH2.54-4PZZ / 7PZZ | XH2.54 连接器座 | — |"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [],
+   "category": "1.25mm 小间距端子",
+   "match": "1.25-2PWT-CB",
+   "note": "非 IC：端子",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/0_non_ic_notes.md",
+    "line": 16,
+    "quote": "| 1.25-2PWT-CB | 1.25mm 小间距端子 | design067: U3 |"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [],
+   "category": "排母",
+   "match": "排母2.54mm 1X3pin",
+   "note": "非 IC：排母",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/0_non_ic_notes.md",
+    "line": 17,
+    "quote": "| 排母2.54mm 1X3pin | 排母 | S3板: U6 |"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [],
+   "category": "机械安装占位模型（非电气件）",
+   "match": "梁山pi反转接位置模型",
+   "note": "非 IC：占位模型",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/0_non_ic_notes.md",
+    "line": 18,
+    "quote": "| 梁山pi反转接位置模型 | 机械安装占位模型（非电气件） | design083: U14；智能小车: U14 |"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [],
+   "category": "0603 贴片 LED",
+   "match": "XL-1608SURUBC",
+   "note": "非 IC：LED",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/0_non_ic_notes.md",
+    "line": 19,
+    "quote": "| XL-1608SURUBC | 0603 贴片 LED | 01Phone: U3 |"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [
+    "6GHz"
+   ],
+   "category": "无源晶体/谐振器命名（无电源引脚）",
+   "match": "24MHz",
+   "note": "非 IC：晶体",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/0_non_ic_notes.md",
+    "line": 20,
+    "quote": "| 24MHz / 6GHz | 无源晶体/谐振器命名（无电源引脚） | design030: U2；design021: U5 |"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [],
+   "category": "120Ω 磁珠（BEAD，非电容非 IC）",
+   "match": "CBW201209U121T",
+   "note": "非 IC：磁珠",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/0_non_ic_notes.md",
+    "line": 21,
+    "quote": "| CBW201209U121T | 120Ω 磁珠（BEAD，非电容非 IC） | 立创·逻辑派FPGA: U5 |"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [
+    "SL2.2s",
+    "迷你降压"
+   ],
+   "category": "通用名/丝印不可查证（无公开规格）",
+   "match": "XUTS-2205-0429",
+   "note": "不可查证，不入可压制身份；出现时记 data_gap",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/0_non_ic_notes.md",
+    "line": 22,
+    "quote": "| XUTS-2205-0429 / SL2.2s / 迷你降压 | 通用名/丝印不可查证（无公开规格） | 对应条目可判「不确定-型号不可查」 |"
+   },
+   "suppress": false
+  },
+  {
+   "aliases": [],
+   "category": "博锡 6×3mm 插件轻触开关",
+   "match": "BX-TS-26-365CJ",
+   "note": "身份反转清单：开关 → 非 IC",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/0_non_ic_notes.md",
+    "line": 25,
+    "quote": "- BX-TS-26-365CJ = 博锡（Bossie）6×3mm **插件轻触开关**（批次2 查证；S3 板 U2–U5 共 4 个实例）"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [],
+   "category": "明达微 LDO 线性稳压器（非 4G 模块）",
+   "match": "MD7672B50SF4",
+   "note": "身份反转：仍为 IC，R1 不适用",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/0_non_ic_notes.md",
+    "line": 26,
+    "quote": "- MD7672B50SF4 = 明达微 **LDO 线性稳压器**（非 4G 模块；批次2）"
+   },
+   "suppress": false
+  },
+  {
+   "aliases": [],
+   "category": "赫尔半导体 0.5A LDO",
+   "match": "HE6250MPR",
+   "note": "身份反转：仍为 IC",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/0_non_ic_notes.md",
+    "line": 27,
+    "quote": "- HE6250MPR = 赫尔半导体 0.5A LDO（批次2）"
+   },
+   "suppress": false
+  },
+  {
+   "aliases": [],
+   "category": "上海锐星微 I2C RTC",
+   "match": "RS4C1338",
+   "note": "身份反转：仍为 IC",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/0_non_ic_notes.md",
+    "line": 28,
+    "quote": "- RS4C1338 = 上海锐星微 I2C RTC（批次2）"
+   },
+   "suppress": false
+  },
+  {
+   "aliases": [],
+   "category": "客益微 I2C 转 PWM 转换器",
+   "match": "GP7101-F1K-L1H1-SW",
+   "note": "身份反转：仍为 IC",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/0_non_ic_notes.md",
+    "line": 29,
+    "quote": "- GP7101-F1K-L1H1-SW = 客益微 I2C 转 PWM 转换器（批次3）"
+   },
+   "suppress": false
+  },
+  {
+   "aliases": [],
+   "category": "安信可 2.4G 模组（Si24R1）",
+   "match": "NF-01-S",
+   "note": "身份反转清单 + batch2：成品模块",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/0_non_ic_notes.md",
+    "line": 30,
+    "quote": "- NF-01-S = 安信可 2.4G 模组（Si24R1）（批次2）"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [],
+   "category": "赛微微电（CellWise）电量计",
+   "match": "CW2015CHBD",
+   "note": "身份反转：仍为 IC",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/0_non_ic_notes.md",
+    "line": 31,
+    "quote": "- CW2015CHBD = 赛微微电（CellWise）电量计（批次3，厂家确认）"
+   },
+   "suppress": false
+  },
+  {
+   "aliases": [
+    "ESP32 S3核心板"
+   ],
+   "category": "乐鑫 ESP32-S3-DevKitC-1 官方开发板（板载 ESP32-S3-WROOM-1）",
+   "match": "ESP32-S3 核心板",
+   "note": "成品核心板/开发板",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch2_wireless.md",
+    "line": 18,
+    "quote": "### ESP32-S3 核心板（乐鑫 ESP32-S3-DevKitC-1 官方开发板，板载模组 ESP32-S3-WROOM-1）"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [],
+   "category": "GOOUUU Tech ESP32-S3 核心板",
+   "match": "ESP32-S3-Goouuu-42针",
+   "note": "成品核心板",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch2_wireless.md",
+    "line": 36,
+    "quote": "### ESP32-S3-Goouuu-42针（GOOUUU Tech ESP32-S3 核心板）"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [],
+   "category": "安信可 LoRa 模组（SX1262 + FEM）",
+   "match": "Ra-01S-P",
+   "note": "成品模组",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch2_wireless.md",
+    "line": 6,
+    "quote": "### Ra-01S-P（安信可 LoRa 模组，SX1262 + FEM）"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [
+    "NF-01-S"
+   ],
+   "category": "安信可 2.4G 无线串口/透传模组（Si24R1）",
+   "match": "NF-01-S_module",
+   "note": "成品模组（与 0_non_ic 反转清单同型号，双溯源）",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch2_wireless.md",
+    "line": 44,
+    "quote": "### NF-01-S（安信可 2.4G 无线串口/透传模组，Si24R1 芯片）"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [
+    "HC-SR04超声波"
+   ],
+   "category": "超声波测距模组",
+   "match": "HC-SR04",
+   "note": "成品模组",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch2_wireless.md",
+    "line": 126,
+    "quote": "### HC-SR04（超声波测距模组）"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [],
+   "category": "瑞芯微 RK3506 核心板",
+   "match": "RK3506-CORE",
+   "note": "成品核心板",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch1_mcu.md",
+    "line": 132,
+    "quote": "### RK3506-CORE 核心板（Rockchip）"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [],
+   "category": "FPGA 最小系统板/核心板（盘古 PGX-MINI-4K / 立创 LCKFB-LJPI-FPGA-Z1 方案）",
+   "match": "PGC4KD-6ILPG144",
+   "note": "成品核心板",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch2_wireless.md",
+    "line": 87,
+    "quote": "### PGC4KD-6ILPG144（FPGA 最小系统板/核心板方案确认）"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [],
+   "category": "立创·地阔星 STM32F103C8T6 开发板",
+   "match": "LCKFB-DKX-STM32F103C8T6",
+   "note": "成品开发板",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch1_mcu.md",
+    "line": 111,
+    "quote": "### LCKFB-DKX-STM32F103C8T6（立创·地阔星 STM32F103C8T6 开发板）"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [
+    "LCKFB-DQX-RA6E2"
+   ],
+   "category": "立创·地奇星 RA6E2 开发板",
+   "match": "LCKFB 地奇星 RA6E2 开发板",
+   "note": "成品开发板",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch1_mcu.md",
+    "line": 125,
+    "quote": "### LCKFB 地奇星 RA6E2 开发板（板载 Renesas RA6E2）"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [
+    "立创·梁山派 GD32F470ZGT6开发板"
+   ],
+   "category": "立创·梁山派 GD32F470ZGT6 开发板",
+   "match": "立创·梁山派 GD32F470ZGT6 开发板",
+   "note": "成品开发板（另见 batch10:35）",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch1_mcu.md",
+    "line": 118,
+    "quote": "### 立创·梁山派 GD32F470ZGT6 开发板"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [],
+   "category": "0.96 寸 OLED 显示模组（OEL Display Module）",
+   "match": "X096-2864KSWPG01-H30",
+   "note": "显示屏模块",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch1_mcu.md",
+    "line": 139,
+    "quote": "### X096-2864KSWPG01-H30（0.96寸 OLED 显示模组，Wisevision 新智景）"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [
+    "中景园_TFT显示屏SPI_240_320_8Pin"
+   ],
+   "category": "中景园 TFT 显示屏 SPI 240*320 8Pin 显示模组",
+   "match": "中景园 TFT 显示屏 SPI",
+   "note": "显示屏模块",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch1_mcu.md",
+    "line": 151,
+    "quote": "### 中景园 TFT 显示屏 SPI 240*320 8Pin（ST7789 类模组）"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [
+    "ESP-12F(ESP8266MOD)",
+    "WT8266-S5 ESP-12F"
+   ],
+   "category": "安信可 ESP-12F（ESP8266MOD）Wi-Fi 模组，模组内部已板载 0.1µF+10µF",
+   "match": "ESP-12F",
+   "note": "成品模组；内部去耦事实见 batch10:30",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch10_c_gate_ldo_module.md",
+    "line": 27,
+    "quote": "## ESP-12F（design077 U21 / design091 U13；后者 BOM 为 WT8266-S5）"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [],
+   "category": "深圳沃进科技（Vollgo）双模蓝牙透传模块（非裸 IC）",
+   "match": "VG6328A",
+   "note": "成品模组（C 组板器件，身份事实收录）",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch8_c_gate_digital.md",
+    "line": 55,
+    "quote": "- 身份识别结果：**VG6328A 不是裸 IC，而是深圳沃进科技（Vollgo）的双模蓝牙透传模块**（BLE+经典蓝牙 SPP，UART 透传，3.3V 供电）。"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [],
+   "category": "汉升 0.96 寸 PMOLED 显示模组（内部 DC/DC，模组 PCB 已含 0.1µF+多个 1µF）",
+   "match": "HS96L03W2C03",
+   "note": "显示屏模块（C 组板器件）",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch9_c_gate_identity.md",
+    "line": 19,
+    "quote": "- 身份：**已识别**——深圳汉升实业 0.96 寸 128×64 单色白 PMOLED 显示模组（带 PCB 的模组，非裸芯片）：控制器 SSD1315，I2C 接口 4Pin（GND/VCC/SCL/SDA），VDD 逻辑 1.65–3.3V，**模组内部 DC/DC 升压产生面板 VCC 7.0–7.5V**。"
+   },
+   "suppress": true
+  },
+  {
+   "aliases": [],
+   "category": "安信可 NB-IoT 模组（移芯 EC616S）",
+   "match": "EC-01F",
+   "note": "成品模组（C 组板器件）",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch9_c_gate_identity.md",
+    "line": 25,
+    "quote": "- 身份：**已识别——安信可 NB-IoT 模组**（非 Cat.1）：主芯片移芯 EC616S（NB-IoT SoC，Rel14 NB2），SMD-44，Band3/5/8，供电 3.3V–4.5V、峰值电流 >500mA。板上引脚名 VDD_SIM0_3.3V 与规格书 pin14 完全对应。"
+   },
+   "suppress": true
+  }
+ ],
+ "manual": [
+  {
+   "aliases": [],
+   "kind": "compound",
+   "match": "STM32F103C8T6",
+   "note": "§5.1.6 Figure 14：每个 VDD/VDDA 10nF+1µF（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 10
+    },
+    {
+     "type": "uf",
+     "value_uf": 1
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch1_mcu.md",
+    "line": 10,
+    "quote": "- §5.1.6 Power supply scheme（p36）Figure 14 图内标注原文行：\"10 nF + 1 F\"（每个 VDD/VDDA 供电块标注 10 nF + 1 µF；\"1 F\" 系 pdftotext 丢失 µ，译：每个 VDD/VDDA 引脚 10 nF + 1 µF）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "compound",
+   "match": "STM32F103ZET6",
+   "note": "§5.1.6 Figure 12：Caution 4.7µF 接 VDD3；ADC 去耦 10nF 陶瓷（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 10
+    },
+    {
+     "type": "uf",
+     "value_uf": 4.7
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch1_mcu.md",
+    "line": 25,
+    "quote": "- §5.1.6 Power supply scheme（p42）Figure 12 \"Power supply scheme\"，图内文字 pdftotext 提取为字体乱码（该图按 F103 家族同图含每个 VDD 块 10 nF + 1 µF 标注），但 Caution 原文行可提取：\"In Figure 12, the 4.7 礔 capacitor must be connected to VDD3.\"（\" 礔 \"=µF，译：图 12 中 4.7 µF 电容必须接 VDD3）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "compound",
+   "match": "STM32F407VET6",
+   "note": "§6.1.5 Figure 21：15 个 VDD 各 100nF+1×4.7µF（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    },
+    {
+     "type": "uf",
+     "value_uf": 4.7
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch1_mcu.md",
+    "line": 39,
+    "quote": "- §6.1.5 Power supply scheme（p79）Figure 21 图内标注原文行：\"VDD 15  100 nF + 1  4.7 F\"（译：15 个 VDD/VDD 对各 1 个 100 nF + 全组 1 个 4.7 µF；\" \" 处原字符为 ×，µ 在 pdftotext 中丢失）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "compound",
+   "match": "STM32G030K6T6",
+   "note": "§5.1.6 Figure 9：VDD/VDDA 1×100nF+1×4.7µF（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    },
+    {
+     "type": "uf",
+     "value_uf": 4.7
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch1_mcu.md",
+    "line": 58,
+    "quote": "- §5.1.6 Power supply scheme（p39）Figure 9 图内标注原文行：\"VDD VDD/VDDA … 1 x 100 nF + 1 x 4.7 F\"（译：VDD/VDDA 电源对 1 个 100 nF + 1 个 4.7 µF；µ 符号在 pdftotext 中丢失）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "compound",
+   "match": "MSPM0G3507SPTR",
+   "note": "§9.1.1：VDD/VSS 间 10µF+0.1µF 低 ESR 陶瓷（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    },
+    {
+     "type": "uf",
+     "value_uf": 10
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch1_mcu.md",
+    "line": 73,
+    "quote": "- \"TI recommends connecting a combination of a 10礔 and a 0.1礔 low-ESR ceramic decoupling capacitor across the VDD and VSS pins, as well as placing these capacitors as close as possible to the supply pins that they decouple (within a few millimeters) to achieve a minimal loop area. The 10礔 bulk decoupling capacitor is a recommended value for most applications, but this capacitance can be adjusted if needed based upon the PCB design and application requirements.\"（\"礔\" 系 pdftotext 的 µF 乱码；译：TI 建议在 VDD/VSS 引脚间并联 10 µF + 0.1 µF（100 nF）低 ESR 陶瓷去耦电容，并尽量靠近被去耦的电源引脚（几毫米内）以获得最小环路面积）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "uf",
+   "match": "TM4C129ENCPDT",
+   "note": "VDD 脚 100nF 建议未提及，但 VDDC LDO 滤波 2.5–4.0µF 与 VDDA/VREF 去耦 1.0µF//0.01µF 有明文（部分明示）",
+   "requirements": [
+    {
+     "type": "uf",
+     "value_uf": 2.5
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch1_mcu.md",
+    "line": 87,
+    "quote": "- VDDC 内核 LDO 滤波电容要求（§30.8 On-Chip Low Drop-Out (LDO) Regulator，p1958 表 30-16）原文行：\"CLDO External filter capacitor size for internal power supply 2.5 - 4.0 礔\"（译：内核供电外接滤波电容 2.5–4.0 µF；µF 系 pdftotext 乱码\"礔\"）；表注原文行：\"a. The capacitor should be connected as close as possible to pin 115.\""
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "hf",
+   "match": "CH549L",
+   "note": "§4 引脚表：VDD 需外接 0.1uF 电源退耦电容（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch1_mcu.md",
+    "line": 101,
+    "quote": "- \"15 23 41 VDD VCC I/O电源输入以及内部USB电源调整器的外部电源输入，需要外接0.1uF 电源退耦电容。\"（译：VDD 引脚需外接 0.1 µF 电源退耦电容）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "compound",
+   "match": "GD32F470xx",
+   "note": "芯片级 Rev1.3 p72 Figure 4-1：每 VDD 100nF+4.7µF、VBAT 100nF、VDDA 1µF+10nF（明示；立创梁山派开发板内部 MCU 补充事实）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    },
+    {
+     "type": "uf",
+     "value_uf": 4.7
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch10_c_gate_ldo_module.md",
+    "line": 38,
+    "quote": "- 芯片级补充（已取得）：兆易创新《GD32F470xx Datasheet Rev1.3》p72 Figure 4-1 \"Recommended power supply decoupling capacitors\"：\"100 nF / VBAT … 4.7 μF + N * 100 nF / N * VDD … 1 μF + 10 nF / VDDA\"，脚注 \"(2) All decoupling capacitors need to be as close as possible to the pins on the PCB board.\"——GD32F470 芯片级要求每个 VDD 配 100nF+4.7µF、VBAT 100nF、VDDA 1µF+10nF。https://www.gd32mcu.com/data/documents/datasheet/GD32F470xx_Datasheet_Rev1.3.pdf"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "uf",
+   "match": "MD7672B50SF4",
+   "note": "VIN 须 4.7µF+ 陶瓷就近对地去耦；VOUT 4.7µF+（明示）",
+   "requirements": [
+    {
+     "type": "uf",
+     "value_uf": 4.7
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch2_wireless.md",
+    "line": 61,
+    "quote": "- 引脚描述：\"Power Input Pin. Must be closely decoupled to GND pin with a 4.7F or greater ceramic capacitor.\"（中文翻译：电源输入脚必须用 4.7μF 及以上陶瓷电容就近对地去耦）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "compound",
+   "match": "YT8512C",
+   "note": "DVDDL 等：务必接 1uF+0.1uF 陶瓷去耦；AVDD33 应充分去耦（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    },
+    {
+     "type": "uf",
+     "value_uf": 1
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch2_wireless.md",
+    "line": 76,
+    "quote": "- 引脚描述（DVDDL）：\"DVDDL Power Output. Be sure to connect a 1uF +0.1uF ceramic capacitor for decoupling purposes.\"（中文翻译：DVDDL 内部电源输出脚，务必接 1μF + 0.1μF 陶瓷电容去耦）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "uf",
+   "match": "HE6250MPR",
+   "note": "典型应用注释：CIN=1µF、COUT=1µF/6.8µF 推荐（明示）",
+   "requirements": [
+    {
+     "type": "uf",
+     "value_uf": 1
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch2_wireless.md",
+    "line": 102,
+    "quote": "- 去耦原文（§Typical Application 注释行）：\"Note1:Input capacitor CIN=1uF. Note2:Ouput capacitor COUT=1uF/6.8uF(1uF Tantalum capacitor or 6.8uF ceramic capacitor is recommended).\"（中文翻译：输入电容 CIN=1μF；输出电容 COUT=1μF/6.8μF，推荐 1μF 钽电容或 6.8μF 陶瓷电容）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "verified_absent",
+   "match": "GP7101-F1K-L1H1-SW",
+   "note": "全文无电容/去耦/uF 匹配；典型应用 VCC 节点无电容（明示查无）",
+   "requirements": [],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch3_usb.md",
+    "line": 10,
+    "quote": "- 去耦原文：\"手册未提及\"（§3.1 基本功能（典型电路），p3；全文无电源去耦电容文字说明。可核对章节原文行：\"3. 典型应用\"、\"3.1  基本功能（典型电路）\"、\"VCC 电源电压 　 2.7 5 5.5 V\"，中文翻译：典型应用/基本功能（典型电路）；VCC 电源电压 2.7/5/5.5 V）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "uf",
+   "match": "CW2015CHBD",
+   "note": "典型应用图 VDD/CTG 各 1µF（图内标注）；手册无去耦文字段落（口径：图内电容要求）",
+   "requirements": [
+    {
+     "type": "uf",
+     "value_uf": 1
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch3_usb.md",
+    "line": 15,
+    "quote": "- 去耦原文（p2 提取文本逐字，典型应用电路图内的元件标注，Figure 1 系统侧与 Figure 2 电池包侧电路中 VDD 引脚与 CTG 引脚各接 1 只 1μF 电容到地）：\"1μF\" \"1μF\"；图注 \"Figure 1. Typical Application for 1-Cell and System Side\"、\"Figure 2. Typical Application for 1-Cell and Pack Side\"（中文翻译：图 1 单电池、系统侧典型应用；图 2 单电池、电池包侧典型应用；图中 VDD、CTG 引脚各接 1μF 电容）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "hf",
+   "match": "CH340E",
+   "note": "VCC 需外接 0.1uF 电源退耦电容；V3 5V 供电时 0.1uF（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch3_usb.md",
+    "line": 21,
+    "quote": "- 去耦原文 1（§4 引脚表 VCC 行，p2）：\"正电源输入端，需要外接0.1uF 电源退耦电容\"（中文翻译：VCC 为正电源输入端，需外接 0.1uF 电源退耦电容；ESSOP-10 封装下 VCC 为第 7 脚）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "hf",
+   "match": "CH343G",
+   "note": "VDD5/VIO/V3 需外接退耦电容，V3≈0.1uF（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch3_usb.md",
+    "line": 28,
+    "quote": "- 去耦原文 1（§4 引脚表 VDD5 行，p2）：\"电源调节器正电源输入端，需要外接退耦电容。\"（中文翻译：VDD5 为电源调节器正电源输入端，需外接退耦电容）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "hf",
+   "match": "CH343P",
+   "note": "同 CH343G（同一份 CH343DS1 手册）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch3_usb.md",
+    "line": 38,
+    "quote": "- 去耦原文：同 CH343G（同一份手册）：VDD5/VIO/V3 引脚说明见 §4 p2，\"V3 引脚应该外接容量为0.1uF 左右的电源退耦电容\" 见 §5 p3，\"电容C7 为0.1uF……C8 和C9 用于外部电源退耦\" 见 §7.1 p6，\"退耦电容C7、C8 和C9 尽量靠近CH343 的相连引脚\" 见 p7。"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "hf",
+   "match": "CH347T",
+   "note": "VCC/VIO 需外接退耦电容；每电源引脚约 0.1uF（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch3_usb.md",
+    "line": 43,
+    "quote": "- 去耦原文 1（§引脚表 VCC 行，p3，另一封装同文见 p5）：\"电源调节器正电源输入端，需要外接退耦电容\"（中文翻译：VCC 为电源调节器正电源输入端，需外接退耦电容）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "compound",
+   "match": "FT2232HQ-REEL",
+   "note": "VCORE≥3.3uF 滤波电容；VREGIN 建议外加滤波电容；应用图逐电源脚 100nF（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    },
+    {
+     "type": "uf",
+     "value_uf": 3.3
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch3_usb.md",
+    "line": 52,
+    "quote": "- 去耦原文 1（§3.2.1 引脚说明 VREGOUT 行，p11；§3.2.2 56 脚版同文 p24）：\"+1.8V Output. Integrated voltage regulator output. Connect to VCORE with 3.3uF filter capacitor.\"（中文翻译：VREGOUT 为内部稳压器 +1.8V 输出，须经 3.3uF 滤波电容接 VCORE）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "verified_absent",
+   "match": "93LC56BT-I/OT",
+   "note": "全文无 decoupling/去耦/0.1uF/100nF；仅引脚寄生电容 7pF（明示查无）",
+   "requirements": [],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch3_usb.md",
+    "line": 61,
+    "quote": "- 去耦原文：\"手册未提及\"（DS21794G 全文无电源去耦电容要求或应用电路电容标注；VCC 引脚在 §Package Types p1-2 中仅标注 \"VCC | Power Supply\"）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "uf",
+   "match": "RT9013-33GB",
+   "note": "输入 >1µF/X7R、输出 ≥1µF（明示；含 -MS 后缀同系列合并）",
+   "requirements": [
+    {
+     "type": "uf",
+     "value_uf": 1
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch4_ldo.md",
+    "line": 8,
+    "quote": "- 输入电容要求：\"Using a capacitor whose value is > 1μF/X7R on the RT9013 input and the amount of capacitance can be increased without limit. The input capacitor must be located a distance of not more than 0.5 inch from the input pin of the IC and returned to a clean analog ground. Any good quality ceramic can be used for this capacitor.\"（中文翻译：输入电容取值应大于 1μF/X7R，容值增加不设上限；输入电容距 IC 输入引脚不超过 0.5 英寸并接到干净模拟地；可用任何优质陶瓷电容。）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "uf",
+   "match": "RT9193-33GB",
+   "note": "输入 >1µF、输出 ≥1µF（明示）",
+   "requirements": [
+    {
+     "type": "uf",
+     "value_uf": 1
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch4_ldo.md",
+    "line": 14,
+    "quote": "- 输入电容要求：\"Using a capacitor whose value is >1μF on the RT9193 input and the amount of capacitance can be increased without limit. The input capacitor must be located a distance of not more than 0.5 inch from the input pin of the IC and returned to a clean analog ground. Any good quality ceramic or tantalum can be used for this capacitor.\"（中文翻译：输入电容取值应大于 1μF，容值增加不设上限；输入电容距 IC 输入引脚不超过 0.5 英寸并接到干净模拟地；可用优质陶瓷或钽电容。）"
+   }
+  },
+  {
+   "aliases": [
+    "XC6206P332MR"
+   ],
+   "kind": "verified_absent",
+   "match": "XC6206-3.3V",
+   "note": "全文无输入/输出电容数值要求；仅兼容低 ESR 陶瓷表述（明示查无）",
+   "requirements": [],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch4_ldo.md",
+    "line": 20,
+    "quote": "- 输入电容要求：手册未提及（全文无输入电容数值要求；p1 General Description 仅写 \"The series is compatible with low ESR ceramic capacitors.\"——中文翻译：本系列兼容低 ESR 陶瓷电容。）"
+   }
+  },
+  {
+   "aliases": [
+    "XC6206P282MR"
+   ],
+   "kind": "verified_absent",
+   "match": "XC6206P182MR",
+   "note": "同 XC6206 系列手册，无电容数值要求（明示查无）",
+   "requirements": [],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch4_ldo.md",
+    "line": 27,
+    "quote": "- 输入电容要求：手册未提及（同系列手册全文无输入电容数值要求，仅 p1 \"The series is compatible with low ESR ceramic capacitors.\"——中文翻译：本系列兼容低 ESR 陶瓷电容。）"
+   }
+  },
+  {
+   "aliases": [
+    "AMS1117T-1.5",
+    "AMS1117-3.3(XBLW)"
+   ],
+   "kind": "uf",
+   "match": "AMS1117-3.3",
+   "note": "输出电容为频率补偿必需：22µF 钽（明示）；输入无文字要求（XBLW 贴牌同规格引同系列手册）",
+   "requirements": [
+    {
+     "type": "uf",
+     "value_uf": 22
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch4_ldo.md",
+    "line": 34,
+    "quote": "- 输出电容要求：\"The circuit design used in the AMS1117 series requires the use of an output capacitor as part of the device frequency compensation. The addition of 22µF solid tantalum on the output will ensure stability for all operating conditions. ... To further improve stability and transient response of these devices larger values of output capacitor can be used.\"（中文翻译：AMS1117 系列电路设计要求输出电容作为频率补偿的一部分；输出加 22µF 实心钽电容可在所有工作条件下确保稳定；更大的输出电容可进一步改善稳定性与瞬态响应。）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "uf",
+   "match": "ME6210A33PG",
+   "note": "测试条件 CIN=COUT=10uF；Features 称可用陶瓷电容（口径：测试条件值，无强制文字）",
+   "requirements": [
+    {
+     "type": "uf",
+     "value_uf": 10
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch4_ldo.md",
+    "line": 40,
+    "quote": "- 输入电容要求：手册未给出明确数值要求（p1 Features 仅写 \"Ceramic capacitor can be used\"——中文翻译：可使用陶瓷电容；p4 电气特性测试条件 \"ME6210A33 (VIN= VOUT+1.0V CIN=COUT=10uF Ta=25OC, unless otherwise noted)\"——中文翻译：除非另有说明，CIN=COUT=10uF 为测试条件；p5 Precautions：\"During the test, if AC/DC power supply and the ceramic chip capacitors collocation is used, there may be serious voltage spike phenomenon instantaneously. ... If you string a small resistance of 1 ohm in the input end during the test, the peak phenomenon can be avoided.\"——中文翻译：AC/DC 电源配陶瓷电容测试时输入端可能出现瞬时电压尖峰，输入端串 1 欧小电阻可避免峰值现象。）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "negate_hf",
+   "match": "ME6211C33M5G-N",
+   "note": "明示「不需使用 0.1µF 的 By-pass 电容」；CIN=CL=1uF（明示否定 100nF 条款）",
+   "requirements": [
+    {
+     "type": "negate_hf"
+    },
+    {
+     "type": "uf",
+     "value_uf": 1
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch4_ldo.md",
+    "line": 46,
+    "quote": "- 输入电容要求：\"ME6211 系列兼容体积比钽电容更小的陶瓷电容，而且不需使用0.1μF 的By-pass 电容，更能节省空间。\"（中文翻译：本系列兼容体积比钽电容更小的陶瓷电容，且不需使用 0.1μF 的 By-pass 电容，更能节省空间。p2 典型应用图（图2 ME6211C 系列）标注输入电容 CIN=1uF；全篇电气特性测试条件为 \"ME6211C33 (VIN= VOUT+1V，VCE = VIN，CIN=CL=1uF，Ta=25OC,除特别指定)\"。）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "uf",
+   "match": "662K",
+   "note": "手册无文字性要求段落；典型应用电路输入/输出侧 1uF（口径：典型应用图标注）",
+   "requirements": [
+    {
+     "type": "uf",
+     "value_uf": 1
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch4_ldo.md",
+    "line": 53,
+    "quote": "- 输入电容要求：手册无文字性要求段落（p1 \"典型应用\" 电路图输入侧标注 1uF 电容，见下）。（中文翻译：典型应用电路输入侧接 1uF。）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "uf",
+   "match": "ICL7660AIBAZA-T",
+   "note": "仅需两只外部电容（泵/储能，典型 10µF）；源阻抗大时 V+ 对地 2.2µF（明示）",
+   "requirements": [
+    {
+     "type": "uf",
+     "value_uf": 10
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch4_ldo.md",
+    "line": 60,
+    "quote": "- 输入电容要求（电荷泵无传统\"输入电容\"，对应说明如下）：手册未提输入电容数值要求。C1 为电荷泵电容（charge pump capacitor）：\"The ICL7660S and ICL7660A contain all the necessary circuitry to complete a negative voltage converter, with the exception of two external capacitors, which may be inexpensive 10µF polarized electrolytic types.\"（p8 Detailed Description）（中文翻译：仅需两只外部电容，可用廉价的 10µF 有极性电解电容。）；电源侧旁路：Do's and Don'ts 第 5 条 \"If the voltage supply driving the ICL7660S and ICL7660A has a large source impedance (25 to 30), then a 2.2µF capacitor from pin 8 to ground may be required to limit the rate of rise of input voltage to less than 2V/µs.\"（中文翻译：若供电电源源阻抗较大（25~30Ω），可能需要在 8 脚（V+）对地加 2.2µF 电容，把输入电压上升速率限制在 2V/µs 以内。）；p1 General Description：\"Only two non-critical external capacitors are needed, for the charge pump and charge reservoir functions.\"（中文翻译：仅需两只非关键的外部电容，分别用于电荷泵与电荷储能功能。）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "uf",
+   "match": "SGM3204YN6G/TR",
+   "note": "IN 对地接与飞电容同值陶瓷旁路电容；COUT 滤波（明示）",
+   "requirements": [
+    {
+     "type": "uf",
+     "value_uf": 1
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch4_ldo.md",
+    "line": 67,
+    "quote": "- 输入电容要求（电荷泵，对应 IN 脚旁路电容）：\"Power Input Pin. A ceramic bypass capacitor that has the same value as the flying capacitor to GND is recommended.\"（p3 PIN DESCRIPTION，IN 脚）（中文翻译：IN 为电源输入脚，推荐在 IN 对地接一只与飞电容同容值的陶瓷旁路电容。）；p1 General Description：\"This device requires one flying capacitor and two small bypass capacitors for a complete charge pump inverter\"（中文翻译：完整电荷泵反相器需一只飞电容和两只小容量旁路电容。）；p4 电气特性测试条件 \"VIN = 5V, CIN = CFLY = COUT = 3.3μF\"。"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "uf",
+   "match": "SY6280AAC",
+   "note": "VIN-GND 强烈建议 10µF 陶瓷；IN/OUT 各 10µF 去耦（明示）",
+   "requirements": [
+    {
+     "type": "uf",
+     "value_uf": 10
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch5_power.md",
+    "line": 8,
+    "quote": "- 输入电容要求：\"In order to prevent the input voltage from dropping during hot-plug condition, a 10礔 ceramic capacitor from VIN to GND is strongly recommended. However, higher capacitance could help reduce the voltage drop. Furthermore, an output short will cause ringing on the input without the input capacitor. It could destroy the internal circuitry when the input transient voltage exceeds the absolute maximum supply voltage even for a short duration.\"（§Supply Filter Capacitor，p7；中文翻译：为防止热插拔时输入电压跌落，强烈建议在 VIN 到 GND 之间接 10µF 陶瓷电容；更大容值有助于减小电压跌落。若无输入电容，输出短路会在输入端引起振铃，瞬态电压超过绝对最大电源电压时可能短时内损坏内部电路。）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "uf",
+   "match": "SY7201ABC",
+   "note": "输入脚用 1µF 陶瓷对 GND 去耦（明示）",
+   "requirements": [
+    {
+     "type": "uf",
+     "value_uf": 1
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch5_power.md",
+    "line": 18,
+    "quote": "- 输入电容要求：\"Input pin. Decouple this pin to GND pin with 1uF ceramic capacitor.\"（§Pin Description，p2；中文翻译：输入引脚，用 1µF 陶瓷电容将该引脚去耦接至 GND。）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "uf",
+   "match": "TMI3411",
+   "note": "输入/输出电容必须低 ESR 选型，22µF 陶瓷足够（明示）",
+   "requirements": [
+    {
+     "type": "uf",
+     "value_uf": 22
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch5_power.md",
+    "line": 26,
+    "quote": "- 输入电容要求：\"The input capacitor reduces the surge current drawn from the input and switching noise from the device. The input capacitor impedance at the switching frequency should be less than input source impedance to prevent high frequency switching current passing to the input. A low ESR input capacitor sized for maximum RMS current must be used. Ceramic capacitors with X5R or X7R dielectrics are highly recommended because of their low ESR and small temperature coefficients. A 22礔 ceramic capacitor for most applications is sufficient. A large value may be used for improved input voltage filtering.\"（§Input Capacitor Selection，p9；中文翻译：输入电容用于减小输入浪涌电流与开关噪声；其开关频率处阻抗应低于输入源阻抗；必须使用按最大 RMS 电流选型的低 ESR 输入电容；强烈推荐 X5R/X7R 陶瓷电容；大多数应用 22µF 陶瓷电容即足够，更大容值可改善输入电压滤波。）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "compound",
+   "match": "MP1584EN",
+   "note": "输入电容必需；用电解/钽时就近加 0.1µF 高质量陶瓷；旁路陶瓷靠近 VIN（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    },
+    {
+     "type": "uf",
+     "value_uf": 10
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch5_power.md",
+    "line": 35,
+    "quote": "- 补充（p12）：\"The input capacitor (C1) can be electrolytic, tantalum or ceramic. When using electrolytic or tantalum capacitors, a small, high quality ceramic capacitor, i.e. 0.1F, should be placed as close to the IC as possible.\"（中文翻译：C1 可为电解/钽/陶瓷；用电解或钽时应就近放一颗 0.1µF 高质量陶瓷电容。）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "hf",
+   "match": "TP4056",
+   "note": "建议 BAT 端与电源输入端各接 0.1u 陶瓷并靠近芯片（明示；LX 贴牌合并本条）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch5_power.md",
+    "line": 44,
+    "quote": "- 补充（p16 注意事项第5条）：\"为保证各种情况下可靠使用，防止尖峰和毛刺电压引起的芯片损坏，建议在BAT 端和电源输入端各接一个0.1u 的陶瓷电容，而且在布线时十分靠近TP4056 芯片。\"（中文翻译：为防尖峰与毛刺电压损坏芯片，建议 BAT 端与电源输入端各接 1 个 0.1µF 陶瓷电容并靠近芯片布线。）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "compound",
+   "match": "TP5100",
+   "note": "VIN 用 10µF+0.1µF 旁路；VS/VIN/BAT 端 0.1µF+10µF（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    },
+    {
+     "type": "uf",
+     "value_uf": 10
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch5_power.md",
+    "line": 52,
+    "quote": "- 输入电容要求（引脚功能，p6）：\"VIN（引脚1、4、5、16）：输入电压正输入端。此管脚的电压为内部电路的工作电源，VIN的变化范围在5V至18V之间，并通过一个10uF和0.1uF的电容进行旁路。\"（中文翻译：VIN 引脚须用一个 10µF 和一个 0.1µF 电容旁路。）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "verified_absent",
+   "match": "PW4053A",
+   "note": "全文无输入/输出电容文字性选型要求（扫描版转录；仅典型图 CIN 10uF/C1 1uF）（明示查无文字要求）",
+   "requirements": [],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch5_power.md",
+    "line": 62,
+    "quote": "- 输入电容要求：手册未提及（全文无输入电容文字性选型要求；仅典型应用电路图中绘有 CIN 10uF 与 C1 1uF，见下）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "verified_absent",
+   "match": "IP5305T",
+   "note": "全文无输入/输出电容文字性取值要求；电容仅典型应用图标注（明示查无文字要求）",
+   "requirements": [],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch5_power.md",
+    "line": 69,
+    "quote": "- 输入电容要求：手册未提及（全文无输入电容文字性取值要求；电容仅在典型应用原理图中标注，见下）。相关原文：\"IP5305T 只需要电感、电容、电阻， 即可实现完整功能的移动电源方案。\"（§14 典型应用原理图，p8）；\"可以支持低成本电感和电容。\"（p1 特性）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "uf",
+   "match": "CH224K",
+   "note": "VDD 外接 1µF 对地电容（引脚表明示）",
+   "requirements": [
+    {
+     "type": "uf",
+     "value_uf": 1
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch5_power.md",
+    "line": 76,
+    "quote": "- 输入电容要求（CH224K 引脚定义表4-2，p3）：\"VDD … 工作电源输入，外接1uF 对地电容，串联电阻至VBUS。\"（中文翻译：VDD 为工作电源输入，外接 1µF 对地电容，并经串联电阻接至 VBUS。）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "hf",
+   "match": "DW01",
+   "note": "典型应用元件表 C1=0.1µF（VCC，For power fluctuation）；延时无需外部电容（口径：元件表标注）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch5_power.md",
+    "line": 85,
+    "quote": "- 输入电容要求（VCC 端，§8 Typical Application Circuit 元件表，p5）：\"C1 | For power fluctuation. | 0.1μF\"（中文翻译：C1，用途为电源波动（滤波/退耦），推荐 0.1µF。该表为图片型表格，以上为对照人工转录；文字提取行见 dw01.txt \"0.1F 1k~2k\"（0.1µF 因字体编码丢 µ）。）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "verified_absent",
+   "match": "AD620ARZ",
+   "note": "手册未提及去耦要求；grep decoupl/bypass 无命中（明示查无）",
+   "requirements": [],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch6_sensors.md",
+    "line": 8,
+    "quote": "- 去耦原文：手册未提及去耦要求。全文 grep \"decoupl\"、\"bypass\" 均无命中；\"capacit\" 仅命中两处，均与电源去耦无关："
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "hf",
+   "match": "AK8963C",
+   "note": "推荐外部连接图 VDD/VID 各 0.1µF（图内标注）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch6_sensors.md",
+    "line": 15,
+    "quote": "- 去耦原文：\"0.1礔 0.1礔\"（中文翻译：推荐外部连接图中 VDD 与 VID 两电源引脚各接 1 只 0.1μF 电容；\"礔\" 为 PDF 编码乱码，即 μF）。注：手册正文无 \"decoupling\"/\"bypass\" 文字表述，去耦电容仅出现在第 33 页 I2C 接口推荐连接示意图中。"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "hf",
+   "match": "OP07CDR",
+   "note": "每电源脚对地 0.1µF 低 ESR 陶瓷旁路、靠近放置（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch6_sensors.md",
+    "line": 20,
+    "quote": "- 去耦原文（p.9）：\"Place 0.1-F bypass capacitors close to the power-supply pins to reduce errors coupling in from noisy or high-impedance power supplies. For more details on bypass capacitor placement, see Section 8.4.1.\"（中文翻译：将 0.1μF 旁路电容尽量靠近电源引脚放置，以降低噪声电源耦合引入的误差；\"0.1-F\" 中 μ 字符在 PDF 编码中丢失）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "hf",
+   "match": "LM393",
+   "note": "噪声/快速比较应用建议电源脚旁路电容（条件性明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch6_sensors.md",
+    "line": 27,
+    "quote": "- 去耦原文（p.20）：\"For fast response and comparison applications with noisy or AC inputs, TI recommends to use a bypass capacitor on the supply pin to reject any variation on the supply voltage.\"（中文翻译：输入含噪声或交流分量、要求快速响应的比较应用中，TI 建议在电源引脚上加旁路电容以抑制电源电压波动）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "hf",
+   "match": "OPA2192IDR",
+   "note": "每电源脚对地 0.1µF 陶瓷旁路（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch6_sensors.md",
+    "line": 33,
+    "quote": "- 去耦原文（p.35）：\"Place 0.1-F bypass capacitors close to the power-supply pins to reduce errors coupling in from noisy or highimpedance power supplies. For more detailed information on bypass capacitor placement, refer to the Layout section.\"（中文翻译：将 0.1μF 旁路电容尽量靠近电源引脚放置以降低噪声电源耦合误差）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "hf",
+   "match": "LM321DTR",
+   "note": "每电源脚对地 0.1µF 陶瓷旁路（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch6_sensors.md",
+    "line": 40,
+    "quote": "- 去耦原文（p.13）：\"Place 0.1-F bypass capacitors close to the power-supply terminals to reduce errors coupling in from noisy or high-impedance power supplies. For more detailed information on bypass capacitor placement, see Layout.\"（中文翻译：将 0.1μF 旁路电容尽量靠近电源端子放置，以降低噪声电源耦合误差）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "verified_absent",
+   "match": "ITR9909",
+   "note": "手册未提及去耦要求；光电断续器仅光电参数（明示查无）",
+   "requirements": [],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch6_sensors.md",
+    "line": 46,
+    "quote": "- 去耦原文：手册未提及去耦要求。全文 grep \"bypass\"/\"decoupl\"/\"capacitor\" 均无命中（该器件为光电断续器，手册仅含光电参数与特性曲线）。"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "hf",
+   "match": "SPL06-001",
+   "note": "C1/C2 为电源去耦（blocking）电容 100nF、靠近封装引脚（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch6_sensors.md",
+    "line": 51,
+    "quote": "- 去耦原文（p.19，表格条目）：\"R3 Supply Blocking Capacitor C1, C2\" 及 \"nF The blocking capacitors should be placed as close to the package pins as possible.\"（中文翻译：C1、C2 为电源阻塞〔去耦〕电容，容值 100 nF（表中 \"100 100\" 与 \"nF\" 分行排版），应尽量靠近封装引脚放置）。"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "hf",
+   "match": "VL53L4CD",
+   "note": "AVDD 上电容须尽量靠近模块引脚（refpack 注：去耦要求以该句呈现；无容值文字）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch6_sensors.md",
+    "line": 56,
+    "quote": "- 去耦原文（p.5）：\"Capacitors on external supply AVDD should be placed as close as possible to the AVDDVCSEL and AVSSVCSEL module pins.\"（中文翻译：外部供电 AVDD 上的电容应尽量靠近模块的 AVDDVCSEL 与 AVSSVCSEL 引脚放置）。手册正文无 \"bypass\"/\"decoupling\" 字样，去耦要求以该句呈现（应用原理图中的电容数值为图形标注，未以文本形式给出）。"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "verified_absent",
+   "match": "RZ7899",
+   "note": "手册未提及去耦要求；bypass/decoupl/电容 均无命中（明示查无）",
+   "requirements": [],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch6_sensors.md",
+    "line": 61,
+    "quote": "- 去耦原文：手册未提及去耦要求。全文 grep \"bypass\"/\"decoupl\"/\"capacitor\"（含中文\"电容/去耦\"）均无命中。"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "verified_absent",
+   "match": "TB6612FNG",
+   "note": "手册未提及去耦要求；grep 无命中，应用图电容标注无法可靠提取（明示查无）",
+   "requirements": [],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch6_sensors.md",
+    "line": 66,
+    "quote": "- 去耦原文：手册未提及去耦要求。全文 grep \"bypass\"/\"decoupl\"/\"capacitor\" 均无命中；p.7 \"Typical Application Diagram\" 为图形（该 PDF 内嵌 CID 字体导致图形内文本以乱码形式提取，如 \"V'\"/\"45#:\" 等，电容标注无法可靠提取）；p.13 \"4. Application Circuits\" 仅写 \"The application circuits shown in this document are provided for reference purposes only.\"，未给出任何电容值。"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "hf",
+   "match": "MPU-6500",
+   "note": "应用图+BOM 表：VDD 0.1µF、VDDIO 0.1µF、REGOUT 10nF（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch6_sensors.md",
+    "line": 71,
+    "quote": "- 去耦原文（p.20，Figure 4 应用原理图标注）：\"C1, 0.1 礔\" / \"C2, 0.1 礔\" / \"C3, 10 nF\"（中文翻译：VDD 对地 0.1μF、VDDIO 对地 0.1μF、REGOUT 稳压器滤波电容 10nF；\"礔\" 为乱码即 μF）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "uf",
+   "match": "NS4150B",
+   "note": "§9.8 电源去耦电容专节：VDD 一般 1µF 陶瓷靠近放置（明示）",
+   "requirements": [
+    {
+     "type": "uf",
+     "value_uf": 1
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch6_sensors.md",
+    "line": 78,
+    "quote": "- 去耦原文（p.7 专节 \"9.8 电源去耦电容\"）：\"电源端加适当的去耦电容可以确保器件的高效率及最佳的THD+N 性能，同时为得到良好的高频瞬态性能，希望电容的ESR 值要尽量小。一般使用1uF 的陶瓷电容将VDD 旁路到地。去耦电容在布局上应尽可能的靠近芯片的VDD 放置。如果希望更好地滤除低频噪声，则需要根据具体应用添加一个10uF 或更大的去耦电容。\"（中文翻译：即原文本身——VDD 对地一般接 1μF 陶瓷电容并尽量靠近 VDD 放置；需更好滤除低频噪声时另加 10μF 或更大去耦电容）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "hf",
+   "match": "INMP441",
+   "note": "POWER-SUPPLY DECOUPLING 专节：VDD-GND 0.1µF X7R 强烈建议（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch6_sensors.md",
+    "line": 84,
+    "quote": "- 去耦原文（p.15 专节 \"POWER-SUPPLY DECOUPLING\"）：\"For best performance and to avoid potential parasitic artifacts, placing a 0.1 礔 ceramic type X7R or better capacitor between Pin 7 (VDD) and ground is strongly recommended. The capacitor should be placed as close to Pin 7 as possible. The connections to each side of the capacitor should be as short as possible, and the trace should stay on a single layer with no vias.\"（中文翻译：强烈建议在 Pin 7（VDD）与地之间接 0.1μF X7R 或更好的陶瓷电容，并尽量靠近 Pin 7、连线尽量短、单层走线不打过孔；\"礔\" 为乱码即 μF）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "hf",
+   "match": "MPU-6050",
+   "note": "应用图+BOM 表：VDD/VLOGIC 0.1µF、CPOUT 2.2nF、REGOUT 10nF（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch6_sensors.md",
+    "line": 91,
+    "quote": "- 去耦原文（p.22 应用原理图电容标注）：\"C1 0.1礔\" / \"C2 0.1礔 GND\" / \"C3 2.2nF\" / \"C4 10nF\"（中文翻译：VDD 对地 0.1μF、VLOGIC 对地 0.1μF、CPOUT 电荷泵电容 2.2nF、REGOUT 稳压器滤波电容 10nF；\"礔\" 为乱码即 μF）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "compound",
+   "match": "PMW3901MB-TXQT",
+   "note": "应用图 VDD/VDDIO 侧 100nF×N+µF 级；电容须靠近电源脚（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    },
+    {
+     "type": "uf",
+     "value_uf": 22
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch6_sensors.md",
+    "line": 98,
+    "quote": "- 去耦原文（p.10 应用原理图电容标注）：VDD 侧 \"C1 22uF\" \"C2 22uF\" \"C3 100nF\"，VDDIO 侧 \"C4 10uF\" \"C5 100nF\" \"C6 4.7uF\" \"C7 100nF\"（中文翻译：VDD 对地 22μF×2 并联再并 100nF；VDDIO 对地 10μF、100nF、4.7μF、100nF）"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "uf",
+   "match": "BDR6126D",
+   "note": "据同系列 BDR6126S 手册：C0 为 VCC 输入电容通常两个（µF 级，容值未给）；未提及 0.1µF（D 后缀手册未公开）",
+   "requirements": [
+    {
+     "type": "uf",
+     "value_uf": 1
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch7_c_gate_power.md",
+    "line": 10,
+    "quote": "- 关键引文：第 1 页「应用示意图」图 1 下方注释：「C0 为 VCC 输入电容，通常采用两个电容，吸收电机向电源释放的能量，稳定电源电压，避免 IC 因突波电压过高而被直接击穿，且有滤波之功能；在电机启动的瞬间，能释放电流，帮助电机迅速启动，电容需尽量靠近 VCC。」（第 1 页，注释栏）"
+   }
+  },
+  {
+   "aliases": [
+    "BQ25890"
+   ],
+   "kind": "uf",
+   "match": "BQ25890RTWR",
+   "note": "VBUS 1µF/BAT 10µF/SYS 20µF/REGN 4.7µF 靠近引脚；无 0.1µF 电源去耦要求（µF 级明示）",
+   "requirements": [
+    {
+     "type": "uf",
+     "value_uf": 1
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch7_c_gate_power.md",
+    "line": 15,
+    "quote": "- 关键引文：①第 6 页 Pin Functions（VBUS）：「Place a 1-µF ceramic capacitor from VBUS to PGND and place it as close as possible to IC.」②第 7 页（BAT/SYS/REGN/PMID）：「Connect a 10 µF closely to the BAT pin.」「Connect a 20 µF closely to the SYS pin.」「Connect a 4.7 µF (10 V rating) ceramic capacitor from REGN to analog GND. The capacitor should be placed close to the IC.」「Given the total input capacitance, put 1 µF on VBUS to PGND, and the rest capacitance on PMID to PGND.」③第 59 页 12.1 Layout Guidelines：「Decoupling capacitors should be placed next to the IC pins and make trace connection as short as possible.」（另第 53 页 10.2 Typical Application 图中输入侧为 8.2µF/10µF 级；10.2.2.2 Input Capacitor（第 54 页）按 14-V 输入给 8.2µF；图 10-1 中另有 47nF 滤波电容及 SW-BTST 0.047µF 自举电容，均非电源引脚 0.1µF 去耦要求）"
+   }
+  },
+  {
+   "aliases": [
+    "MAX17048"
+   ],
+   "kind": "hf",
+   "match": "MAX17048G+T10",
+   "note": "VDD「Bypass with 0.1µF to GND」（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch7_c_gate_power.md",
+    "line": 20,
+    "quote": "- 关键引文：①第 6 页 Pin/Bump Descriptions：「VDD — Power-Supply Input. Bypass with 0.1µF to GND. MAX17048: Voltage sense input. Connect to positive battery terminal.」②第 15 页 Figure 14（MAX17048 Application Circuit, 1S Cell Pack）：VDD 引脚旁明确画有「0.1µF」电容（与 Table 3「1S pack-side location: Power directly from battery」一致）。"
+   }
+  },
+  {
+   "aliases": [
+    "FUSB302B"
+   ],
+   "kind": "compound",
+   "match": "FUSB302BMPX",
+   "note": "参考设计表：VDD 去耦 0.1µF+1.0µF、VCONN 0.1µF（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    },
+    {
+     "type": "uf",
+     "value_uf": 1
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch7_c_gate_power.md",
+    "line": 25,
+    "quote": "- 关键引文：①第 30 页 Table 43「RECOMMENDED COMPONENT VALUES FOR REFERENCE SCHEMATIC」：「CVDD1 — VDD Decoupling Capacitance — 0.1 — µF」「CVDD2 — VDD Decoupling Capacitance — 1.0 — µF」「CVCONN — VCONN Decoupling Capacitance — 0.1 — µF」「CBULK — VCONN Source Bulk Capacitance 10 — 220 µF」（对应第 30 页 Figure 18 Reference Schematic 中 CVDD1/CVDD2/CVCONN 接法）。②第 6 页 Table 3 Pin Description（VBUS）：「VBUS input pin for attach and detach detection when operating as an upstream facing port (Device). Expected to be an OVP protected input.」——VBUS 仅为检测输入，参考电路未给 VBUS 去耦电容要求。"
+   }
+  },
+  {
+   "aliases": [
+    "MP2236"
+   ],
+   "kind": "compound",
+   "match": "MP2236GJ-Z",
+   "note": "IN 陶瓷去耦+2×22µF；VCC 1µF；BST 0.1µF；0.1µF 为条件性建议（µF 级明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    },
+    {
+     "type": "uf",
+     "value_uf": 22
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch7_c_gate_power.md",
+    "line": 30,
+    "quote": "- 关键引文：①第 3 页 Pin Functions：「IN — Supply voltage. The MP2236 operates from a 3V to 18V input rail. Use a ceramic capacitor to decouple the input rail. Connect IN using a wide PCB trace.」「VCC — Internal bias supply. Decouple VCC with a 1µF capacitor. The VCC capacitor should be placed close to VCC and GND.」「BST — Bootstrap. Connect a 0.1µF capacitor between SW and BST to form a floating supply across the high-side switch driver.」②第 16 页 APPLICATION INFORMATION — Selecting the Input Capacitor：「For most applications, use two 22µF capacitors. …When using electrolytic or tantalum capacitors, add a small, high-quality ceramic capacitor (e.g. 0.1 μF) as close to the IC as possible.」③第 18 页 Typical Application（12V→1.0V/6A）：输入 C1 2×22µF + C1A 1µF 靠近 IN，VCC 接 CVCC 0.1µF。"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "uf",
+   "match": "SX1308",
+   "note": "输入/输出 22µF 陶瓷推荐；IN 须本地旁路（µF 级明示，未提及 0.1µF）",
+   "requirements": [
+    {
+     "type": "uf",
+     "value_uf": 22
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch7_c_gate_power.md",
+    "line": 35,
+    "quote": "- 关键引文：①第 2 页 PIN DESCRIPTION：「IN — Input Supply Pin. Must be locally bypassed.」②第 6 页 APPLICATION INFORMATION — Capacitor Selection：「Input and output ceramic capacitors of 22µF are recommended for SX1308 applications. For better voltage filtering, ceramic capacitors with low ESR are recommended. X5R and X7R types are suitable because of their wider voltage and temperature ranges.」③第 6 页 Layout Consideration：「Input and Output capacitors should be placed close to the IC and connected to ground plane to reduce noise coupling.」"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "hf",
+   "match": "TP5400",
+   "note": "注意事项强烈建议 VCC/BAT/VOUT 并联 0.1uF 陶瓷靠近引脚（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch7_c_gate_power.md",
+    "line": 40,
+    "quote": "- 关键引文：①第 5 页 引脚功能：「VCC（引脚 5）：充电器输入电源电压。充电输入电源引脚。典型值 5V，并应通过至少一个 10μF 电容器进行旁路。」②第 9 页「TP5400 测试使用注意事项」第 1 条：「为保证各种情况下可靠使用，防止尖峰和毛刺电压引起的芯片可靠性下降，建议 TP5400 应用中 Vcc、BAT 和 VOUT 端所需要的电容以靠近芯片引脚为优，不宜过远，同时强烈建议并联 0.1uF 的陶瓷电容靠近引脚。」第 2 条：「BAT 端电容值建议使用两只并联的 22uF 电容，VOUT 端电容值不宜小于 47μF（电容值过小将导致芯片工作不稳定，强烈要求 VOUT 端采用钽电容或电解电容）……」③第 8 页「VCC旁路电容器」：「输入旁路可以使用多种类型的电容器。然而，在采用多层陶瓷电容器时必须谨慎。……建议采用电解电容或钽电容。」④第 3 页典型应用图：BAT 端 0.1uF + 22uF×2，VCC 端 10uF，VOUT 端 0.1uF + 47uF。"
+   }
+  },
+  {
+   "aliases": [
+    "TMS320F28379D"
+   ],
+   "kind": "compound",
+   "match": "TMS320F28379DZWTQR",
+   "note": "VDDIO/VDD3VFL/VDDOSC 每脚 ≥0.1µF 去耦（明示）；VDD(1.2V) µF 级；VDDA ≥2.2µF",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    },
+    {
+     "type": "uf",
+     "value_uf": 2.2
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch8_c_gate_digital.md",
+    "line": 12,
+    "quote": "- SPRS880P Table 5-1 Signal Descriptions（第 35–36 页），VDDIO 条目：「3.3-V digital I/O power pins. Place a minimum 0.1-µF decoupling capacitor on each pin. The exact value of the decoupling capacitance should be determined by your system voltage regulation solution.」"
+   }
+  },
+  {
+   "aliases": [
+    "LM75AD"
+   ],
+   "kind": "hf",
+   "match": "LM75AD,118",
+   "note": "应用图 Fig 11 VCC 对地 0.1µF；正文无文字要求（口径：应用图标注）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch8_c_gate_digital.md",
+    "line": 22,
+    "quote": "- 关键引文：第 8 节「Application design-in information」仅有图无文字；Fig 11「Typical application」（第 14 页）图中 VCC 引脚对地标注「0.1 µF」（图内文字）。正文无「必须/建议放置去耦电容」句子。"
+   }
+  },
+  {
+   "aliases": [
+    "TMP102A"
+   ],
+   "kind": "hf",
+   "match": "TMP102AIDRLR",
+   "note": "供电旁路电容必需（required），推荐值 0.01µF（明示，注意推荐值非 0.1µF）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 10
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch8_c_gate_digital.md",
+    "line": 28,
+    "quote": "- §7.3 Power Supply Recommendations（第 21 页）：「A power-supply bypass capacitor is required for proper operation. Place this capacitor as close as possible to the supply and ground pins of the device. A typical value for this supply bypass capacitor is 0.01 μF. Applications with noisy or high-impedance power supplies can require additional decoupling capacitors to reject power-supply noise.」"
+   }
+  },
+  {
+   "aliases": [
+    "SP3485"
+   ],
+   "kind": "verified_absent",
+   "match": "SP3485EN-L/TR",
+   "note": "全文 decoupling/bypass 不存在；无电源电容内容（明示查无）",
+   "requirements": [],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch8_c_gate_digital.md",
+    "line": 35,
+    "quote": "- 关键引文：全文（8 页）检索 \"decoupling\"/\"bypass\" **不存在**；\"capacit\" 仅见于电气参数（「CL includes probe and stray capacitance」，第 5 页）；无 Application Information / Layout / Typical Application 章节，Figure 1–13 全部为测试电路与波形图。"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "hf",
+   "match": "TJA1051T/3",
+   "note": "官方应用提示 AH1014：VCC-GND 47nF–100nF 靠近收发器（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 47
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch8_c_gate_digital.md",
+    "line": 44,
+    "quote": "- AH1014 §7.1.1 VCC pin（第 71 页）：「Typically a capacitor between 47nF and 100nF is recommended being connected between VCC and GND close to the transceiver. This capacitor buffers the supply voltage during the transition from recessive to dominant, when there is a sharp rise in current demand.」"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "compound",
+   "match": "8002A",
+   "note": "§10.6 电源旁路：10µF 电解并 0.1µF 陶瓷靠近电源脚（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    },
+    {
+     "type": "uf",
+     "value_uf": 10
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch8_c_gate_digital.md",
+    "line": 51,
+    "quote": "- 关键引文：§10.6「电源旁路」（第 13 页）：「在放大器的应用中，电源的旁路设计很重要，特别是对应用方案的噪声性能及电源电压抑制性能。设计中要求旁路电容尽量靠近芯片、电源脚。典型的电容为 10uF 的电解电容并上 0.1uF 的陶瓷电容。」「另一电容 CB（接 BYP 管脚）也是非常关键……一般选择 0.1uF～1uF 的陶瓷电容。」"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "verified_absent",
+   "match": "VG6328A",
+   "note": "V1.0/V1.0.2 全文「电容」「去耦」「滤波」计数为 0（明示查无；身份为蓝牙模组见身份 KB）",
+   "requirements": [],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch8_c_gate_digital.md",
+    "line": 57,
+    "quote": "- 关键引文：基础版 V1.0 全文（9 页）检索「电容」「去耦」「滤波」计数为 **0**；§3.4 模块连接图仅含 MCU/UART/「电源 3.3V」「共地」，无电容标注。Pro/Plus V1.0.2 同样全文无「电容」字样；§3.5「模组布局摆放」仅讨论天线净空。"
+   }
+  },
+  {
+   "aliases": [
+    "CP2119"
+   ],
+   "kind": "compound",
+   "match": "CP2119CDTR(XBLW)",
+   "note": "典型应用图 VDD 侧 C1=470UF/C2=10UF/C3=0.1UF；文字明示按电流选大容量（口径：应用图标注+大容量明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    },
+    {
+     "type": "uf",
+     "value_uf": 10
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch9_c_gate_identity.md",
+    "line": 9,
+    "quote": "- 关键引文：XBLW 规格书 p5「典型线路·注意事项」第 1 条：「图中电容 C1，C2,C3 要尽量靠近芯片引脚，特别是 C1,C2 尽量挨着引脚。电容 C1 的容值要根据驱动电流大小来选择，建议在 1.5A 以上用470uF，0.8A 到1.5A 可以根据实际情况选择220uF 或330uF，小于 0.8A 可以用100uF 的。电容 C4 不是置于 PCB 板上，而是并接在马达上。」；p2 典型应用电路图中 VDD 侧 C1=470UF、C2=10UF、C3=0.1UF。MSKSEMI 版 p6：「C1,C2 为 VCC 输入电容」「在 PCB 配置上 C1,C2 电容需要尽量靠近 VCC。」应用图 C1=0.1uF、C2=470uF。"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "verified_absent",
+   "match": "D7G-T",
+   "note": "Diodes 玻璃钝化整流二极管（无源），无电源去耦对象；手册仅结电容参数（明示查无）",
+   "requirements": [],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch9_c_gate_identity.md",
+    "line": 13,
+    "quote": "- 身份：**已识别——Diodes 美台 D1G–D7G 系列玻璃钝化整流二极管**（D7G = 1000V/1.0A，峰值浪涌 30A，T-1 直插封装；「-T」为编带后缀；规格书标注 NOT RECOMMENDED FOR NEW DESIGN）。非电机驱动 IC；网络「D7G=肖特基」说法与原厂数据（Vf=1V@1A 普通整流）矛盾，不成立。板上 U2 跨接 +5V/MVCC 电机电源网，用法与「电机电源串二极管防倒灌」一致（位置描述）。"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "internal",
+   "match": "HS96L03W2C03",
+   "note": "PMOLED 模组内部已含 0.1µF+多个 1µF（模组 PCB 上）；手册未要求外部去耦电容",
+   "requirements": [
+    {
+     "type": "internal"
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch9_c_gate_identity.md",
+    "line": 21,
+    "quote": "- 关键引文：§3.2 DC Characteristics（p10）：「Supply Voltage for Logic VDD 1.65 2.8 3.3 V」「Supply Voltage for DC/DC VBAT Internal DC/DC Enable 2.8 – 3.3 V」「Supply Voltage for Display (Generated by Internal DC/DC) VCC 7.0 – 7.5 V」；§1.7 Schematic Diagram（p8）：模组内部电路图中电容 C1–C4、C6、C7=1UF、**C5=0.1UF（全部在模组 PCB 上）**。"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "compound",
+   "match": "EC-01F",
+   "note": "主供电 µF 级+官方开发板参考图输出侧含 100nF；USIM 脚正文无电容数值（口径：参考图标注）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    },
+    {
+     "type": "uf",
+     "value_uf": 1
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch9_c_gate_identity.md",
+    "line": 27,
+    "quote": "- 关键引文：①规格书① p13 表 5：pin 14「VDD_SIM0_3.3V | VO_LDOSIM/Output of LDO_SIM, 1.8V/3.3V」——**USIM_VDD 是模组内部 SIM LDO 的输出**，给卡座供电；正文未给出该引脚电容数值要求。②规格书② p12 图 7 开发板原理图：SIM_VDD 脚到地有电容（图中标注疑似「1µF」，分辨率有限需人工复核）——官方参考设计中该位有旁路电容。③规格书① p15 §6.2 供电：「推荐 3.3V–4.5V 电压，峰值 500mA 以上电流」「建议使用 LDO 供电；如使用 DC-DC 建议纹波控制在 50mV 以内。」「DC-DC 供电电路建议预留动态响应电容的位置」；p16 图 8 推荐供电电路输出侧可辨认 330µF、22µF、100nF。"
+   }
+  },
+  {
+   "aliases": [
+    "TPS3808"
+   ],
+   "kind": "hf",
+   "match": "TPS3808G33DBVR",
+   "note": "VDD（pin6）就近 0.1µF 陶瓷属良好模拟设计惯例（明示）；pin4 CT 为延时编程电容（功能件非去耦）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch9_c_gate_identity.md",
+    "line": 37,
+    "quote": "- 另：Table 5-1 pin 6 VDD：「it is good analog design practice to place a 0.1μF ceramic capacitor close to this pin」——该要求对应另一颗电容，与本次被移除的 pin4 电容无关。"
+   }
+  },
+  {
+   "aliases": [
+    "BL1117"
+   ],
+   "kind": "uf",
+   "match": "BL1117-33CX",
+   "note": "输入/输出各 10µF；兼容 MLCC；全文无 0.1µF 高频去耦要求（µF 级明示）",
+   "requirements": [
+    {
+     "type": "uf",
+     "value_uf": 10
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch10_c_gate_ldo_module.md",
+    "line": 8,
+    "quote": "- 关键引文：\"Compatible with tantalum capacitor, electrolytic capacitor and MLCC\"（p1 Features）；典型应用图 VIN/VOUT 各 10uF（p1）；\"Recommend using 10uF tan capacitor or MLCC capacitor as bypass capacitor (C1) for all application circuit… Capacitor ESR range: 3mΩ~22Ω\"（p11–12）；负载瞬态测试条件 CIN=1µF 陶瓷（p7）。"
+   }
+  },
+  {
+   "aliases": [],
+   "kind": "verified_absent",
+   "match": "H5VLD3B",
+   "note": "双向 5V ESD 保护二极管（TVS，无源），全文无电源电容要求文字（明示查无）",
+   "requirements": [],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch10_c_gate_ldo_module.md",
+    "line": 14,
+    "quote": "- 关键引文：VRWM=5V、结电容 CJ=15pF、VC(IPP=8A)=12V、IEC 61000-4-2 ±30kV（p1–2）。全文无电源电容要求文字。"
+   }
+  },
+  {
+   "aliases": [
+    "SGM2034-3.3"
+   ],
+   "kind": "uf",
+   "match": "SGM2034-3.3YK3G/TR",
+   "note": "COUT 最小稳定 0.1µF、允许至 10µF，靠近 OUT 引脚（明示）",
+   "requirements": [
+    {
+     "type": "uf",
+     "value_uf": 0.1
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch10_c_gate_ldo_module.md",
+    "line": 19,
+    "quote": "- 关键引文：Figure 1 典型应用 CIN=1µF、COUT=0.22µF（p1）；Recommended Operating Conditions：CIN ≥0.5µF、**COUT 0.1µF–10µF**（p3）；PIN DESCRIPTION（OUT）：\"It is recommended to use a ceramic capacitor with effective capacitance in the range of 0.1µF to 10µF to get good power supply decoupling… placed as close as possible to OUT pin.\"（p3）；§Application Information：\"0.22µF or larger X7R or X5R ceramic capacitor is selected to get good dynamic performance. The minimum effective capacitance of COUT that SGM2034 can remain stable is 0.1µF.\"（p9）"
+   }
+  },
+  {
+   "aliases": [
+    "MLX90640"
+   ],
+   "kind": "compound",
+   "match": "MLX90640ESF-BAB-000-TU",
+   "note": "§14：100nF SMD+10µF 陶瓷靠近 Vdd/Vss（明示）",
+   "requirements": [
+    {
+     "type": "hf",
+     "value_nf": 100
+    },
+    {
+     "type": "uf",
+     "value_uf": 10
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch10_c_gate_ldo_module.md",
+    "line": 24,
+    "quote": "- 关键引文（§14 Application Comments，p57/p63）：\"Power supply decoupling capacitor is needed as with most integrated circuits. MLX90640Bxx is a mixed-signal device with sensors, small signal analog part, digital part and I/O circuitry. In order to keep the noise low power supply switching noise needs to be decoupled. **In many applications a 100nF SMD plus 10µF ceramic capacitors close to the Vdd and Vss pins would be a good choice.** It should be noted that not only the trace to the Vdd pin needs to be short, but also the one to the Vss pin.\""
+   }
+  },
+  {
+   "aliases": [
+    "ESP-12F(ESP8266MOD)_manual"
+   ],
+   "kind": "internal",
+   "match": "ESP-12F_module",
+   "note": "模组内部 VDD3V3 已板载 10µF+0.1µF（模组已集成去耦）；芯片级模拟电源 0.1µF+10µF",
+   "requirements": [
+    {
+     "type": "internal"
+    }
+   ],
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch10_c_gate_ldo_module.md",
+    "line": 30,
+    "quote": "- **模组内部**（规格书 §五 原理图，中文版 p13）：模组内 VDD3V3 轨上 C3=**10uF**、C4=**0.1uF** 两颗对地电容——**模组已集成去耦**。"
+   }
+  }
+ ],
+ "prefix_patterns": [
+  {
+   "category": "成品开发板（立创系列）",
+   "fields": [
+    "part_number",
+    "description"
+   ],
+   "note": "refpack LCKFB-DKX-STM32F103C8T6(batch1_mcu.md:111) 与 LCKFB 地奇星 RA6E2(batch1_mcu.md:125) 两条成品板条目推导",
+   "prefix": "LCKFB",
+   "src": {
+    "file": "论文/review/round3_jlu/human_audit_packet/refpack/batch1_mcu.md",
+    "line": 111,
+    "quote": "### LCKFB-DKX-STM32F103C8T6（立创·地阔星 STM32F103C8T6 开发板）"
+   },
+   "suppress": true
+  },
+  {
+   "category": "连接器",
+   "fields": [
+    "package",
+    "part_number",
+    "description"
+   ],
+   "note": "B039 design008 U8 封装 CONN-SMD_UTS-2205-0429 实证（人审终判依据）",
+   "prefix": "CONN",
+   "src": {
+    "file": "论文/review/round3_jlu/record_final_verdicts.py",
+    "line": 117,
+    "quote": "\"B039\": (F, \"事实核查\", \"BOM 实锤：U8 封装 CONN-SMD_UTS-2205-0429（连欣科技连接器）——非 IC，去耦规则不适用\"),"
+   },
+   "suppress": true
+  }
+ ]
+}
