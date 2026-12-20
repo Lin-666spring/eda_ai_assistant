@@ -46,7 +46,10 @@
       this.cv = canvas;
       this.ctx = canvas.getContext('2d');
       this.o = Object.assign(
-        { density: 9000, maxNodes: 40, minNodes: 8, link: 130, maxPulses: 5, isVisible: null },
+        { density: 9000, maxNodes: 40, minNodes: 8, link: 130, maxPulses: 5, isVisible: null,
+          // traceBoost：走线不透明度倍数（空态那套要更实，否则读不出「电路」）
+          // avoidCenter：节点避开画面中心 40%×40%（中心留给 PCB 插画和文案）
+          traceBoost: 1, avoidCenter: false },
         opts
       );
       this.nodes = [];
@@ -95,11 +98,20 @@
       return Math.max(this.o.minNodes, Math.min(this.o.maxNodes, n));
     }
 
+    _inCenter(x, y) {
+      return x > this.w * 0.3 && x < this.w * 0.7 && y > this.h * 0.3 && y < this.h * 0.7;
+    }
+
     _spawnNode() {
       const a = Math.random() * Math.PI * 2, sp = 4 + Math.random() * 6; // px/s
+      let x = 0, y = 0, tries = 0;
+      do {
+        x = Math.random() * this.w;
+        y = Math.random() * this.h;
+      } while (this.o.avoidCenter && ++tries < 20 && this._inCenter(x, y));
       return {
-        x: Math.random() * this.w,
-        y: Math.random() * this.h,
+        x: x,
+        y: y,
         vx: Math.cos(a) * sp,
         vy: Math.sin(a) * sp,
         ph: Math.random() * Math.PI * 2,
@@ -138,6 +150,16 @@
         else if (p.x > this.w + 24) p.vx = -Math.abs(p.vx);
         if (p.y < -24) p.vy = Math.abs(p.vy);
         else if (p.y > this.h + 24) p.vy = -Math.abs(p.vy);
+        // 漂进中心区就往最近的边推回去（走线不该压在插画和文案上）
+        if (this.o.avoidCenter && this._inCenter(p.x, p.y)) {
+          const dl = p.x - this.w * 0.3, dr = this.w * 0.7 - p.x;
+          const dt2 = p.y - this.h * 0.3, db = this.h * 0.7 - p.y;
+          const m = Math.min(dl, dr, dt2, db);
+          if (m === dl) p.vx = -Math.abs(p.vx);
+          else if (m === dr) p.vx = Math.abs(p.vx);
+          else if (m === dt2) p.vy = -Math.abs(p.vy);
+          else p.vy = Math.abs(p.vy);
+        }
       }
       for (const q of this.pulses) q.t += (q.sp * dt) / q.r.len;
       this.pulses = this.pulses.filter((q) => q.t < 1);
@@ -151,7 +173,7 @@
     _draw(still) {
       const ctx = this.ctx, D = this.o.link, nodes = this.nodes;
       ctx.clearRect(0, 0, this.w, this.h);
-      const traceMax = palette.dark ? 0.20 : 0.11;
+      const traceMax = (palette.dark ? 0.20 : 0.11) * this.o.traceBoost;
       const nodeA = palette.dark ? 0.62 : 0.42;
 
       // 走线（近则连，透明度随距离衰减）
@@ -262,7 +284,10 @@
   mount(document.getElementById('chatEmptyParticles'), {
     density: 9000,
     maxNodes: 40,
+    minNodes: 14,      // 空态画布大，8 个节点撑不起「电路」的读感
     link: 130,
+    traceBoost: 1.4,   // 走线更实：原先太淡，视觉上是一堆散点，像脏点
+    avoidCenter: true,  // 中心留给 PCB 插画 + 文案 + 示例问法
     // 空态被 _syncChatEmpty 用内联 display 收起时，粒子一并歇业
     isVisible: function () {
       const ce = document.getElementById('chatEmpty');

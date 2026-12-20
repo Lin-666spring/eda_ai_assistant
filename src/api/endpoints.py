@@ -717,7 +717,8 @@ def persist_load_messages(conv_id: str):
         return {
             "ok": True,
             "messages": [
-                {"role": m.role, "content": m.content, "image": m.image or ""}
+                {"role": m.role, "content": m.content, "image": m.image or "",
+                 "created_at": m.created_at}
                 for m in messages
             ],
         }

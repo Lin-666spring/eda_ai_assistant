@@ -209,5 +209,29 @@ class TestHappyPathUnaffected:
         assert data["data"] == [[0, 0, 1]]
 
 
+class TestDbLoadMessagesTimestampContract:
+    """B2（v4 前端轮）：db_load_messages 每条消息新增 created_at（毫秒 int），
+    role / content / image 三个旧键保持原样（只加不改）。"""
+
+    def test_db_load_messages_returns_created_at(self, monkeypatch, tmp_path):
+        from src.core.persistence import SessionStore
+        store = SessionStore(db_path=tmp_path / "contract.db")
+        store.save_assistant("a1", "eda-general", "助手", 0)
+        store.save_conversation("c1", "a1", "对话", 0)
+        store.save_message("c1", "user", "你好", seq=0)
+        monkeypatch.setattr(main, "get_store", lambda: store)
+
+        result = main.db_load_messages("c1")
+        assert result["ok"] is True
+        msg = result["messages"][0]
+        # 三个旧键一个不少、值原样，外加新增 created_at
+        assert set(msg) == {"role", "content", "image", "created_at"}
+        assert msg["role"] == "user"
+        assert msg["content"] == "你好"
+        assert msg["image"] == ""
+        assert isinstance(msg["created_at"], int)
+        assert msg["created_at"] > 0
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])

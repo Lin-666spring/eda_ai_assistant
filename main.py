@@ -601,20 +601,49 @@ def _tool_prompt_prefix(t) -> str:
     return f"{t.keywords[0]} " if t.keywords else f"{t.label} "
 
 
+# B4：缺失数据的展示名 —— blocked_reason 文案由后端拼成字符串，前端直接展示
+_MISSING_DATA_NAMES = {"bom": "BOM", "pcb": "PCB 工程文件", "pos": "坐标文件"}
+# 单缺文案（契约，v4 文档 B4 逐字）：中英文之间留空格，纯中文项不加空格
+_MISSING_DATA_REASONS = {
+    "bom": "需先导入 BOM",
+    "pcb": "需先导入 PCB 工程文件",
+    "pos": "需先导入坐标文件",
+}
+
+
+def _blocked_data_reason(missing: list[str]) -> str:
+    """拼「需先导入 …」文案：一个缺直说，两个用「和」，三个「、」连前两个 +「和」。"""
+    if len(missing) == 1:
+        return _MISSING_DATA_REASONS.get(missing[0], f"需先导入 {missing[0]}")
+    names = [_MISSING_DATA_NAMES.get(k, k) for k in missing]
+    return f"需先导入 {'、'.join(names[:-1])} 和 {names[-1]}"
+
+
 def _tool_to_dict(t) -> dict:
     required = list((t.params_schema or {}).get("required", []))
     properties = (t.params_schema or {}).get("properties", {})
     ready = True
     blocked_reason = ""
-    if t.requires_data and not get_controller().context.has_data:
+    # B4：按 requires 声明的数据类型判定可用性；requires 为空的工具退回
+    # requires_data 兜底（行为与原先一致）
+    ctx = get_controller().context
+    if t.requires:
+        flags = {"bom": ctx.has_data, "pcb": ctx.has_pcb, "pos": ctx.has_pos}
+        missing = [k for k in t.requires if not flags[k]]
+    elif t.requires_data:
+        missing = [] if ctx.has_data else ["bom"]  # 未迁移到 requires 的兜底
+    else:
+        missing = []
+    if missing:
         ready = False
-        blocked_reason = "需先导入 BOM"
+        blocked_reason = _blocked_data_reason(missing)
     return {
         "name": t.name,
         "label": t.label,
         "description": t.description,
         "category": t.category,
         "requires_data": bool(t.requires_data),
+        "requires": list(t.requires),
         "ready": ready,
         "blocked_reason": blocked_reason,
         "needs_input": bool(required),
@@ -633,7 +662,7 @@ def get_tools_catalog() -> dict:
     # P1-11（验收 2026-10-24）：目录构建（含 get_controller/context 读取）整体
     # 兜底 —— 原先只挡 ImportError，其余异常仍会挂死工具箱首屏
     try:
-        from src.agent.tools import ToolRegistry
+        from src.agent.tools import ToolRegistry, TOOL_CATEGORY_META
         tools = [_tool_to_dict(t) for t in ToolRegistry.get_all()]
     except Exception as e:
         logger.exception("ToolRegistry unavailable")
@@ -645,9 +674,20 @@ def get_tools_catalog() -> dict:
             cid = t["category"]
             hit = next((c for c in categories if c["id"] == cid), None)
             if hit is None:
-                categories.append({"id": cid, "count": 1})
+                # B3：label/short/order 以 TOOL_CATEGORY_META 为 SSOT；
+                # 未登记的 category 兜底，不抛异常
+                meta = TOOL_CATEGORY_META.get(
+                    cid, {"label": cid, "short": cid, "order": 999})
+                categories.append({
+                    "id": cid,
+                    "count": 1,
+                    "label": meta["label"],
+                    "short": meta["short"],
+                    "order": meta["order"],
+                })
             else:
                 hit["count"] += 1
+        categories.sort(key=lambda c: c["order"])  # 稳定排序，按 order 升序
 
         return {
             "ok": True,
@@ -800,6 +840,93 @@ def send_message_agent(text: str):
     except Exception as e:
         _emit_stream(seq, "on_stream_error", str(e))
 
+
+# ══════════════════════════════════════════
+#  关于页 — 真实计数（B5，v4 前端轮）
+# ══════════════════════════════════════════
+
+@eel.expose
+def get_app_info() -> dict:
+    """关于页用的真实计数。全部从注册表 len() 出来，不许写死。
+
+    B5（v4 前端轮）：关于页的「71条设计规则 · 3个自研ML模型 · 5个专业审查
+    Agent」此前是前端写死的宣传行，规则库一加就失真。本端点每个计数独立
+    try/except —— 单项算不出置 None（前端回退现有文案），整体仍 ok: True；
+    最外层兜底只在身份四键等基础取值炸掉时返回 {"ok": False, "error"}。
+    """
+    try:
+        info = {
+            "ok": True,
+            "name": APP_NAME,
+            "tagline": APP_TAGLINE,
+            "version": APP_VERSION,
+            "tool_count": None,
+            "rule_count": None,
+            "ml_model_count": None,
+            "agent_count": None,
+        }
+
+        # 工具数：统一工具目录注册表（get_tools_catalog 同一口径）
+        try:
+            from src.agent.tools import ToolRegistry
+            info["tool_count"] = len(ToolRegistry.get_all())
+        except Exception as e:
+            logger.warning("get_app_info: tool_count failed: %s", e)
+
+        # 规则数：DesignRuleChecker.__init__ 按 _check_ 前缀自动注册，
+        # _rules 即全部规则；实例化一次只做方法收集，无模型加载开销
+        try:
+            from src.rules.checker import DesignRuleChecker
+            info["rule_count"] = len(DesignRuleChecker()._rules)
+        except Exception as e:
+            logger.warning("get_app_info: rule_count failed: %s", e)
+
+        # 审查 Agent 数
+        try:
+            from src.agent.review_agents import AGENT_DEFINITIONS
+            info["agent_count"] = len(AGENT_DEFINITIONS)
+        except Exception as e:
+            logger.warning("get_app_info: agent_count failed: %s", e)
+
+        # 自研 ML 模型数：口径 =「运行时推理加载点所消费的产物文件是否在场」，
+        # 只查文件存在、不实际加载（关于页计数不该拉起 torch/ONNX）。运行时
+        # 共两个推理加载点：
+        #   1) NLU 意图分类（nlu_engine._init_local_model）：BERT ONNX 主 →
+        #      char-SVC 备，同一条降级链运行时只加载其一，按 1 个组件计；
+        #   2) 元件分类（rules/base._init_component_model）：经
+        #      calibrated_first 解析 component_model.pt 的最终产物。
+        # ChangeRiskPredictor（仅训练/实验侧，未接运行时）与退役 TextCNN
+        # （intent_model.pt，代码不再加载）不计 —— 与旧文案「3个」不同是
+        # 刻意的：写死数字会失真，这里只报运行时真实可加载的组件数。
+        try:
+            from src.agent.nlu_engine import _ml_data_dir
+            data_dir = Path(_ml_data_dir())
+            ml_count = 0
+            # 意图组件：BERT 主产物在场，或 SVC 备产物（vectorizer+model）齐全
+            intent_bert = data_dir / "models" / "intent_bert" / "model.onnx"
+            intent_svc = data_dir / "models" / "intent_svc"
+            if (intent_bert.is_file()
+                    or ((intent_svc / "vectorizer.joblib").is_file()
+                        and (intent_svc / "model.joblib").is_file())):
+                ml_count += 1
+            # 元件分类组件：calibrated_first 语义（校准产物优先，否则基础产物）。
+            # 不直接 import src.ml.model_paths —— src/ml 包顶层连带拉 torch
+            # （「torch 不进 exe」红线），此处按同式内联
+            component_base = data_dir / "component_model.pt"
+            component_calibrated = component_base.with_name(
+                f"{component_base.stem}_calibrated{component_base.suffix}")
+            if (component_calibrated if component_calibrated.is_file()
+                    else component_base).is_file():
+                ml_count += 1
+            info["ml_model_count"] = ml_count
+        except Exception as e:
+            logger.warning("get_app_info: ml_model_count failed: %s", e)
+
+        return info
+    except Exception as e:
+        logger.exception("get_app_info failed")
+        return {"ok": False, "error": str(e)}
+
 # ══════════════════════════════════════════
 #  Persistence API (SQLite session store)
 # ══════════════════════════════════════════
@@ -882,7 +1009,8 @@ def db_load_messages(conv_id: str) -> dict:
         return {
             "ok": True,
             "messages": [
-                {"role": m.role, "content": m.content, "image": m.image or ""}
+                {"role": m.role, "content": m.content, "image": m.image or "",
+                 "created_at": m.created_at}
                 for m in messages
             ],
         }

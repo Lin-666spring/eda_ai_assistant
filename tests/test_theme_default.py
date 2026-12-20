@@ -44,3 +44,38 @@ def test_api_get_settings_keeps_saved_theme(monkeypatch):
     from src.api import endpoints
 
     assert endpoints.get_settings()["theme"] == "dark"
+
+
+# ── B6（v4 前端轮）：默认强调色与前端一致 ──
+
+
+def test_settings_default_accent_is_frontend_brand_blue(monkeypatch):
+    # B6：全新安装（未保存过 selected_accent）默认强调色 = 前端品牌钴蓝
+    # #2565fe（web accent-dot 默认选中项）。旧默认 #5b8def 与前端不一致，
+    # 用户首次打开设置页高亮的不是默认项。
+    import src.settings_facade as facade
+
+    monkeypatch.setattr(facade, "load_settings", lambda: {})
+    from src.api import endpoints
+
+    assert endpoints.get_settings()["accent"] == "#2565fe"
+
+
+def test_main_get_settings_default_accent_matches(monkeypatch):
+    # Eel 入口同一口径 —— facade.settings_view 是两个入口的公共取值
+    import src.settings_facade as facade
+
+    import main
+
+    monkeypatch.setattr(facade, "load_settings", lambda: {})
+    assert main.get_settings()["accent"] == "#2565fe"
+
+
+def test_settings_saved_accent_still_wins(monkeypatch):
+    # B6 只改默认值：保存过的 selected_accent 原样回读，不受影响
+    import src.settings_facade as facade
+
+    monkeypatch.setattr(facade, "load_settings", lambda: {"selected_accent": "#123456"})
+    from src.api import endpoints
+
+    assert endpoints.get_settings()["accent"] == "#123456"

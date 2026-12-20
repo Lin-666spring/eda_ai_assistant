@@ -125,9 +125,16 @@ def test_no_emptied_icon_marks():
 
     `icon = "" if ok else ""` / `{"error": ""}` 这类代码语法正确，
     但把状态指示掏空了，只能靠这种检查发现。
+
+    2026-12-20 收窄（v4 前端轮）：`view.status ? renderDataStatus(...) : ''`
+    这类真分支有内容的条件渲染是合法的『无状态就不渲染』，不该误伤。
+    只抓 docstring 点名的三种真掏空形态（py 双空条件 / 字面量空值 / 三元双空），
+    新模式是旧模式的子集 —— 旧模式下绿过的代码不会因收窄新红。
     """
     suspicious = re.compile(
-        r"""['"]\s*['"]\s*if\s|:\s*['"]\s*['"]\s*[,}]|\?\s*['"]\s*['"]\s*:"""
+        r"""['"]\s*['"]\s*if\s[^#\n]*?else\s*['"]\s*['"]"""
+        r"""|['"]?[A-Za-z_$][\w$-]*['"]?\s*:\s*['"]\s*['"]\s*[,}]"""
+        r"""|\?\s*['"]\s*['"]\s*:\s*['"]\s*['"]"""
     )
     markish = re.compile(r"icon|emoji|mark|sev|status", re.I)
     offenders: list[str] = []

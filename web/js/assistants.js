@@ -421,6 +421,30 @@ function renderQuickActions() {
   ).join('');
 }
 
+/** 空态示例问法：点一下只把指令填进输入框、**不发送** —— 用户还能改。
+ *  和 #quickActions 那种「点了就执行」的快捷操作不是一回事，所以不共用容器。
+ *  数据取 ASSISTANT_TYPES['eda-general'].quickActions：未创建助手时
+ *  #quickActions 是空的、空态下半屏也就空着，这一排保证第一屏就有东西可点。 */
+function renderEmptyPrompts() {
+  const box = document.getElementById('chatEmptyPrompts');
+  if (!box) return;
+  const type = ASSISTANT_TYPES['eda-general'];
+  const list = (type && type.quickActions) || [];
+  box.innerHTML = list.map(cmd =>
+    `<button class="qa-btn" onclick="prefillPrompt('${escapeAttr(cmd)}')">${escapeHtml(cmd)}</button>`
+  ).join('');
+}
+
+/** 把一段文字填进输入框并聚焦，光标停在末尾（不发送） */
+function prefillPrompt(text) {
+  const input = document.getElementById('chatInput');
+  if (!input || !text) return;
+  input.value = text;
+  input.focus();
+  const len = input.value.length;
+  try { input.setSelectionRange(len, len); } catch (e) {}
+}
+
 // ═══════════ New Assistant Dialog ═══════════
 
 function showNewAssistantDialog() {

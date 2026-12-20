@@ -95,17 +95,21 @@ abort2('\n\n*(已停止生成)*');
 check('abort_empty_partial_skips_persist', persisted2 === null, String(persisted2));
 
 // ── P1-22(a)：onStreamDone / onStreamError 落库绑定发起会话 ──
+// 2026-12-20 工具流重构后：收尾从逐卡 _finishToolCard/_discardToolCards 改为
+// _settleToolFlow（整组定稿+摘要）/ _failToolFlow（在途步标失败+保留整组）。
+const settleCalls = [];
 function runDone(hadTool, withBubble, convFound) {
   let persisted = null;
   const reports = [];
   const conv = { messages: [] };
   const done = new Function(
-    '_activeToolCards', '_finishToolCard', '_activeStreamBubble', '_activeStreamConvId',
+    '_settleToolFlow', '_activeStreamBubble', '_activeStreamConvId',
     'activeConvId', 'findConversation', '_persistMessage', '_streamHadToolCall',
     'showReport', '_streamTokenCount', 'disableInput', 'setStatus',
     'renderConversations', 'refreshToolCatalog',
     extract('onStreamDone') + '\nreturn onStreamDone;'
-  )([], () => {}, withBubble ? { finalize() {}, getText: () => '完整回复' } : null,
+  )((s) => settleCalls.push(s),
+    withBubble ? { finalize() {}, getText: () => '完整回复' } : null,
     'conv_A', 'conv_B',
     (id) => (convFound ? conv : null),
     (cid, role, content) => { persisted = [cid, role, content]; },
@@ -123,19 +127,24 @@ const r3 = runDone(true, false, true);
 check('done_without_bubble_no_persist_no_report', r3.persisted === null && r3.reports.length === 0, JSON.stringify(r3));
 const r4 = runDone(true, true, false);
 check('done_missing_conv_no_crash_no_persist', r4.persisted === null, JSON.stringify(r4));
+check('done_settles_tool_flow_done',
+  settleCalls.length > 0 && settleCalls[settleCalls.length - 1] === 'done',
+  JSON.stringify(settleCalls));
 
 let errPersisted = null;
 const errConv = { messages: [] };
+let flowFails = 0;
 const errDone = new Function(
-  '_activeToolCards', '_discardToolCards', '_activeStreamBubble', '_activeStreamConvId',
+  '_failToolFlow', '_activeStreamBubble', '_activeStreamConvId',
   'activeConvId', 'findConversation', '_persistMessage', '_streamTokenCount',
   'disableInput', 'setStatus', 'renderConversations',
   extract('onStreamError') + '\nreturn onStreamError;'
-)([], () => {}, { finalize() {}, getText: () => ' 流式输出中断: x' }, 'conv_A', 'conv_B',
+)(() => { flowFails++; }, { finalize() {}, getText: () => ' 流式输出中断: x' }, 'conv_A', 'conv_B',
   (id) => (id === 'conv_A' ? errConv : null),
   (cid, role, content) => { errPersisted = [cid, role, content]; },
   0, () => {}, () => {}, () => {});
 errDone('boom');
+check('error_marks_flow_failed', flowFails === 1, String(flowFails));
 check('error_persists_to_initiating_conv',
   !!errPersisted && errPersisted[0] === 'conv_A', JSON.stringify(errPersisted));
 check('error_pushes_into_conv_messages', errConv.messages.length === 1, JSON.stringify(errConv.messages));
@@ -179,17 +188,28 @@ const fails = [];
 function check(name, cond, detail) { if (!cond) fails.push(name + ': ' + detail); }
 
 // ── P1-22(c)：_discardToolCards 必须先 clearInterval 再 remove ──
+// 2026-12-20 工具流重构后语义：不再逐卡 remove（步骤是流容器的子节点），
+// 而是先停掉每步的计时器、再把整条流容器一次 remove。
 const events = [];
-const cards = [
-  { _stopTimer: () => events.push('stop1'), remove: () => events.push('remove1') },
-  { _stopTimer: () => events.push('stop2'), remove: () => events.push('remove2') },
-  { _stopTimer: null, remove: () => events.push('remove3') },  // 无计时器的卡也要能丢
+const steps = [
+  { _stopTimer: () => events.push('stop1') },
+  { _stopTimer: () => events.push('stop2') },
+  { _stopTimer: null },  // 无计时器的步也要能丢
 ];
-const discard = new Function('_activeToolCards',
-  extract('_discardToolCards') + '\nreturn _discardToolCards;')(cards);
+const flow = { remove: () => events.push('flowRemove') };
+const discard = new Function('_activeToolCards', '_activeToolFlow',
+  extract('_discardToolCards') + '\nreturn _discardToolCards;')(steps, flow);
 discard();
 check('timers_cleared_before_removal',
-  events.join(',') === 'stop1,remove1,stop2,remove2,remove3', events.join(','));
+  events.join(',') === 'stop1,stop2,flowRemove', events.join(','));
+
+// 无流容器（非流式轮次 / 已收尾）→ 不炸、纯清计时器
+const events2 = [];
+const discard2 = new Function('_activeToolCards', '_activeToolFlow',
+  extract('_discardToolCards') + '\nreturn _discardToolCards;')(
+  [{ _stopTimer: () => events2.push('stop') }], null);
+discard2();
+check('discard_without_flow_no_crash', events2.join(',') === 'stop', events2.join(','));
 
 // ── P1-26：报告 Tab 强切策略（用户在看其他面板时只加角标不强切） ──
 const policy = new Function(

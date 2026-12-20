@@ -69,7 +69,7 @@ def settings_view(mask_secrets: bool = False) -> dict:
         # 默认浅色：过去默认 "dark" 但前端只有浅色一套 CSS，会造成
         # data-theme="dark" 与真实渲染不一致（2026-09-10 修正）。
         "theme": saved.get("selected_theme", "light"),
-        "accent": saved.get("selected_accent", "#5b8def"),
+        "accent": saved.get("selected_accent", "#2565fe"),
         "font_size": saved.get("font_size", 13),
         "data_dir": str(SETTINGS_DIR),
     }

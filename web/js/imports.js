@@ -129,14 +129,16 @@ function onFileSelected(type, input) {
 
 function renderBOMTable(items) {
   const tbody = document.querySelector('#bomTable tbody');
-  tbody.innerHTML = items.map((item, i) => `
+  // 2026-12-15：去掉行号列（392px 的面板里 6 列必然截断，行号又零信息量），
+  // 并给每个可能截断的单元格补 title —— 悬停能看到完整值。行内 style 全部
+  // 移除，列宽与对齐交给 style.css 的 #bomTable 规则。
+  tbody.innerHTML = items.map((item) => `
     <tr>
-      <td style="color:var(--text-muted);text-align:right;padding-right:8px;width:28px">${i + 1}</td>
-      <td>${escapeHtml(item.reference)}</td>
-      <td>${escapeHtml(item.value)}</td>
-      <td>${escapeHtml(item.package)}</td>
-      <td>${escapeHtml(item.part_number)}</td>
-      <td style="text-align:right">${item.quantity}</td>
+      <td title="${escapeAttr(item.reference)}">${escapeHtml(item.reference)}</td>
+      <td title="${escapeAttr(item.value)}">${escapeHtml(item.value)}</td>
+      <td title="${escapeAttr(item.package)}">${escapeHtml(item.package)}</td>
+      <td title="${escapeAttr(item.part_number)}">${escapeHtml(item.part_number)}</td>
+      <td>${item.quantity}</td>
     </tr>
   `).join('');
   document.getElementById('bomEmpty').style.display = items.length ? 'none' : 'flex';

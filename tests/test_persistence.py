@@ -1,6 +1,8 @@
 """SessionStore 单元测试 — SQLite 会话持久化"""
 
+import sqlite3
 import sys
+import time
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).parent.parent
@@ -254,4 +256,172 @@ def test_app_home_defaults_to_user_dir(monkeypatch):
     from src.constants import app_home
     monkeypatch.delenv("EDA_AI_HOME", raising=False)
     assert app_home().name == ".eda_ai_assistant"
+
+
+class TestTimestamps:
+    """B1/B2（v4 前端轮）：会话/消息时间戳的写入与读取语义（毫秒级 UTC）"""
+
+    def test_new_conversation_timestamps_within_call_window(self, store):
+        """新建会话 → created_at/updated_at 都落在调用前后的毫秒区间内"""
+        store.save_assistant("a1", "eda-general", "助手", 0)
+        t0 = time.time_ns() // 1_000_000
+        store.save_conversation("c1", "a1", "对话", 0)
+        t1 = time.time_ns() // 1_000_000
+        conv = store.load_conversations("a1")[0]
+        assert t0 <= conv.created_at <= t1
+        assert t0 <= conv.updated_at <= t1
+
+    def test_save_message_bumps_updated_at_and_stamps_message(self, store):
+        """写消息 → 会话 updated_at 变大且 created_at 不变；消息自身带 created_at"""
+        store.save_assistant("a1", "eda-general", "助手", 0)
+        store.save_conversation("c1", "a1", "对话", 0)
+        created_before = store.load_conversations("a1")[0].created_at
+        time.sleep(0.01)  # 让毫秒时钟真的跨过至少 1ms
+        store.save_message("c1", "user", "你好", seq=0)
+        conv = store.load_conversations("a1")[0]
+        assert conv.updated_at > created_before  # 消息写入即会话活跃（B1 语义）
+        assert conv.created_at == created_before
+        msg = store.load_messages("c1")[0]
+        assert msg.created_at > 0  # 消息时间戳（B2）
+
+    def test_rename_keeps_created_at_bumps_updated_at(self, store):
+        """改标题（UPDATE 分支）→ created_at 不变、updated_at 变大"""
+        store.save_assistant("a1", "eda-general", "助手", 0)
+        store.save_conversation("c1", "a1", "原标题", 0)
+        conv_before = store.load_conversations("a1")[0]
+        time.sleep(0.01)
+        store.save_conversation("c1", "a1", "新标题", 0)
+        conv_after = store.load_conversations("a1")[0]
+        assert conv_after.created_at == conv_before.created_at
+        assert conv_after.updated_at > conv_before.updated_at
+
+    def test_load_all_conversations_carry_timestamps_and_message_count(self, store):
+        """load_all() 会话项带 created_at/updated_at，且 message_count 仍在"""
+        store.save_assistant("a1", "eda-general", "助手", 0)
+        store.save_conversation("c1", "a1", "对话", 0)
+        store.save_message("c1", "user", "你好", seq=0)
+        conv = store.load_all()["conversations"]["a1"][0]
+        assert isinstance(conv["created_at"], int) and conv["created_at"] > 0
+        assert isinstance(conv["updated_at"], int) and conv["updated_at"] >= conv["created_at"]
+        assert conv["message_count"] == 1
+
+
+class TestOldSchemaMigration:
+    """B1/B2 迁移：旧 schema（无任何时间列）的库 → 打开即升级 → 回填 + 读写正常"""
+
+    @staticmethod
+    def _create_old_schema_db(db_path):
+        """用裸 sqlite3 手工建旧 schema 库：conversations 只有 5 列、messages 只有 6 列"""
+        conn = sqlite3.connect(str(db_path))
+        conn.executescript("""
+            CREATE TABLE workspaces (
+                workspace_id TEXT PRIMARY KEY,
+                name         TEXT NOT NULL,
+                path         TEXT NOT NULL DEFAULT '',
+                sort_order   INTEGER DEFAULT 0
+            );
+            CREATE TABLE assistants (
+                instance_id TEXT PRIMARY KEY,
+                type_id     TEXT NOT NULL,
+                name        TEXT NOT NULL,
+                sort_order  INTEGER DEFAULT 0
+            );
+            CREATE TABLE conversations (
+                conv_id      TEXT PRIMARY KEY,
+                instance_id  TEXT NOT NULL,
+                workspace_id TEXT NOT NULL DEFAULT '',
+                title        TEXT DEFAULT '新对话',
+                sort_order   INTEGER DEFAULT 0,
+                FOREIGN KEY (instance_id) REFERENCES assistants(instance_id)
+                    ON DELETE CASCADE
+            );
+            CREATE TABLE messages (
+                id       INTEGER PRIMARY KEY AUTOINCREMENT,
+                conv_id  TEXT NOT NULL,
+                role     TEXT NOT NULL,
+                content  TEXT NOT NULL DEFAULT '',
+                image    TEXT,
+                seq      INTEGER DEFAULT 0,
+                FOREIGN KEY (conv_id) REFERENCES conversations(conv_id)
+                    ON DELETE CASCADE
+            );
+            INSERT INTO workspaces VALUES ('ws_default', '默认工作区', '', 0);
+            INSERT INTO assistants VALUES ('a1', 'eda-general', '助手', 0);
+            INSERT INTO conversations
+                VALUES ('conv_1732068000000_3', 'a1', 'ws_default', '老对话', 0);
+            INSERT INTO conversations
+                VALUES ('conv_renamed', 'a1', 'ws_default', '改过名的对话', 1);
+            INSERT INTO messages (conv_id, role, content, image, seq)
+                VALUES ('conv_1732068000000_3', 'user', '你好', NULL, 0);
+            INSERT INTO messages (conv_id, role, content, image, seq)
+                VALUES ('conv_1732068000000_3', 'assistant', '你好！', NULL, 1);
+        """)
+        conn.commit()
+        conn.close()
+
+    def test_migrate_old_db_backfills_timestamps(self, tmp_path):
+        db_path = tmp_path / "old_sessions.db"
+        self._create_old_schema_db(db_path)
+
+        store = SessionStore(db_path=db_path)  # 打开即迁移，不报错
+
+        # PRAGMA 确认三列已补齐
+        conn = sqlite3.connect(str(db_path))
+        try:
+            conv_cols = {r[1] for r in conn.execute("PRAGMA table_info(conversations)")}
+            msg_cols = {r[1] for r in conn.execute("PRAGMA table_info(messages)")}
+        finally:
+            conn.close()
+        assert {"created_at", "updated_at"} <= conv_cols
+        assert "created_at" in msg_cols
+
+        convs = {c.conv_id: c for c in store.load_conversations("a1")}
+        # created_at 从 conv_<毫秒>_<n> 的 id 解析回填
+        assert convs["conv_1732068000000_3"].created_at == 1732068000000
+        # 旧消息没有时间 → updated_at 回落到 created_at
+        assert convs["conv_1732068000000_3"].updated_at == 1732068000000
+        # id 解析不出毫秒 → 写 0（前端当「未知时间」）
+        assert convs["conv_renamed"].created_at == 0
+        assert convs["conv_renamed"].updated_at == 0
+
+        # 升级后读写正常：再写一条消息 → updated_at 变大
+        time.sleep(0.01)
+        store.save_message("conv_1732068000000_3", "user", "升级后的消息", seq=2)
+        conv = [c for c in store.load_conversations("a1")
+                if c.conv_id == "conv_1732068000000_3"][0]
+        assert conv.updated_at > 1732068000000
+
+    def test_reopening_migrated_db_is_idempotent(self, tmp_path):
+        """对已迁移库再开一次 SessionStore → 不报错，回填不重跑，时间值稳定"""
+        db_path = tmp_path / "old_idem.db"
+        self._create_old_schema_db(db_path)
+        first = SessionStore(db_path=db_path).load_conversations("a1")
+        second = SessionStore(db_path=db_path).load_conversations("a1")
+        assert [(c.conv_id, c.created_at, c.updated_at) for c in first] == \
+            [(c.conv_id, c.created_at, c.updated_at) for c in second]
+
+    def test_save_all_preserves_timestamps(self, store, tmp_path):
+        """退出保存路径（DELETE 后重插）不得把时间戳清成 0：
+        快照带时间戳就原样写回，缺了则从 id 解析"""
+        db_path = tmp_path / "snapshot.db"
+        store = SessionStore(db_path=db_path)
+        store.save_assistant("a1", "eda-general", "助手", 0)
+        store.save_conversation("conv_1732068000000_3", "a1", "对话", 0)
+        original = store.load_conversations("a1")[0]
+
+        # 快照里带 created_at/updated_at（load_all 的直通形态）→ 原样写回
+        snapshot = [{"id": "conv_1732068000000_3", "title": "对话",
+                     "created_at": original.created_at,
+                     "updated_at": original.updated_at}]
+        store.save_all([{"instanceId": "a1", "typeId": "eda-general", "name": "助手"}],
+                       {"a1": snapshot}, "a1", None)
+        restored = store.load_conversations("a1")[0]
+        assert restored.created_at == original.created_at
+        assert restored.updated_at == original.updated_at
+
+        # 快照缺时间戳（旧前端形态）→ 从 id 解析，而不是清 0
+        legacy = [{"id": "conv_1732068000000_3", "title": "对话"}]
+        store.save_all([{"instanceId": "a1", "typeId": "eda-general", "name": "助手"}],
+                       {"a1": legacy}, "a1", None)
+        assert store.load_conversations("a1")[0].created_at == 1732068000000
 

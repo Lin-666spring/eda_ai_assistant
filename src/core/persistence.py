@@ -6,8 +6,9 @@
 表结构:
     workspaces    — 工作区 (workspace_id, name, path, sort_order)
     assistants    — 助手实例 (instance_id, type_id, name, sort_order)
-    conversations — 对话 (conv_id, instance_id, workspace_id, title, sort_order)
-    messages      — 消息 (id, conv_id, role, content, image, seq)
+    conversations — 对话 (conv_id, instance_id, workspace_id, title, sort_order,
+                          created_at, updated_at)
+    messages      — 消息 (id, conv_id, role, content, image, seq, created_at)
     app_state     — 键值对 (key, value)，存当前活跃工作区/助手/对话
 
 使用方式:
@@ -18,8 +19,10 @@
 
 import json
 import logging
+import re
 import sqlite3
 import stat
+import time
 import os
 from contextlib import contextmanager
 from dataclasses import dataclass, field
@@ -38,6 +41,15 @@ DB_PATH = DB_DIR / "sessions.db"
 # 默认工作区：首跑自动创建，永远不可删除，保证「至少有一个可用的工作区」。
 DEFAULT_WORKSPACE_ID = "ws_default"
 DEFAULT_WORKSPACE_NAME = "默认工作区"
+
+
+def _now_ms() -> int:
+    """当前时间的毫秒级 UTC 时间戳（会话/消息时间戳统一从这里出）"""
+    return time.time_ns() // 1_000_000
+
+
+# 新会话 id 形如 conv_<毫秒>_<n>，迁移回填时从 id 里解析创建时间
+_CONV_TS_RE = re.compile(r"^conv_(\d{10,})_")
 
 
 # ══════════════════════════════════════════════════════
@@ -68,6 +80,9 @@ class ConversationRecord:
     workspace_id: str = DEFAULT_WORKSPACE_ID
     title: str = "新对话"
     sort_order: int = 0
+    # 毫秒级 UTC；旧库迁移回填前为 0（前端当「未知时间」）
+    created_at: int = 0
+    updated_at: int = 0
 
 
 @dataclass
@@ -77,6 +92,8 @@ class MessageRecord:
     content: str
     image: Optional[str] = None
     seq: int = 0
+    # 毫秒级 UTC；旧库历史消息回填为 0（前端不显示时间）
+    created_at: int = 0
 
 
 # ══════════════════════════════════════════════════════
@@ -150,6 +167,34 @@ class SessionStore:
                 conn.execute(
                     "ALTER TABLE conversations "
                     "ADD COLUMN workspace_id TEXT NOT NULL DEFAULT ''"
+                )
+            # 迁移旧库（B2）：messages 早期没有 created_at 列。必须先加，
+            # 下面 conversations.updated_at 的回填要读它。
+            cols = {r["name"] for r in conn.execute("PRAGMA table_info(messages)")}
+            if "created_at" not in cols:
+                conn.execute("ALTER TABLE messages ADD COLUMN created_at INTEGER DEFAULT 0")
+            # 迁移旧库（B1）：conversations 补 created_at / updated_at。
+            # 幂等保证 = 只在「首次加列」那一次执行回填，列已存在则整体跳过，
+            # 不会重复回填把用户数据的时间戳冲掉。
+            cols = {r["name"] for r in conn.execute("PRAGMA table_info(conversations)")}
+            if "created_at" not in cols:
+                conn.execute("ALTER TABLE conversations ADD COLUMN created_at INTEGER DEFAULT 0")
+                # 回填 created_at：从 conv_<毫秒>_<n> 的 id 里解析；解析不出写 0（未知时间）
+                for row in conn.execute("SELECT conv_id FROM conversations").fetchall():
+                    m = _CONV_TS_RE.match(row["conv_id"])
+                    ts = int(m.group(1)) if m else 0
+                    conn.execute(
+                        "UPDATE conversations SET created_at = ? WHERE conv_id = ?",
+                        (ts, row["conv_id"]),
+                    )
+            if "updated_at" not in cols:
+                conn.execute("ALTER TABLE conversations ADD COLUMN updated_at INTEGER DEFAULT 0")
+                # 回填 updated_at：取该会话最后一条消息的时间（旧 messages 没有
+                # 时间则值为 0），没有消息或消息也无时间 → 等于 created_at
+                conn.execute(
+                    "UPDATE conversations SET updated_at = COALESCE(NULLIF("
+                    "(SELECT m.created_at FROM messages m WHERE m.conv_id = conversations.conv_id "
+                    "ORDER BY m.seq DESC, m.id DESC LIMIT 1), 0), created_at)"
                 )
             # 首跑 / 空库：保证默认工作区存在
             row = conn.execute(
@@ -271,18 +316,22 @@ class SessionStore:
             ).fetchone()
             if existing is None:
                 ws = workspace_id or DEFAULT_WORKSPACE_ID
+                # 首次创建：created_at / updated_at 都落当前时间
+                now = _now_ms()
                 conn.execute(
                     "INSERT INTO conversations "
-                    "(conv_id, instance_id, workspace_id, title, sort_order) "
-                    "VALUES (?, ?, ?, ?, ?)",
-                    (conv_id, instance_id, ws, title, sort_order),
+                    "(conv_id, instance_id, workspace_id, title, sort_order, "
+                    "created_at, updated_at) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                    (conv_id, instance_id, ws, title, sort_order, now, now),
                 )
             else:
                 ws = workspace_id or (existing["workspace_id"] or DEFAULT_WORKSPACE_ID)
+                # 更新只顶 updated_at —— created_at 是「创建时间」，必须保持不变
                 conn.execute(
                     "UPDATE conversations SET instance_id = ?, workspace_id = ?, "
-                    "title = ?, sort_order = ? WHERE conv_id = ?",
-                    (instance_id, ws, title, sort_order, conv_id),
+                    "title = ?, sort_order = ?, updated_at = ? WHERE conv_id = ?",
+                    (instance_id, ws, title, sort_order, _now_ms(), conv_id),
                 )
             conn.commit()
         logger.debug("Conversation saved: %s → %s (%s)", title, instance_id, ws)
@@ -297,8 +346,8 @@ class SessionStore:
     def load_conversations(self, instance_id: str | None = None,
                            workspace_id: str | None = None) -> list[ConversationRecord]:
         """加载对话列表，可选按实例 / 工作区过滤"""
-        sql = ("SELECT conv_id, instance_id, workspace_id, title, sort_order "
-               "FROM conversations")
+        sql = ("SELECT conv_id, instance_id, workspace_id, title, sort_order, "
+               "created_at, updated_at FROM conversations")
         clauses, params = [], []
         if instance_id:
             clauses.append("instance_id = ?")
@@ -319,10 +368,17 @@ class SessionStore:
                      image: str | None = None, seq: int = 0):
         """追加一条消息"""
         with self._connect() as conn:
+            now = _now_ms()
             conn.execute(
-                "INSERT INTO messages (conv_id, role, content, image, seq) "
-                "VALUES (?, ?, ?, ?, ?)",
-                (conv_id, role, content, image, seq),
+                "INSERT INTO messages (conv_id, role, content, image, seq, created_at) "
+                "VALUES (?, ?, ?, ?, ?, ?)",
+                (conv_id, role, content, image, seq, now),
+            )
+            # 消息写入即会话活跃：同一事务里把会话 updated_at 顶上去，
+            # 这是前端「最近更新」排序的语义
+            conn.execute(
+                "UPDATE conversations SET updated_at = ? WHERE conv_id = ?",
+                (now, conv_id),
             )
             conn.commit()
 
@@ -330,7 +386,7 @@ class SessionStore:
         """加载指定对话的全部消息，按 seq 排序"""
         with self._connect() as conn:
             rows = conn.execute(
-                "SELECT conv_id, role, content, image, seq "
+                "SELECT conv_id, role, content, image, seq, created_at "
                 "FROM messages WHERE conv_id = ? ORDER BY seq",
                 (conv_id,),
             ).fetchall()
@@ -400,6 +456,7 @@ class SessionStore:
             # 在消息按需加载（load_messages）之前就有数可显，不再恒为 0。
             c_rows = conn.execute(
                 "SELECT c.conv_id, c.instance_id, c.workspace_id, c.title, c.sort_order, "
+                "c.created_at, c.updated_at, "
                 "(SELECT COUNT(*) FROM messages m WHERE m.conv_id = c.conv_id) AS message_count "
                 "FROM conversations c ORDER BY c.sort_order"
             ).fetchall()
@@ -459,13 +516,26 @@ class SessionStore:
 
             for instance_id, convs in conversations.items():
                 for i, c in enumerate(convs):
+                    # 保时间戳：快照里带 created_at/updated_at 就原样写回；缺了则
+                    # 从 conv_<毫秒>_<n> 的 id 解析，再不行两个都取当前时间。
+                    # 否则一次退出保存（DELETE 后重插）会把所有时间戳清成 0。
+                    created = int(c.get("created_at") or 0)
+                    updated = int(c.get("updated_at") or 0)
+                    if not created or not updated:
+                        m = _CONV_TS_RE.match(c["id"])
+                        parsed = int(m.group(1)) if m else 0
+                        if not created:
+                            created = parsed or _now_ms()
+                        if not updated:
+                            updated = created
                     conn.execute(
                         "INSERT INTO conversations "
-                        "(conv_id, instance_id, workspace_id, title, sort_order) "
-                        "VALUES (?, ?, ?, ?, ?)",
+                        "(conv_id, instance_id, workspace_id, title, sort_order, "
+                        "created_at, updated_at) "
+                        "VALUES (?, ?, ?, ?, ?, ?, ?)",
                         (c["id"], instance_id,
                          c.get("workspaceId") or DEFAULT_WORKSPACE_ID,
-                         c.get("title", "新对话"), i),
+                         c.get("title", "新对话"), i, created, updated),
                     )
 
             if active_workspace:

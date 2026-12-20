@@ -221,8 +221,7 @@ async function sendChat() {
  *  不受影响（它们没有 cancel 概念，等结果即可）。 */
 async function stopGeneration() {
   try { await eel.cancel_stream()(); } catch (e) { /* 后端不在也不影响前端收尾 */ }
-  _activeToolCards.forEach(c => _finishToolCard(c));
-  _activeToolCards = [];
+  _settleToolFlow('stopped');
   if (_activeStreamBubble) {
     const text = _activeStreamBubble.getText() + '\n\n*(已停止生成)*';
     _activeStreamBubble.finalize(text);
@@ -263,20 +262,37 @@ async function generateHTMLBOM() {
 
 // ═══════════ Bubbles ═══════════
 
-function appendBubble(type, text) {
+/** 气泡时间戳。ts 语义：
+ *    undefined → 本次运行刚产生的消息，取当前时间；
+ *    0         → 后端旧库回填的「未知时间」，不显示（不伪造「现在」）；
+ *    毫秒时间戳 → 历史消息的真实时间；跨天的补上日期，否则只显示时刻。
+ *  返回空串时调用方不要再拼 `.bubble-time` 节点。 */
+function _bubbleTimeHtml(ts) {
+  const ms = typeof ts === 'number' ? ts : Date.now();
+  if (!ms) return '';
+  const d = new Date(ms);
+  const now = new Date();
+  const hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  const sameDay = d.getFullYear() === now.getFullYear()
+    && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+  const label = sameDay ? hm : (d.getMonth() + 1) + '/' + d.getDate() + ' ' + hm;
+  return `<div class="bubble-time">${label}</div>`;
+}
+
+function appendBubble(type, text, ts) {
   if (type === 'user') showEmptyState(false);
   const row = document.createElement('div');
   row.className = `msg-row ${type}`;
   const bubble = document.createElement('div');
   bubble.className = type === 'system' ? 'bubble bubble-system' : `bubble bubble-${type}`;
-  const time = new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+  const time = _bubbleTimeHtml(ts);
 
   if (type === 'ai' && typeof marked !== 'undefined') {
     // AI responses: render Markdown
-    bubble.innerHTML = renderMarkdown(text) + `<div class="bubble-time">${time}</div>`;
+    bubble.innerHTML = renderMarkdown(text) + time;
   } else {
     // User / system messages: plain text (safe)
-    bubble.innerHTML = escapeHtml(text) + `<div class="bubble-time">${time}</div>`;
+    bubble.innerHTML = escapeHtml(text) + time;
   }
 
   row.appendChild(bubble);
@@ -340,7 +356,7 @@ function renderMarkdown(text) {
     });
 }
 
-function appendBubbleWithImage(type, text, imageDataUrl) {
+function appendBubbleWithImage(type, text, imageDataUrl, ts) {
   showEmptyState(false);
   const row = document.createElement('div');
   row.className = `msg-row ${type}`;
@@ -348,9 +364,8 @@ function appendBubbleWithImage(type, text, imageDataUrl) {
   bubble.className = `bubble bubble-${type}`;
   const img = document.createElement('img');
   img.src = imageDataUrl;
-  const time = new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
   bubble.appendChild(img);
-  bubble.innerHTML += escapeHtml(text) + `<div class="bubble-time">${time}</div>`;
+  bubble.innerHTML += escapeHtml(text) + _bubbleTimeHtml(ts);
   row.appendChild(bubble);
   document.getElementById('chatMessages').appendChild(row);
   scrollChat();
@@ -397,7 +412,7 @@ function _abortActiveStream(note) {
  *  Returns { updateToken(token), finalize(fullText), setStatus(text), element } */
 function createStreamingBubble() {
   showEmptyState(false);
-  // Clear leftover tool-call cards from a previous turn
+  // Clear leftover tool flow from a previous turn
   // P1-22(c)（验收 2026-10-24）：先停计时器再移除（只 remove 泄漏 setInterval）
   _discardToolCards();
   // P1-22(a)：记录发起会话；P1-26：新一轮流的工具成果标记复位

@@ -52,8 +52,9 @@ async function loadPersistedState() {
     name: a.name,
   }));
   // 注意：归一化：SessionStore.load_all() 返回的会话记录字段是
-  //    {conv_id, workspace_id, title, sort_order}（没有 id / messages），
-  //    直接用会导致 switchConversation() 里 `conv.messages.length` 抛 undefined。
+  //    {conv_id, workspace_id, title, sort_order, created_at, updated_at}
+  //    （没有 id / messages），直接用会导致 switchConversation() 里
+  //    `conv.messages.length` 抛 undefined。
   conversations = {};
   saved.forEach(a => {
     conversations[a.instance_id] = (savedConvs[a.instance_id] || []).map(c => ({
@@ -63,6 +64,12 @@ async function loadPersistedState() {
       messages: [],
       // load_all 不带消息正文，但带条数：列表徽标不用再对历史会话恒显 0
       messageCount: c.message_count || 0,
+      // 后端 B1（2026-12-20）：conversations 表补了时间戳，毫秒级 UTC。
+      // 旧库迁移回填前为 0 —— _convTime 会再回落到从 id 解析。
+      // 注意与 _persistMessage 写的内存 updatedAt 同名：内存值更新鲜，
+      // _convTime 优先取它。
+      createdAt: c.created_at || 0,
+      updatedAt: c.updated_at || 0,
       _loaded: false,
     }));
   });
@@ -122,6 +129,13 @@ function _persistDeleteConversation(convId) {
 }
 
 function _persistMessage(convId, role, content, image) {
+  // 侧栏按时间分段靠这个时间戳。所有消息写入（流式/非流式/图片/停止/中断）都走
+  // 本函数，所以单点记录即可覆盖全部路径。
+  // 后端 B1（2026-12-20）起 messages 落库时会同事务把 conversations.updated_at
+  // 顶上去，所以刷新/重启后时间不再丢；这里写的内存值仍然保留 —— 它比等后端
+  // 落库再读回来快一个来回，侧栏排序要立刻生效。
+  const conv = findConversation(convId);
+  if (conv) conv.updatedAt = Date.now();
   try { eel.db_save_message(convId, role, content, image || '')(); } catch(e) {}
 }
 

@@ -70,6 +70,9 @@ async function switchConversation(convId) {
           role: m.role,
           content: m.content,
           image: m.image || undefined,
+          // 后端 B2（2026-12-20）：messages 表补了 created_at（毫秒 UTC）。
+          // 旧库历史消息回填为 0 → appendBubble 不显示时间，而不是伪造「现在」。
+          createdAt: m.created_at || 0,
         }));
       }
     } catch (e) {}
@@ -87,8 +90,8 @@ async function switchConversation(convId) {
   const msgs = (conv && conv.messages) || [];
   if (msgs.length > 0) {
     msgs.forEach(m => {
-      if (m.image) appendBubbleWithImage(m.role, m.content, m.image);
-      else appendBubble(m.role, m.content);
+      if (m.image) appendBubbleWithImage(m.role, m.content, m.image, m.createdAt);
+      else appendBubble(m.role, m.content, m.createdAt);
     });
   } else {
     showEmptyState(true);
@@ -143,6 +146,88 @@ function getActiveConversation() {
   return findConversation(activeConvId);
 }
 
+// ── 时间：会话分段与相对时间 ──
+//
+// 取数优先级（后端 B1 已于 2026-12-20 补上时间戳）：
+//   1. c.updatedAt —— 本次运行内 _persistMessage 写的内存值，最新鲜；
+//   2. c.updated_at / c.updatedAt —— 后端 conversations.updated_at，
+//      loadPersistedState 归一化时已映射成 updatedAt；
+//   3. 从 id 解析创建时间 —— 新建会话的 id 形如 conv_<毫秒>_<n>，
+//      兜住「后端有会话但时间戳为 0」的旧库迁移数据；
+//   4. 都没有 → 0，归入「更早」，行内不显示时间。
+
+function _convTime(c) {
+  if (c.updatedAt) return c.updatedAt;
+  if (c.updated_at) return c.updated_at;
+  const m = /^conv_(\d{10,})_/.exec(c.id || '');
+  return m ? Number(m[1]) : 0;
+}
+
+function _convBucket(ts) {
+  if (!ts) return '更早';
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const day = 86400000;
+  if (ts >= today) return '今天';
+  if (ts >= today - day) return '昨天';
+  if (ts >= today - 7 * day) return '本周';
+  return '更早';
+}
+
+function _fmtRelTime(ts) {
+  if (!ts) return '';
+  const d = new Date(ts);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const day = 86400000;
+  // 今天与昨天都显示具体时刻 —— 分段标题已经说了「昨天」，行里再写一遍是重复
+  if (ts >= today - day) {
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  if (ts >= today - 7 * day) return Math.floor((today - ts) / day) + 1 + ' 天前';
+  return (d.getMonth() + 1) + '/' + d.getDate();
+}
+
+// ── 会话搜索 ──
+let _convQuery = '';
+
+function setConvQuery(q) {
+  _convQuery = q || '';
+  renderConversations();
+}
+
+function toggleConvSearch() {
+  const box = document.getElementById('convSearchBox');
+  const input = document.getElementById('convSearchInput');
+  if (!box) return;
+  if (box.hasAttribute('hidden')) {
+    box.removeAttribute('hidden');
+    if (input) input.focus();
+  } else {
+    box.setAttribute('hidden', '');
+    if (input) input.value = '';
+    setConvQuery('');
+  }
+}
+
+function _renderConvItem(c) {
+  // 未加载过消息的历史会话用后端给的条数，别一律显示 0
+  const n = (c.messages || []).length || c.messageCount || 0;
+  const ts = _convTime(c);
+  // 状态点：正在流式生成的会话用强调色脉冲，其余为空心点
+  const running = c.id === activeConvId && !!_activeStreamBubble;
+  return `
+    <div class="session-item ${c.id === activeConvId ? 'active' : ''} ${running ? 'is-running' : ''}"
+         onclick="switchConversation('${c.id}')" title="${escapeAttr(c.title)}（${n} 条消息）">
+      <i class="session-item-dot"></i>
+      <span class="session-item-name">${escapeHtml(c.title)}</span>
+      <span class="session-item-time">${_fmtRelTime(ts)}</span>
+      <button class="session-item-del" onclick="deleteConversation('${c.id}', event)" title="删除会话">
+        <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="3" x2="13" y2="13"/><line x1="13" y1="3" x2="3" y2="13"/></svg>
+      </button>
+    </div>`;
+}
+
 function renderConversations() {
   updateSessionBar();
   const container = document.getElementById('conversationList');
@@ -150,29 +235,42 @@ function renderConversations() {
   if (!container) return;
   if (!currentAssistantInstance) {
     if (countEl) countEl.textContent = '';
-    container.innerHTML = '<div class="session-empty">请先新建助手</div>';
+    // 空态必须带行动点：原来只有一行灰字「请先新建助手」，而真正的入口是侧栏
+    // 底部那个「未创建助手」下拉 —— 它长得不像「新建」，用户找不到下一步。
+    // 按钮用 .sb-nav-item（列表项样式），不用实心强调色：侧栏是导航区，
+    // 主行动点在对话区。
+    container.innerHTML = `
+      <div class="session-empty">
+        <div class="session-empty-title">还没有助手实例</div>
+        <div class="session-empty-hint">助手决定这段对话能用哪些能力</div>
+        <button class="sb-nav-item session-empty-action" onclick="showNewAssistantDialog()">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><line x1="8" y1="3" x2="8" y2="13"/><line x1="3" y1="8" x2="13" y2="8"/></svg>
+          <span>新建助手</span>
+        </button>
+      </div>`;
     return;
   }
   // 左侧栏只显示「当前工作区」下的对话 —— 工作区隔离的核心
-  const convs = getWorkspaceConversations();
-  if (countEl) countEl.textContent = convs.length ? String(convs.length) : '';
+  const all = getWorkspaceConversations();
+  const q = _convQuery.trim().toLowerCase();
+  const convs = q ? all.filter(c => (c.title || '').toLowerCase().includes(q)) : all;
+  if (countEl) countEl.textContent = all.length ? String(all.length) : '';
   if (convs.length === 0) {
-    container.innerHTML = '<div class="session-empty">暂无历史会话<br>点击上方「新建对话」开始</div>';
+    container.innerHTML = q
+      ? '<div class="session-empty">没有匹配的会话</div>'
+      : '<div class="session-empty">暂无历史会话<br>点击上方「新建对话」开始</div>';
     return;
   }
-  container.innerHTML = convs.map(c => {
-    // 未加载过消息的历史会话用后端给的条数，别一律显示 0
-    const n = (c.messages || []).length || c.messageCount || 0;
-    return `
-    <div class="session-item ${c.id === activeConvId ? 'active' : ''}"
-         onclick="switchConversation('${c.id}')" title="${escapeAttr(c.title)}">
-      <svg class="session-item-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h9A1.5 1.5 0 0 1 14 4.5v5A1.5 1.5 0 0 1 12.5 11H6l-3 2.5V11h-.5A1.5 1.5 0 0 1 2 9.5z"/></svg>
-      <span class="session-item-name">${escapeHtml(c.title)}</span>
-      <span class="session-item-count">${n}</span>
-      <button class="session-item-del" onclick="deleteConversation('${c.id}', event)" title="删除会话">
-        <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="3" x2="13" y2="13"/><line x1="13" y1="3" x2="3" y2="13"/></svg>
-      </button>
-    </div>`;
-  }).join('');
+
+  // 按时间倒序，再按 今天 / 昨天 / 本周 / 更早 分段（ZCode 的「最近更新」视图）
+  const sorted = convs.slice().sort((a, b) => _convTime(b) - _convTime(a));
+  let html = '';
+  ['今天', '昨天', '本周', '更早'].forEach(bucket => {
+    const items = sorted.filter(c => _convBucket(_convTime(c)) === bucket);
+    if (!items.length) return;
+    html += `<div class="sb-conv-group"><span>${bucket}</span></div>`;
+    html += items.map(_renderConvItem).join('');
+  });
+  container.innerHTML = html;
 }
 

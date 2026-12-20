@@ -22,7 +22,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from src.agent.tools import ToolRegistry  # noqa: E402
+from src.agent.tools import ToolDef, ToolRegistry  # noqa: E402
 
 # P1-6 阶段C 后 app.js 拆为 web/js/*.js 多模块；静态断言改对模块拼接源做
 # （各模块按序拼接 ≡ 原 app.js，块级正则的匹配结果不变）。
@@ -78,11 +78,17 @@ class TestToolsCatalog:
         assert cat["ready_count"] == sum(1 for t in cat["tools"] if t["ready"])
 
     def test_data_dependent_tools_blocked_without_bom(self, main_mod):
-        """没有 BOM 时，requires_data 的能力必须被标成不可用并给出原因。"""
-        main_mod.get_controller().context.bom_items = []
+        """空数据时，声明了数据依赖（requires_data 或 requires）的能力
+        必须被标成不可用并给出原因。"""
+        ctx = main_mod.get_controller().context
+        ctx.bom_items = []
+        ctx.pcb_data = None
+        ctx.positions = {}
         blocked = [t for t in main_mod.get_tools_catalog()["tools"] if not t["ready"]]
-        assert blocked, "空 BOM 下应当有需要数据的能力被拦住"
-        assert all(t["requires_data"] for t in blocked)
+        assert blocked, "空数据下应当有需要数据的能力被拦住"
+        # B4 后 pcb_status 等工具按 requires("pcb") 被拦而 requires_data=False，
+        # 因此这里断言「有声明的依赖」而非「requires_data 为真」
+        assert all(t["requires_data"] or t["requires"] for t in blocked)
 
     def test_no_bom_dependent_tool_is_ever_ready_without_data(self, main_mod):
         main_mod.get_controller().context.bom_items = []
@@ -202,3 +208,105 @@ class TestFrontendStaysInSync:
         available = set(re.findall(r"'([^']+)':\s*'<svg", icons_block))
         missing = {k: v for k, v in _icons_map(app_js).items() if v not in available}
         assert not missing, f"TOOL_ICONS 指向了 ICONS 里没有的 emoji: {missing}"
+
+
+# ══════════════════════════════════════════════════════
+#  3. B3 分类元数据 + B4 不可用原因细化
+# ══════════════════════════════════════════════════════
+
+
+@pytest.fixture()
+def clean_ctx(main_mod):
+    """把 controller 上下文固定到全空数据态，测完恢复原值（不污染其他用例）。"""
+    ctx = main_mod.get_controller().context
+    saved = (ctx.bom_items, ctx.pcb_data, ctx.positions)
+    ctx.bom_items, ctx.pcb_data, ctx.positions = [], None, {}
+    yield ctx
+    ctx.bom_items, ctx.pcb_data, ctx.positions = saved
+
+
+class TestCategoryMeta:
+    """B3：分类的显示名/短名/排序以后端 TOOL_CATEGORY_META 为 SSOT。"""
+
+    def test_categories_have_meta_and_sorted(self, main_mod):
+        cats = main_mod.get_tools_catalog()["categories"]
+        assert cats, "目录里应当有分类"
+        for c in cats:
+            assert {"id", "count", "label", "short", "order"} <= set(c), c
+        orders = [c["order"] for c in cats]
+        assert orders == sorted(orders), "categories 必须按 order 升序"
+
+    def test_unknown_category_falls_back(self, main_mod, monkeypatch):
+        """分类不在 TOOL_CATEGORY_META 里的脏数据 → 端点不报错，返回兜底值。"""
+        fake = ToolDef(
+            name="fake_tool", label="假工具", description="分类未登记的假工具",
+            keywords=("假工具",), intent="LOCAL_ONLY", handler="_noop",
+            params_schema={"properties": {}, "required": []},
+            category="mystery",
+        )
+        monkeypatch.setattr(
+            ToolRegistry, "_tools", list(ToolRegistry._tools) + [fake])
+        cat = main_mod.get_tools_catalog()
+        assert cat["ok"] is True
+        hit = next(c for c in cat["categories"] if c["id"] == "mystery")
+        assert hit["label"] == hit["short"] == "mystery"
+        assert hit["order"] == 999
+        assert hit["count"] == 1
+
+
+class TestToolReadiness:
+    """B4：ready/blocked_reason 按 requires 声明的数据类型判定，
+    不再是一刀切的「需先导入 BOM」。"""
+
+    def _catalog_by_name(self, main_mod) -> dict:
+        return {t["name"]: t for t in main_mod.get_tools_catalog()["tools"]}
+
+    def test_bom_only_blocks_pcb_tool(self, main_mod, clean_ctx):
+        clean_ctx.bom_items = [{"ref": "R1"}]  # 只导 BOM
+        d = self._catalog_by_name(main_mod)
+        check = d["check_rule"]
+        assert check["requires"] == ["pcb"]
+        assert check["ready"] is False
+        assert check["blocked_reason"] == "需先导入 PCB 工程文件"
+        merge = d["merge_bom"]
+        assert merge["requires"] == ["bom"]
+        assert merge["ready"] is True
+        assert merge["blocked_reason"] == ""
+
+    def test_pcb_loaded_unblocks_pcb_tool(self, main_mod, clean_ctx):
+        clean_ctx.pcb_data = object()  # 只判 is not None；目录构建不会真跑 handler
+        d = self._catalog_by_name(main_mod)
+        check = d["check_rule"]
+        assert check["ready"] is True
+        assert check["blocked_reason"] == ""
+
+    def test_pcb_without_bom_blocks_bom_tool(self, main_mod, clean_ctx):
+        clean_ctx.pcb_data = object()  # 只导 PCB、没导 BOM
+        d = self._catalog_by_name(main_mod)
+        merge = d["merge_bom"]
+        assert merge["requires_data"] is True  # 兼容键保持原样
+        assert merge["ready"] is False  # 修复前会误判 True
+        assert merge["blocked_reason"] == "需先导入 BOM"
+
+    def test_requires_empty_tool_ready_without_data(self, main_mod, clean_ctx):
+        d = self._catalog_by_name(main_mod)
+        calc = d["calc_trace_width"]
+        assert calc["requires"] == []
+        assert calc["ready"] is True  # 完全无数据也可用
+
+    def test_tool_dict_keeps_old_keys_plus_requires(self, main_mod):
+        old_keys = {"name", "label", "description", "category", "requires_data",
+                    "ready", "blocked_reason", "needs_input", "params",
+                    "prompt_prefix", "keywords"}
+        for t in main_mod.get_tools_catalog()["tools"]:
+            missing = old_keys - set(t)
+            assert not missing, f"{t['name']} 缺旧键: {missing}"
+            assert "requires" in t, t["name"]
+            assert isinstance(t["requires"], list)
+
+    def test_blocked_reason_exact_wording(self, main_mod):
+        """单缺文案与 v4 文档 B4 逐字一致：纯中文项（坐标文件）不加空格。"""
+        assert main_mod._blocked_data_reason(["bom"]) == "需先导入 BOM"
+        assert main_mod._blocked_data_reason(["pcb"]) == "需先导入 PCB 工程文件"
+        assert main_mod._blocked_data_reason(["pos"]) == "需先导入坐标文件"
+        assert main_mod._blocked_data_reason(["bom", "pcb"]) == "需先导入 BOM 和 PCB 工程文件"

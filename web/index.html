@@ -60,7 +60,14 @@
 <!-- ═══════════ Left Sidebar: 工作区 + 对话 ═══════════ -->
 <aside id="sidebar">
   <div class="sb-brand">
-    <span class="topbar-logo">TW</span>
+    <span class="topbar-logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 7v18"/><path d="M9 7h8"/><path d="M9 16h6"/><path d="M9 25h8"/>
+        <circle cx="21" cy="7" r="2.2" fill="currentColor" stroke="none"/>
+        <circle cx="18.6" cy="16" r="2.2" fill="currentColor" stroke="none"/>
+        <circle cx="21" cy="25" r="2.2" fill="currentColor" stroke="none"/>
+      </svg>
+    </span>
     <span class="sb-brand-name">TraceWise</span>
   </div>
 
@@ -83,17 +90,32 @@
     </div>
   </div>
 
-  <button class="sb-new-chat" id="newChatBtn" onclick="newConversation()">
-    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="8" y1="3" x2="8" y2="13"/><line x1="3" y1="8" x2="13" y2="8"/></svg>
-    <span>新建对话</span>
-  </button>
+  <!-- 一级入口：WorkBuddy / ZCode 都是「列表项」而不是实心大按钮。
+       新建对话是导航动作，对话界面的主行动点是「发送」—— 这里不需要抢焦点，
+       侧栏整列保持安静。 -->
+  <nav class="sb-nav">
+    <button class="sb-nav-item" id="newChatBtn" onclick="newConversation()">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="8" y1="3" x2="8" y2="13"/><line x1="3" y1="8" x2="13" y2="8"/></svg>
+      <span>新建对话</span>
+    </button>
+    <button class="sb-nav-item" id="convSearchBtn" onclick="toggleConvSearch()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <span>搜索会话</span>
+    </button>
+  </nav>
 
   <div class="sb-section-head">
     <span>对话</span>
     <span class="sb-conv-count" id="conversationCount"></span>
   </div>
+  <div class="sb-search" id="convSearchBox" hidden>
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+    <input id="convSearchInput" type="text" placeholder="按标题筛选" oninput="setConvQuery(this.value)">
+  </div>
   <div class="sb-conv-list" id="conversationList"></div>
 
+  <!-- 侧栏底部只放助手实例切换器。设置入口统一在顶栏（此前侧栏与顶栏
+       各有一个齿轮，用户不知道该点哪个）。 -->
   <div class="sb-foot">
     <div class="sb-assistant-wrap" id="assistantWrap">
       <button class="sb-assistant" id="assistantChip" onclick="toggleAssistantMenu(event)" title="切换助手实例">
@@ -112,23 +134,39 @@
         <div class="sb-asst-list" id="assistantList"></div>
       </div>
     </div>
-    <button class="header-icon-btn" onclick="toggleSettings()" title="设置">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-    </button>
   </div>
 </aside>
 
 <!-- ═══════════ Main Column ═══════════ -->
 <div id="mainCol">
-<!-- ═══════════ TopBar: 模式入口 + 窗口控制 ═══════════ -->
+<!-- ═══════════ TopBar ═══════════
+     分三组：品牌（仅伴生模式显示，侧栏已有）/ 主任务导航 / 工具与窗口控制。
+     「配置管理」从主导航移到右侧工具组 —— 它是设置性质的页面，不该和
+     BOM 分析、报告中心平级。 -->
 <header id="topBar">
-  <nav class="topbar-nav">
+  <div class="topbar-brand">
+    <span class="topbar-logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 7v18"/><path d="M9 7h8"/><path d="M9 16h6"/><path d="M9 25h8"/>
+        <circle cx="21" cy="7" r="2.2" fill="currentColor" stroke="none"/>
+        <circle cx="18.6" cy="16" r="2.2" fill="currentColor" stroke="none"/>
+        <circle cx="21" cy="25" r="2.2" fill="currentColor" stroke="none"/>
+      </svg>
+    </span>
+    <span class="topbar-title">TraceWise</span>
+  </div>
+
+  <nav class="topbar-nav" aria-label="主任务">
     <button class="nav-item" data-view="bom" onclick="switchView('bom')">BOM 分析</button>
     <button class="nav-item" data-view="review" onclick="switchView('review')">设计审查</button>
-    <button class="nav-item" data-view="tools" onclick="switchView('tools')">工具箱</button>
     <button class="nav-item" data-view="report" onclick="switchView('report')">报告中心</button>
-    <button class="nav-item" data-view="config" onclick="switchView('config')">配置管理</button>
   </nav>
+
+  <button class="nav-item nav-item--hub" data-view="tools" onclick="switchView('tools')" title="全部系统能力">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    工具箱
+  </button>
+
   <div class="topbar-right">
     <!-- LLM 配置状态徽标：已配置显示模型名，未配置显示警示（点击进设置）。
          updateLLMStatus 的展示挂点（2026-10-10 前端批，此前该函数未定义）。 -->
@@ -138,18 +176,31 @@
       <span class="status-spinner"></span>
       <span id="statusPillText" class="status-pill-text"></span>
     </div>
-    <button class="header-icon-btn" id="modeToggleBtn" onclick="toggleWindowMode()" title="切换伴生模式">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
-    </button>
+
+    <span class="topbar-sep" aria-hidden="true"></span>
+
     <button id="agentToggle" class="agent-toggle" onclick="toggleAgentMode()" title="Agent 模式 — LLM 自主规划调用工具">
       <span class="agent-toggle-dot"></span>
       <span class="agent-toggle-label">Agent</span>
     </button>
-    <button class="header-icon-btn" id="settingsBtn" onclick="toggleSettings()" title="设置">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    <!-- 右侧图标按语义分两组：视图类（伴生模式 / 任务面板）｜设置类（配置管理 / 设置）。
+         原先 4 个无标签图标连排，其中「配置管理」（滑杆）和「设置」（齿轮）都是
+         设置语义、16px 下分不清，中间还夹着面板开关。分组后各带一条竖分隔。
+         四个按钮都保留 title 悬停提示。 -->
+    <button class="header-icon-btn" id="modeToggleBtn" onclick="toggleWindowMode()" title="切换伴生模式">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
     </button>
     <button class="header-icon-btn" id="panelToggleTop" onclick="toggleRightPanel()" title="展开/折叠任务面板">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="15" y1="4" x2="15" y2="20"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="15" y1="4" x2="15" y2="20"/></svg>
+    </button>
+
+    <span class="topbar-sep" aria-hidden="true"></span>
+
+    <button class="header-icon-btn nav-item nav-item--util" data-view="config" onclick="switchView('config')" title="配置管理">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="var(--bg-main)"/><circle cx="15" cy="12" r="2" fill="var(--bg-main)"/><circle cx="10" cy="18" r="2" fill="var(--bg-main)"/></svg>
+    </button>
+    <button class="header-icon-btn" id="settingsBtn" onclick="toggleSettings()" title="设置">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
     </button>
   </div>
   <!-- 顶部不确定进度条：有任何后端任务在跑时滑动 -->
@@ -164,7 +215,7 @@
   <div id="subPage" class="hidden">
     <div class="subpage-bar">
       <button class="subpage-back" onclick="closeSubPage()">
-        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="10,3 5,8 10,13"/></svg>
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="10,3 5,8 10,13"/></svg>
         返回对话
       </button>
       <span class="subpage-crumb" id="subpageCrumb"></span>
@@ -178,15 +229,38 @@
     <!-- 空态背景粒子画布：tools.js 清屏时按 id 保留（见其白名单注释） -->
     <canvas id="chatEmptyParticles" class="particle-field" aria-hidden="true"></canvas>
     <div id="chatEmpty">
-      <div class="chat-empty-icon">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 20h8M12 18v2"/></svg>
+      <!-- 空态插画：一块简化 PCB（板框 + 芯片 + 45° 走线 + 焊盘 + 过孔）。
+           取代原来的通用「显示器」图标 —— 主界面第一眼就该说清这是硬件工具。 -->
+      <div class="chat-empty-icon" aria-hidden="true">
+        <svg viewBox="0 0 132 96" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="8" width="124" height="80" rx="6"/>
+          <rect x="50" y="34" width="32" height="28" rx="3" fill="currentColor" fill-opacity=".07"/>
+          <rect x="57" y="41" width="18" height="14" rx="1.5" stroke="var(--accent)" stroke-width="1.4"/>
+          <path d="M50 42H34l-10 10v14"/>
+          <path d="M50 54H30l-8-8V28"/>
+          <path d="M82 42h16l10-10V20"/>
+          <path d="M82 54h18l8 8v16"/>
+          <path d="M66 34V22l-8-8H44"/>
+          <path d="M66 62v12l8 8h14"/>
+          <circle cx="24" cy="66" r="3" fill="currentColor"/>
+          <circle cx="22" cy="28" r="3" fill="currentColor"/>
+          <circle cx="108" cy="20" r="3" fill="currentColor"/>
+          <circle cx="108" cy="78" r="3" fill="currentColor"/>
+          <circle cx="44" cy="14" r="2.6"/>
+          <circle cx="88" cy="82" r="2.6"/>
+        </svg>
       </div>
       <div class="chat-empty-title">开始你的 <span class="accent-text">EDA</span> 审查</div>
-      <div class="chat-empty-desc">输入指令，或从功能卡片选择一项开始</div>
+      <div class="chat-empty-desc">导入 BOM 或工程文件，或直接输入审查指令</div>
       <div class="chat-empty-chips">
         <button class="qa-btn" onclick="startDemo()">一键演示</button>
         <button class="qa-btn" onclick="document.getElementById('bomFileInput').click()">导入 BOM</button>
       </div>
+      <!-- 示例问法：点一下只填进输入框、不发送（和上面两个「直接执行」的按钮不是一回事）。
+           内容由 renderEmptyPrompts() 从 ASSISTANT_TYPES['eda-general'].quickActions 生成，
+           未创建助手时 #quickActions 是空的，这一排保证第一屏就有东西可点。 -->
+      <div class="chat-empty-prompts-label">或者直接问</div>
+      <div class="chat-empty-prompts" id="chatEmptyPrompts"></div>
     </div>
   </div>
 
@@ -206,16 +280,19 @@
       <input type="file" id="imageFileInput" accept="image/*" style="display:none" onchange="onImageFileSelected(this)">
       <input type="file" id="anyFileInput" accept=".csv,.xlsx,.xls,.json,.epro,.epro2,image/*" style="display:none" onchange="onAnyFileSelected(this)">
       <button class="img-btn" onclick="document.getElementById('anyFileInput').click()" title="导入文件 — 自动识别 BOM / 坐标 / PCB 工程 / 图片">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
       </button>
-      <textarea id="chatInput" placeholder="输入审查指令或问题... (Enter 发送, Shift+Enter 换行)" rows="1" autofocus></textarea>
+      <textarea id="chatInput" placeholder="输入审查指令或问题…" rows="1" autofocus></textarea>
       <button id="stopBtn" class="img-btn" onclick="stopGeneration()" title="停止生成" style="display:none">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="3" width="10" height="10" rx="1.5"/></svg>
       </button>
       <button id="sendBtn" onclick="sendChat()" title="发送">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
       </button>
     </div>
+    <!-- 快捷键说明：原先塞在 placeholder 里，伴生窄窗下直接被截断成半句。
+         完整版仍由 misc.js 写在 #chatInput 的 title 上（悬停可见）。 -->
+    <div class="input-hint">Enter 发送 · Shift+Enter 换行</div>
   </div>
 </main>
 <!-- ═══════════ Right Panel (折叠) ═══════════ -->
@@ -229,8 +306,8 @@
   </div>
   <div class="panel-content">
     <div id="tab-bom" class="tab-panel active">
-      <table id="bomTable"><thead><tr><th>#</th><th>位号</th><th>值</th><th>封装</th><th>型号</th><th>数量</th></tr></thead><tbody></tbody></table>
-      <div id="bomEmpty" class="empty-hint">尚未导入 BOM — 使用顶部按钮导入</div>
+      <table id="bomTable"><thead><tr><th>位号</th><th>值</th><th>封装</th><th>型号</th><th>数量</th></tr></thead><tbody></tbody></table>
+      <div id="bomEmpty" class="empty-hint">尚未导入 BOM — 使用输入框左侧的「+」导入</div>
     </div>
     <div id="tab-report" class="tab-panel">
       <div id="reportStack"></div>
@@ -240,10 +317,10 @@
       <div id="reviewContent">
         <button class="review-start-btn" onclick="runMultiAgentReview()">
           <span class="review-start-icon">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="8" r="3.2"/><path d="M3 19a6 6 0 0 1 12 0M16.5 5.5a3 3 0 0 1 0 6M15 13.5a5.5 5.5 0 0 1 6 5.5"/></svg>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3.2"/><path d="M3 19a6 6 0 0 1 12 0M16.5 5.5a3 3 0 0 1 0 6M15 13.5a5.5 5.5 0 0 1 6 5.5"/></svg>
           </span>
           <span>启动多智能体协同审查</span>
-          <span class="review-start-hint">5 个专业 AI Agent 并行审查</span>
+          <span class="review-start-hint">电源 · 信号 · 热 · EMC · DFM 五位 Agent 并行评审</span>
         </button>
         <!-- 审查进行中的骨架屏（5 位专家 → 5 张卡片占位） -->
         <div id="reviewLoading" class="review-loading" style="display:none"></div>
@@ -271,21 +348,27 @@
           <div id="reviewRoadmap" class="review-roadmap"></div>
         </div>
       </div>
-      <div id="reviewEmpty" class="empty-hint">导入 BOM 后启动多智能体审查</div>
+      <!-- 默认隐藏：启动按钮本身已经说明「要做什么」，再叠一条空态提示是
+           同一屏上的两个矛盾状态。审查失败时 review.js 会重新显示它。 -->
+      <div id="reviewEmpty" class="empty-hint" style="display:none">请先导入 BOM，再启动多智能体审查</div>
       <div id="drcHeatmapSection" class="heatmap-section" style="display:none">
         <div class="heatmap-header">
           <h4><span class="heatmap-title-icon" id="heatmapTitleIcon"></span>DRC 违规热力图</h4>
-          <span class="heatmap-desc" id="drcHeatmapDesc">违规计数网格 · 颜色越深违规越密</span>
-          <label class="heatmap-grid-label" title="网格边长：板子小就调小，板子大就调大">
-            网格
-            <select id="drcHeatmapGrid" class="heatmap-grid-select" onchange="loadDrcHeatmap()">
-              <option value="2">2 mm</option>
-              <option value="5" selected>5 mm</option>
-              <option value="10">10 mm</option>
-              <option value="20">20 mm</option>
-            </select>
-          </label>
-          <button class="heatmap-load-btn" onclick="loadDrcHeatmap()">加载热力图</button>
+          <span class="heatmap-desc" id="drcHeatmapDesc">把板面按网格切分，统计每格违规数 — 颜色越深违规越密</span>
+          <!-- 控件独立成行：此前 5 个元素挤在 340px 的单行 flex 里，
+               标题被压成每行 2 个字（2026-12-15 修复）。 -->
+          <div class="heatmap-controls">
+            <label class="heatmap-grid-label" title="网格边长：板子小就调小，板子大就调大">
+              网格
+              <select id="drcHeatmapGrid" class="heatmap-grid-select" onchange="loadDrcHeatmap()">
+                <option value="2">2 mm</option>
+                <option value="5" selected>5 mm</option>
+                <option value="10">10 mm</option>
+                <option value="20">20 mm</option>
+              </select>
+            </label>
+            <button class="heatmap-load-btn" onclick="loadDrcHeatmap()">加载热力图</button>
+          </div>
         </div>
         <div id="drcHeatmapLoading" class="panel-loading" style="display:none">
           <span class="status-spinner"></span>
@@ -347,7 +430,7 @@
     <p class="modal-desc">工作区是一组对话的工程上下文，可选绑定一个本地工程目录。</p>
     <label class="settings-field-label">名称</label>
     <input type="text" id="wsNameInput" class="settings-input" placeholder="例如：MCU 主板 v2">
-    <label class="settings-field-label" style="margin-top:14px">工程目录 <span class="label-hint">可选</span></label>
+    <label class="settings-field-label">工程目录 <span class="label-hint">可选</span></label>
     <div class="settings-path-row">
       <input type="text" id="wsPathInput" class="settings-input" placeholder="C:\Projects\mcu-board">
       <button class="btn-sm" onclick="browseWorkspaceDir()">浏览…</button>
@@ -361,26 +444,26 @@
   </div>
 </div>
 
-<!-- ═══════════ Settings Modal (Premium) ═══════════ -->
+<!-- ═══════════ Settings Modal ═══════════ -->
 <div id="settingsOverlay" class="modal-overlay" onclick="closeSettings(event)">
   <div class="settings-dialog" onclick="event.stopPropagation()">
     <!-- Sidebar nav -->
     <nav class="settings-nav">
       <div class="settings-nav-title">设置</div>
       <button class="settings-nav-item active" data-tab="s-ai">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a4 4 0 014 4c0 1.1-.4 2.1-1.2 2.8l2.7 2.7a4 4 0 11-1.4 1.4l-2.7-2.7A4 4 0 0112 2z"/><circle cx="8.5" cy="8.5" r="1.5"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2a4 4 0 014 4c0 1.1-.4 2.1-1.2 2.8l2.7 2.7a4 4 0 11-1.4 1.4l-2.7-2.7A4 4 0 0112 2z"/><circle cx="8.5" cy="8.5" r="1.5"/></svg>
         <span>AI 模型</span>
       </button>
       <button class="settings-nav-item" data-tab="s-appearance">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 010 20"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 010 20"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
         <span>外观</span>
       </button>
       <button class="settings-nav-item" data-tab="s-general">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
         <span>通用</span>
       </button>
       <button class="settings-nav-item" data-tab="s-about">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
         <span>关于</span>
       </button>
     </nav>
@@ -399,7 +482,7 @@
         <div id="providerCards" class="provider-cards"></div>
 
         <!-- Model -->
-        <div style="margin-top:18px">
+        <div class="settings-group">
           <div class="settings-label-row">
             <label class="settings-field-label">模型</label>
             <span id="modelSourceBadge" class="model-source-badge">离线兜底</span>
@@ -417,7 +500,7 @@
         </div>
 
         <!-- API Key + Base URL -->
-        <div class="settings-double" style="margin-top:16px">
+        <div class="settings-double settings-group">
           <div>
             <label class="settings-field-label">API Key</label>
             <div class="settings-input-icon">
@@ -432,7 +515,7 @@
         </div>
 
         <!-- Temperature -->
-        <div style="margin-top:18px">
+        <div class="settings-group">
           <label class="settings-field-label">
             生成温度 <span id="tempDisplay" class="label-badge">0.7</span>
           </label>
@@ -444,12 +527,12 @@
         </div>
 
         <!-- Connection test -->
-        <div style="margin-top:18px">
+        <div class="settings-group">
           <button class="btn-test-conn" onclick="testConnection()">
             <span id="connTestIcon"></span>
             <span id="connTestText">测试连接</span>
           </button>
-          <span id="connTestResult" style="margin-left:10px;font-size:12px"></span>
+          <span id="connTestResult" class="conn-test-result"></span>
         </div>
       </div>
 
@@ -459,30 +542,41 @@
         <p class="settings-tab-desc">自定义界面主题和配色方案</p>
 
         <label class="settings-field-label">主题模式</label>
+        <!-- 主题预览画的是真实的界面骨架（顶栏 / 侧栏 / 内容区），
+             不是两块纯色矩形 —— 用户要能看出「选了这个会变成什么样」。 -->
         <div class="theme-previews">
           <label class="theme-card" onclick="applyTheme('light'); saveThemePreference('light')">
             <input type="radio" name="theme" value="light" checked>
-            <div class="theme-preview light-preview"></div>
+            <div class="theme-preview light-preview">
+              <span class="tp-bar"></span>
+              <span class="tp-side"></span>
+              <span class="tp-main"><i></i><i></i><i></i></span>
+            </div>
             <span>浅色</span>
           </label>
           <label class="theme-card" onclick="applyTheme('dark'); saveThemePreference('dark')">
             <input type="radio" name="theme" value="dark">
-            <div class="theme-preview dark-preview"></div>
+            <div class="theme-preview dark-preview">
+              <span class="tp-bar"></span>
+              <span class="tp-side"></span>
+              <span class="tp-main"><i></i><i></i><i></i></span>
+            </div>
             <span>深色</span>
           </label>
         </div>
 
-        <label class="settings-field-label" style="margin-top:18px">强调色</label>
+        <!-- 强调色只给 5 个：去掉纯红 / 纯绿 —— 它们和错误 / 成功语义色撞车，
+             选了之后状态徽标会失去意义。 -->
+        <label class="settings-field-label">强调色</label>
         <div class="accent-colors">
-          <button class="accent-dot active" data-accent="#2565fe" style="background:#2565fe" onclick="setAccentColor('#2565fe', this)"></button>
-          <button class="accent-dot" data-accent="#e74c3c" style="background:#e74c3c" onclick="setAccentColor('#e74c3c', this)"></button>
-          <button class="accent-dot" data-accent="#e67e22" style="background:#e67e22" onclick="setAccentColor('#e67e22', this)"></button>
-          <button class="accent-dot" data-accent="#2ecc71" style="background:#2ecc71" onclick="setAccentColor('#2ecc71', this)"></button>
-          <button class="accent-dot" data-accent="#9b59b6" style="background:#9b59b6" onclick="setAccentColor('#9b59b6', this)"></button>
-          <button class="accent-dot" data-accent="#1abc9c" style="background:#1abc9c" onclick="setAccentColor('#1abc9c', this)"></button>
+          <button class="accent-dot active" data-accent="#2565fe" style="background:#2565fe" onclick="setAccentColor('#2565fe', this)" title="钴蓝（默认）"></button>
+          <button class="accent-dot" data-accent="#0d9488" style="background:#0d9488" onclick="setAccentColor('#0d9488', this)" title="青绿"></button>
+          <button class="accent-dot" data-accent="#7c3aed" style="background:#7c3aed" onclick="setAccentColor('#7c3aed', this)" title="紫"></button>
+          <button class="accent-dot" data-accent="#ea580c" style="background:#ea580c" onclick="setAccentColor('#ea580c', this)" title="橙"></button>
+          <button class="accent-dot" data-accent="#475569" style="background:#475569" onclick="setAccentColor('#475569', this)" title="石墨（去强调）"></button>
         </div>
 
-        <label class="settings-field-label" style="margin-top:18px">字体大小</label>
+        <label class="settings-field-label">字体大小</label>
         <div class="font-size-options">
           <button class="font-size-btn" data-size="12" onclick="setFontSize('12', this)">小</button>
           <button class="font-size-btn active" data-size="13" onclick="setFontSize('13', this)">中</button>
@@ -509,7 +603,7 @@
           </label>
         </div>
 
-        <div style="margin-top:18px">
+        <div class="settings-group">
           <label class="settings-field-label">数据存储位置</label>
           <div class="settings-path-row">
             <input type="text" id="setDataDir" class="settings-input" readonly>
@@ -517,7 +611,7 @@
           </div>
         </div>
 
-        <div style="margin-top:18px">
+        <div class="settings-group">
           <button class="btn-danger-outline" onclick="clearAllData()">
              清除所有本地数据
           </button>
@@ -528,12 +622,23 @@
       <div id="s-about" class="settings-tab">
         <h3 class="settings-tab-title">关于</h3>
         <div class="about-content">
-          <div class="about-logo">TW</div>
+          <div class="about-logo" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 7v18"/><path d="M9 7h8"/><path d="M9 16h6"/><path d="M9 25h8"/>
+              <circle cx="21" cy="7" r="2.2" fill="currentColor" stroke="none"/>
+              <circle cx="18.6" cy="16" r="2.2" fill="currentColor" stroke="none"/>
+              <circle cx="21" cy="25" r="2.2" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
           <h4>TraceWise</h4>
-          <div class="about-version">v0.8.0-dev</div>
+          <div class="about-version" id="aboutVersion">v0.8.0-dev</div>
+          <!-- 下面这行是「接口拿不到时的兜底文案」，不是事实来源。
+               真实计数由 eel.get_app_info()（后端 B5）从各注册表 len() 出来，
+               切到「关于」页时由 loadAppInfo() 覆盖。写死的数字会随规则库
+               增长失真 —— 实测后端已从 71 条涨到 72 条、ML 组件是 2 个不是 3 个。 -->
           <p class="about-desc">
             基于多智能体协同的 PCB 设计辅助工具<br>
-            71条设计规则 · 3个自研ML模型 · 5个专业审查Agent
+            <span id="aboutCounts">71条设计规则 · 3个自研ML模型 · 5个专业审查Agent</span>
           </p>
           <div class="about-links">
             <a href="https://github.com/Lin-666spring/eda_ai_assistant" target="_blank" class="about-link">
@@ -547,7 +652,7 @@
           <div class="about-meta">
             <div class="about-meta-row"><span>技术栈</span><span>Python + Eel + SQLite + ChromaDB</span></div>
             <div class="about-meta-row"><span>LLM 支持</span><span>DeepSeek / OpenAI / 通义千问 / 智谱 / Kimi</span></div>
-            <div class="about-meta-row"><span>设计规则</span><span>71 条 PCB 设计规则 (BOM+PCB+布局)</span></div>
+            <div class="about-meta-row"><span>设计规则</span><span id="aboutMetaRules">71 条 PCB 设计规则 (BOM+PCB+布局)</span></div>
             <div class="about-meta-row"><span>本地 ML</span><span>意图分类 · 元件识别 · 风险预测 (&lt;1M 参数)</span></div>
             <div class="about-meta-row"><span>许可证</span><span>MIT</span></div>
           </div>
@@ -582,7 +687,7 @@
 <div id="confirmOverlay" class="modal-overlay" onclick="closeConfirmDialog()">
   <div class="modal confirm-modal" onclick="event.stopPropagation()">
     <button class="confirm-close" onclick="closeConfirmDialog()" title="关闭">
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="3" x2="13" y2="13"/><line x1="13" y1="3" x2="3" y2="13"/></svg>
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="3" x2="13" y2="13"/><line x1="13" y1="3" x2="3" y2="13"/></svg>
     </button>
     <div class="confirm-icon">!</div>
     <h3 id="confirmTitle">确认操作</h3>

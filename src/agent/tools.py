@@ -42,7 +42,10 @@ class ToolDef:
     handler: str              # Controller 方法名
     params_schema: dict = field(default_factory=dict)  # JSON Schema (function calling)
     requires_data: bool = True  # 需要 BOM 已加载?
-    category: str = "bom"     # "bom" | "pcb" | "report" | "health" | "vision"
+    # 语义分工：requires_data 是兼容遗留信号（needs BOM，保持现状，run_tool 守卫
+    # 和前端兼容判断还在用）；requires 是按类型真值，只驱动可用性判定。
+    requires: tuple[str, ...] = ()   # 实际依赖的数据类型，取值子集：{"bom", "pcb", "pos"}
+    category: str = "bom"     # 取值见 TOOL_CATEGORY_META
 
     def to_function_definition(self) -> dict:
         """生成 OpenAI 兼容的 function definition
@@ -68,6 +71,20 @@ class ToolDef:
 
 
 # ══════════════════════════════════════════════════════
+#  分类元数据 — 分类显示名/短名/排序的 SSOT（B3）
+#  （配色 tone 与工具图标映射是前端视觉决策，不在此定义）
+# ══════════════════════════════════════════════════════
+
+TOOL_CATEGORY_META: dict[str, dict] = {
+    "bom":    {"label": "BOM 物料",   "short": "BOM",    "order": 0},
+    "pcb":    {"label": "PCB 设计",   "short": "PCB",    "order": 1},
+    "health": {"label": "供应链健康", "short": "供应链", "order": 2},
+    "report": {"label": "报告导出",   "short": "报告",   "order": 3},
+    "vision": {"label": "视觉分析",   "short": "视觉",   "order": 4},
+}
+
+
+# ══════════════════════════════════════════════════════
 #  工具注册表 — 24 个系统能力
 # ══════════════════════════════════════════════════════
 
@@ -82,6 +99,7 @@ TOOLS: list[ToolDef] = [
         intent="BOM_ANALYSIS",
         handler="ai_merge_bom",
         params_schema={"properties": {}, "required": []},
+        requires=("bom",),
         category="bom",
     ),
     ToolDef(
@@ -94,6 +112,7 @@ TOOLS: list[ToolDef] = [
         intent="BOM_ANALYSIS",
         handler="merge_bom",
         params_schema={"properties": {}, "required": []},
+        requires=("bom",),
         category="bom",
     ),
     ToolDef(
@@ -109,6 +128,7 @@ TOOLS: list[ToolDef] = [
         intent="BOM_ANALYSIS",
         handler="validate_packages",  # handler 方法名保持复数
         params_schema={"properties": {}, "required": []},
+        requires=("bom",),
         category="bom",
     ),
     ToolDef(
@@ -120,6 +140,7 @@ TOOLS: list[ToolDef] = [
         intent="BOM_ANALYSIS",
         handler="check_duplicates",
         params_schema={"properties": {}, "required": []},
+        requires=("bom",),
         category="bom",
     ),
     ToolDef(
@@ -134,6 +155,7 @@ TOOLS: list[ToolDef] = [
             "properties": {"keyword": {"type": "string", "description": "筛选关键词"}},
             "required": ["keyword"],
         },
+        requires=("bom",),
         category="bom",
     ),
     # ── 报告导出 ──
@@ -146,6 +168,7 @@ TOOLS: list[ToolDef] = [
         intent="REPORT_GEN",
         handler="generate_html_bom",
         params_schema={"properties": {}, "required": []},
+        requires=("bom",),
         category="report",
     ),
     ToolDef(
@@ -158,6 +181,7 @@ TOOLS: list[ToolDef] = [
         intent="REPORT_GEN",
         handler="export_bom_csv",
         params_schema={"properties": {}, "required": []},
+        requires=("bom",),
         category="report",
     ),
     ToolDef(
@@ -170,6 +194,7 @@ TOOLS: list[ToolDef] = [
         intent="BOM_HEALTH",
         handler="check_bom_health",
         params_schema={"properties": {}, "required": []},
+        requires=("bom",),
         category="health",
     ),
     # ── PCB & 规则 ──
@@ -187,6 +212,8 @@ TOOLS: list[ToolDef] = [
         intent="RULE_CHECK",
         handler="check_design_rules",  # handler 方法名保持
         params_schema={"properties": {}, "required": []},
+        # 坐标文件 + BOM 也能跑，但平铺元组表达不了「或」，按主路径 PCB 声明
+        requires=("pcb",),
         category="pcb",
     ),
     ToolDef(
@@ -199,6 +226,7 @@ TOOLS: list[ToolDef] = [
         handler="_pcb_status",
         params_schema={"properties": {}, "required": []},
         requires_data=False,
+        requires=("pcb",),
         category="pcb",
     ),
     ToolDef(
@@ -212,6 +240,7 @@ TOOLS: list[ToolDef] = [
         intent="PCB_ANALYSIS",
         handler="_pcb_analysis_cmd",
         params_schema={"properties": {}, "required": []},
+        requires=("pcb",),
         category="pcb",
     ),
     # ── BOM 健康 / 供应链 ──
@@ -225,6 +254,7 @@ TOOLS: list[ToolDef] = [
         intent="BOM_HEALTH",
         handler="check_bom_health",
         params_schema={"properties": {}, "required": []},
+        requires=("bom",),
         category="health",
     ),
     ToolDef(
@@ -240,6 +270,7 @@ TOOLS: list[ToolDef] = [
             "properties": {"keyword": {"type": "string", "description": "要查找替代的元件型号或描述"}},
             "required": [],
         },
+        requires=("bom",),
         category="health",
     ),
     ToolDef(
@@ -251,6 +282,7 @@ TOOLS: list[ToolDef] = [
         intent="BOM_HEALTH",
         handler="check_bom_health",
         params_schema={"properties": {}, "required": []},
+        requires=("bom",),
         category="health",
     ),
     # ── 元件信息查询 ──
@@ -324,6 +356,7 @@ TOOLS: list[ToolDef] = [
             "properties": {"rule_name": {"type": "string", "description": "要解释的规则名称"}},
             "required": ["rule_name"],
         },
+        requires=("pcb",),
         category="pcb",
     ),
     # ── 视觉分析 ──
@@ -357,6 +390,7 @@ TOOLS: list[ToolDef] = [
         intent="REPORT_GEN",
         handler="_summary_report",
         params_schema={"properties": {}, "required": []},
+        requires=("bom",),
         category="report",
     ),
     # ── 多智能体协同审查 ──
@@ -370,6 +404,7 @@ TOOLS: list[ToolDef] = [
         intent="RULE_CHECK",
         handler="review_design_multi_agent",
         params_schema={"properties": {}, "required": []},
+        requires=("pcb",),
         category="pcb",
     ),
     # ── 闭环验证 (路线三核心) ──
@@ -389,6 +424,7 @@ TOOLS: list[ToolDef] = [
             },
             "required": ["suggestion"],
         },
+        requires=("pcb",),
         category="pcb",
     ),
     # ── DRC 规则自动生成 ──
@@ -469,7 +505,7 @@ class ToolRegistry:
 
     @classmethod
     def get_by_category(cls, category: str) -> list[ToolDef]:
-        """按类别查找: bom | pcb | report | health"""
+        """按类别查找（合法取值见 TOOL_CATEGORY_META）"""
         return [t for t in cls._tools if t.category == category]
 
     # ── 派生数据: 供其他模块消费 ──

@@ -55,6 +55,9 @@ let currentWorkspaceId = null;  // 当前工作区 id
 
 // ── UI state ──
 let currentImage = null;
+// 后端 B5 的 get_app_info() 结果缓存：关于页与「设计审查」副标题共用。
+// 声明放在这里（state.js 是第一个加载的模块）避免 tools.js 读到 TDZ。
+let _appInfo = null;
 let _activeStreamBubble = null;
 let _streamTokenCount = 0;
 let agentMode = false;
@@ -172,10 +175,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 统一工具目录（后端 ToolRegistry 派生）— 子页面与工具箱共用
     splashStatus('正在载入工具目录…', 0.42);
     await loadToolCatalog();
+    // 关于页与「设计审查」副标题共用的真实计数（后端 B5）。不 await：
+    // 视图渲染时拿不到就用兜底文案，不为它卡启动。
+    fetchAppInfo();
     renderWorkspaces();
     updateSessionBar();
     renderConversations();
     renderAssistantMenu();
+    // 空态示例问法是静态内容（不依赖助手实例），首屏渲染一次即可
+    renderEmptyPrompts();
 
     // 主页面默认就是对话：不自动打开任何模式子页面。
     closeSubPage();

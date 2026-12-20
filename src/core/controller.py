@@ -98,6 +98,14 @@ class CommandContext:
     def has_data(self) -> bool:
         return bool(self.bom_items)
 
+    @property
+    def has_pcb(self) -> bool:
+        return self.pcb_data is not None
+
+    @property
+    def has_pos(self) -> bool:
+        return bool(self.positions)
+
 
 # ══════════════════════════════════════════════════════
 #  Controller

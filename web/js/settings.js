@@ -105,6 +105,44 @@ function switchSettingsTab(tabId) {
   document.querySelector('[data-tab="' + tabId + '"]').classList.add('active');
   document.querySelectorAll('.settings-tab').forEach(function(t) { t.classList.remove('active'); });
   document.getElementById(tabId).classList.add('active');
+  // 「关于」页的计数是后端算的（见 loadAppInfo），切过来时拉一次。
+  // 走 switchSettingsTab 的两个入口（侧栏导航点击 / openSettingsAt）都覆盖到。
+  if (tabId === 's-about') loadAppInfo();
+}
+
+// ── 关于页：真实计数（后端 B5，2026-12-20）──
+// 计数全部由 eel.get_app_info() 从各注册表 len() 出来，前端不再写死。
+// fetchAppInfo 缓存结果（启动时拉一次），loadAppInfo 只负责写 DOM。
+// 单项算不出时后端返回 null → 跳过那一项；一项都拿不到或端点抛错 →
+// 保留 index.html 里的兜底文案，绝不让关于页因为这个端点挂掉。
+async function fetchAppInfo() {
+  if (_appInfo) return _appInfo;
+  try {
+    var info = await eel.get_app_info()();
+    if (info && info.ok) _appInfo = info;   // 只缓存成功的结果，失败下次还能重试
+  } catch (e) {}
+  return _appInfo;
+}
+
+async function loadAppInfo() {
+  var info = await fetchAppInfo();
+  if (!info) return;
+
+  var ver = document.getElementById('aboutVersion');
+  if (ver && info.version) ver.textContent = 'v' + info.version;
+
+  var parts = [];
+  if (info.rule_count != null) parts.push(info.rule_count + ' 条设计规则');
+  if (info.ml_model_count != null) parts.push(info.ml_model_count + ' 个自研 ML 组件');
+  if (info.agent_count != null) parts.push(info.agent_count + ' 个专业审查 Agent');
+  if (info.tool_count != null) parts.push(info.tool_count + ' 项工具能力');
+  var counts = document.getElementById('aboutCounts');
+  if (counts && parts.length) counts.textContent = parts.join(' · ');
+
+  var rules = document.getElementById('aboutMetaRules');
+  if (rules && info.rule_count != null) {
+    rules.textContent = info.rule_count + ' 条 PCB 设计规则 (BOM+PCB+布局)';
+  }
 }
 
 // ── Provider cards ──
